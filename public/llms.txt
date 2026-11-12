@@ -53,7 +53,7 @@
   architecture that cut latency from 200–500 ms to 1–10 ms and reduced bandwidth up to 95%;
   desktop control of industrial IoT hardware; offline-first ecosystem; AI audio pipeline;
   AWS cloud-native microservices migration optimized with C++ and Rust.
-- Senior Software Engineer (Contract) — Vessel Inspection and Assessment Corp (VIAAC), maritime/oil sector, Jan 2023–Jul 2025.
+- Senior Software Engineer (Contract) — Vessel Inspection (VIC), maritime/oil sector, Jan 2023–Jul 2025.
   NestJS + Docker services with GitLab CI / GitHub Actions / AWS CodePipeline; stack audits that cut a
   12–14 h point-cloud job to 5 h; high-performance video stabilization (optical flow, FlowNet), industrial time-series pipelines,
   custom TCP/WebSocket protocols, Rust/C++/Python (PyO3) performance audits.

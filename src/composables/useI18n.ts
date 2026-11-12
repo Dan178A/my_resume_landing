@@ -212,7 +212,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contrato)', company: 'VIAAC · Vessel Inspection and Assessment Corp', location: 'Remoto · Marítimo / Oil & Gas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contrato)', company: 'VIC · Vessel Inspection', location: 'Remoto · Marítimo / Oil & Gas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Construí y contenericé servicios backend con NestJS y Docker, con pipelines CI/CD en GitLab CI, GitHub Actions y AWS CodePipeline.',
                         'Auditoría de 4 stacks: detecté 3 fugas de memoria y cuellos de botella de concurrencia procesando nubes de hasta 1,2 M de puntos; un proceso secuencial bajó de 12–14 h a 5 h y la navegación de datos de ~1 s a 15–20 ms.',
@@ -518,7 +518,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contract)', company: 'VIAAC · Vessel Inspection and Assessment Corp', location: 'Remote · Maritime / Oil & Gas', period: 'Jan 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contract)', company: 'VIC · Vessel Inspection', location: 'Remote · Maritime / Oil & Gas', period: 'Jan 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Built and containerized backend services with NestJS and Docker, with CI/CD pipelines on GitLab CI, GitHub Actions and AWS CodePipeline.',
                         'Audited 4 stacks and found 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job went from 12–14 h to 5 h and data navigation from ~1 s to 15–20 ms.',
