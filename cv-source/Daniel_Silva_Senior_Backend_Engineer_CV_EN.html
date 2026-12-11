@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Silva - Senior Backend Engineer - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.2pt; line-height: 1.35; color: #111; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 21pt; margin: 0 0 2px; }
+  .headline { color: #1f3a68; font-weight: bold; font-size: 11.5pt; margin: 0 0 4px; }
+  .contact p { margin: 0; font-size: 9.6pt; }
+  .contact .avail { margin-top: 3px; }
+  h2 { color: #1f3a68; font-size: 11pt; letter-spacing: .5px; text-transform: uppercase; margin: 12px 0 5px; padding-bottom: 2px; border-bottom: 1.5px solid #1f3a68; }
+  p { margin: 0 0 3px; }
+  .job { margin-bottom: 6px; break-inside: avoid-page; }
+  .job-title { font-weight: bold; margin: 0; }
+  .job-meta { font-style: italic; margin: 0 0 2px; }
+  ul { margin: 0 0 4px; padding-left: 18px; }
+  li { margin: 0 0 1px; }
+  .skills p { margin: 0 0 1px; }
+</style>
+</head>
+<body>
+
+<h1>Daniel Alejandro Silva Rojas</h1>
+<p class="headline">Senior Backend Engineer | Full-Stack | Node.js · TypeScript · Python · Rust | Real-Time Systems</p>
+<div class="contact">
+  <p>Caracas, Venezuela (UTC−4) · Remote · +58 414-231-7561 · <a href="mailto:dsrglrm@gmail.com">dsrglrm@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas">https://www.linkedin.com/in/daniel-alejandro-silva-rojas</a></p>
+  <p>GitHub: <a href="https://github.com/Dan178A">https://github.com/Dan178A</a> · Portfolio: <a href="https://danielsilvarojas.dev">https://danielsilvarojas.dev</a></p>
+  <p class="avail">Available immediately for full-time remote roles. Hireable as an independent contractor (W-8BEN) or through an Employer of Record such as Deel.</p>
+</div>
+
+<h2>Summary</h2>
+<p>Senior Backend Engineer with 5+ years building and operating production systems end to end. I design event-driven, low-latency services (WebSockets, REST, gRPC) in Node.js/TypeScript, Python and Rust, model data in PostgreSQL and MySQL, and ship on AWS with Docker and CI/CD. At Ea2technology (Canada) I replaced HTTP polling with a full-duplex WebSocket architecture that cut latency from 200–500 ms to 1–10 ms and bandwidth by up to 95%, and led the migration from legacy monoliths to cloud-native microservices. I also deliver the frontend when the team needs it (Vue 3, Nuxt 3, React), and I built and run a production e-commerce platform on Nuxt 3 and PostgreSQL. English B2 (professional), five years of daily work with a Canada-based team.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Programming Languages:</b> TypeScript, JavaScript, Python, Rust, C++, SQL</p>
+  <p><b>Backend:</b> Node.js, NestJS, Express, Nitro, FastAPI, Axum, Tokio, REST APIs, gRPC, WebSockets, Socket.IO, TCP sockets, Microservices, Event-Driven Architecture</p>
+  <p><b>Data:</b> PostgreSQL (schema design, indexing, query optimization, RLS), MySQL, MariaDB, Redis, MongoDB, Supabase, Polars, pandas, NumPy, SciPy</p>
+  <p><b>Cloud &amp; DevOps:</b> AWS (EC2, S3, RDS, Lambda, CodePipeline), Docker, CI/CD (GitHub Actions, GitLab CI), Vercel, Linux</p>
+  <p><b>Frontend:</b> Vue 3, Nuxt 3 (SSR), React, Tailwind CSS, Three.js, D3, PWA</p>
+  <p><b>Real-time &amp; AI:</b> Low-latency systems, concurrency, profiling, offline-first sync, industrial IoT telemetry, RAG, speech-to-text / TTS pipelines, OpenCV, PyTorch</p>
+</div>
+
+<h2>Experience</h2>
+<div class="job">
+  <p class="job-title">Lead Performance &amp; Systems Engineer — Ea2technology</p>
+  <p class="job-meta">Remote (Canada) | Jul 2021 – Sep 2026</p>
+  <ul>
+    <li>Architected a full-duplex WebSocket layer that replaced HTTP polling for real-time dashboards: latency from 200–500 ms to 1–10 ms and up to 95% less bandwidth.</li>
+    <li>Built an industrial Digital Twin platform ingesting high-frequency sensor telemetry for real-time structural monitoring of refinery equipment, from ingestion through the API layer to the operator UI.</li>
+    <li>Led the migration of legacy monoliths to cloud-native microservices on AWS, defining service boundaries, deployment flow and architectural trade-offs.</li>
+    <li>Created and maintained the main industrial web platform (Nuxt/Vue, Express/TypeScript, Sequelize/MySQL, AWS): ~2,000 commits, integration point for a ~14-person team, owner of the build and release cycle.</li>
+    <li>Built an offline-first desktop ecosystem with bidirectional cloud↔local sync (Python orchestrator, Node/TypeScript services, FastAPI, MariaDB, S3) so plant teams work with no internet and reconcile automatically.</li>
+    <li>Built a desktop app for coordinated control of networked industrial IoT hardware (Python, PyQt5, Socket.IO), designed to run unattended on unreliable networks; in field use for 5 years.</li>
+    <li>Optimized compute-intensive data pipelines in C++ and Rust for memory safety and concurrency under sustained load; integrated an AI audio transcription and synthesis pipeline.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">Senior Software Engineer (Contract) — Vessel Inspection and Assessment Corp (VIAAC)</p>
+  <p class="job-meta">Remote, maritime / oil &amp; gas | Jan 2023 – Jul 2025</p>
+  <ul>
+    <li>Built and containerized backend services with NestJS and Docker; set up CI/CD with GitLab CI, GitHub Actions and AWS CodePipeline (CodeCommit, CodeArtifact, CodeBuild, CodeDeploy).</li>
+    <li>Audited 4 production stacks and fixed 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job dropped from 12–14 hours to 5 hours and data-navigation response from ~1 s to 15–20 ms.</li>
+    <li>Engineered TCP socket and WebSocket services with custom file-transfer protocols for high-frequency environments.</li>
+    <li>Developed video stabilization engines (optical flow, matrix interpolation; Python, NumPy, SciPy, OpenCV) with 65–80% jitter reduction at 60 fps, HD to Full HD.</li>
+    <li>Presented audit findings and remediation standards to the client's engineering team and specified the changes they adopted.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">IT Support Specialist — RenéDessés de Venezuela</p>
+  <p class="job-meta">Caracas, Venezuela | Jan 2021 – Sep 2021</p>
+  <ul>
+    <li>Sole systems administrator for an 80-person company: Cisco network, MySQL Server, Apache/Linux servers and user support.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="job">
+  <p class="job-title">DropAudio CCS — production e-commerce platform (dropaudioccs.com)</p>
+  <p class="job-meta">Nuxt 3 · Node.js (Nitro) · PostgreSQL · Supabase · Vercel</p>
+  <ul>
+    <li>Built and run a live store end to end: API routes, PostgreSQL schema with Row Level Security, indexes and optimized queries, admin panel and storefront; 120+ verified customer reviews.</li>
+    <li>Implemented a multi-currency checkout (USDT, Zinli, Pago Móvil) with live exchange rates, order state handling and scheduled jobs (pg_cron) for Web Push notifications.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">RealtimeVoiceAssistant — Rust (Tokio) · Python · Gemini Live</p>
+  <p>Real-time conversational voice assistant with streaming transcription and speech synthesis on an async Rust runtime.</p>
+</div>
+<div class="job">
+  <p class="job-title">extract_rif — FastAPI · PaddleOCR · Docker</p>
+  <p>HTTP microservice that extracts structured data from tax documents (PDF or image) with a dual-engine OCR pipeline.</p>
+</div>
+
+<h2>Education</h2>
+<p><b>B.Sc. in Computer Science</b> — Universidad del Zulia (LUZ-IUTA), Venezuela | Apr 2025</p>
+<p><b>Associate Degree (TSU) in Information Technology</b> — Universidad del Zulia (LUZ-IUTA) | 2018 – 2021</p>
+
+<h2>Languages</h2>
+<p>Spanish (native) · English (B2, professional)</p>
+
+</body>
+</html>

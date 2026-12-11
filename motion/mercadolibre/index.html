@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" />
+<title>DropAudio CCS × Mercado Libre — caso de estudio</title>
+<!--
+  Composición autónoma (sin dependencias): la línea de tiempo se recorre con window.seek(t).
+  Modos:  index.html            video completo, 1920x1080, 48 s
+          index.html?loop=1     bucle de 7 s sin texto (diagrama), 1280x800
+  Render: node motion/mercadolibre/render.mjs   (Chrome + ffmpeg)
+  Datos en pantalla: productos genéricos y cifras ficticias, a propósito.
+-->
+<style>
+  :root { --bg:#0C0B09; --raised:#16130D; --ink:#FAF9F7; --muted:#BDB4A4; --gold:#CDA860; --line:rgba(250,249,247,.14); }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); }
+  body { color:var(--ink); font-family:'Inter Display','Inter','Segoe UI',system-ui,sans-serif; overflow:hidden; }
+  #root { position:relative; width:1920px; height:1080px; overflow:hidden;
+    background:radial-gradient(1200px 700px at 86% -12%, #3a2b12 0%, rgba(12,11,9,0) 62%), var(--bg); }
+  .loop #root { width:1280px; height:800px; }
+  .gridbg { position:absolute; inset:-80px; opacity:.55;
+    background-image:linear-gradient(rgba(205,168,96,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.06) 1px,transparent 1px);
+    background-size:80px 80px; }
+  .scene { position:absolute; inset:0; padding:110px 140px; opacity:0; }
+  .gold { color:var(--gold); } .muted { color:var(--muted); }
+  .mono { font-family:'DejaVu Sans Mono',monospace; }
+  .kicker { font-size:30px; font-weight:500; color:var(--gold); letter-spacing:.01em; }
+
+  /* 1 · título */
+  #s1 { display:flex; flex-direction:column; justify-content:center; }
+  #s1 h1 { margin:0; font-size:132px; font-weight:500; letter-spacing:-.045em; line-height:1.02; }
+  #s1 h1 span { display:inline-block; }
+  #s1 .rule { height:3px; width:520px; background:var(--gold); margin:44px 0 36px; transform-origin:left; }
+  #s1 p { margin:0; font-size:46px; color:var(--muted); letter-spacing:-.01em; }
+
+  /* 2 · problema */
+  #s2 { display:flex; flex-direction:column; justify-content:center; gap:34px; }
+  .prob { display:grid; grid-template-columns:120px 1fr; align-items:baseline; padding:30px 0; border-top:1px solid var(--line); }
+  .prob b { font-size:34px; font-weight:500; color:var(--gold); }
+  .prob span { font-size:66px; font-weight:500; letter-spacing:-.035em; line-height:1.08; }
+  .prob i { font-style:normal; color:var(--muted); }
+
+  /* 3 · arquitectura */
+  #s3 h2, #s4 h2, #s5 h2 { margin:14px 0 0; font-size:68px; font-weight:500; letter-spacing:-.035em; }
+  .arch { position:absolute; left:140px; right:140px; top:430px; height:300px; }
+  .node { position:absolute; top:0; width:272px; height:190px; border:1px solid rgba(205,168,96,.45); border-radius:14px;
+    background:rgba(22,19,13,.94); padding:26px 26px; display:flex; flex-direction:column; justify-content:space-between; }
+  .node b { font-size:33px; font-weight:500; letter-spacing:-.02em; line-height:1.1; }
+  .node small { font-size:22px; color:var(--muted); }
+  .node .n { font-size:20px; color:var(--gold); }
+  .wire { position:absolute; top:94px; height:2px; background:rgba(250,249,247,.22); transform-origin:left; }
+  .wire::after { content:''; position:absolute; right:-2px; top:-6px; border-left:12px solid rgba(250,249,247,.4); border-top:7px solid transparent; border-bottom:7px solid transparent; }
+  .pulse { position:absolute; top:87px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 22px 6px rgba(205,168,96,.55); opacity:0; }
+  .admin-note { position:absolute; left:140px; top:800px; font-size:34px; color:var(--muted); }
+
+  /* 4 · panel */
+  .panel { position:absolute; left:140px; right:140px; top:290px; bottom:96px; border:1px solid var(--line); border-radius:18px;
+    background:#100e0a; display:grid; grid-template-columns:400px 1fr; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,.6); }
+  .side { border-right:1px solid var(--line); padding:30px 22px; display:grid; gap:10px; align-content:start; }
+  .side p { margin:0 0 14px 16px; font-size:22px; color:var(--muted); }
+  .item { position:relative; font-size:29px; font-weight:500; padding:19px 18px; border-radius:10px; color:var(--muted); }
+  .item .hl { position:absolute; inset:0; border-radius:10px; background:rgba(205,168,96,.14); border:1px solid rgba(205,168,96,.5); opacity:0; }
+  .item em { position:relative; font-style:normal; }
+  .main { position:relative; }
+  .beat { position:absolute; inset:0; padding:44px 56px; opacity:0; }
+  .beat h3 { margin:0 0 6px; font-size:46px; font-weight:500; letter-spacing:-.03em; }
+  .beat .lead { font-size:27px; color:var(--muted); margin:0 0 30px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .kpi { border:1px solid var(--line); border-radius:14px; padding:26px 30px; background:var(--raised); }
+  .kpi small { display:block; font-size:24px; color:var(--muted); margin-bottom:10px; }
+  .kpi b { font-size:74px; font-weight:500; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-flex; align-items:center; gap:12px; margin-top:28px; padding:14px 22px; border-radius:999px;
+    border:1px solid rgba(205,168,96,.5); color:var(--gold); font-size:27px; font-weight:500; }
+  .badge::before { content:''; width:12px; height:12px; border-radius:50%; background:var(--gold); }
+  .rowline { display:flex; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:14px;
+    padding:24px 30px; background:var(--raised); font-size:31px; margin-bottom:18px; }
+  .bubble { max-width:760px; border-radius:16px; padding:22px 28px; font-size:31px; line-height:1.3; margin-bottom:18px; }
+  .bubble.q { background:var(--raised); border:1px solid var(--line); }
+  .bubble.a { background:rgba(205,168,96,.14); border:1px solid rgba(205,168,96,.5); margin-left:150px; }
+  .stars { font-size:78px; letter-spacing:10px; color:var(--gold); line-height:1; }
+
+  /* 5 · stack */
+  .chips { margin-top:70px; display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:14px; padding:34px 36px; font-size:44px; font-weight:500; letter-spacing:-.02em; }
+
+  /* 6 · cierre */
+  #s6 { display:flex; flex-direction:column; justify-content:center; }
+  #s6 h2 { margin:0; font-size:116px; font-weight:500; letter-spacing:-.045em; line-height:1.03; max-width:1500px; }
+  #s6 .who { margin-top:60px; display:flex; align-items:baseline; gap:36px; font-size:46px; }
+  #s6 .who b { font-weight:500; }
+
+  /* bucle sin texto */
+  #lp { position:absolute; inset:0; display:none; }
+  .loop #lp { display:block; } .loop .scene { display:none; }
+  .lnode { position:absolute; top:300px; width:176px; height:200px; border:1px solid rgba(205,168,96,.45); border-radius:14px; background:rgba(22,19,13,.94); }
+  .lnode i { position:absolute; left:26px; right:26px; height:10px; border-radius:5px; background:rgba(250,249,247,.16); }
+  .lnode i:nth-child(1) { top:34px; right:70px; background:rgba(205,168,96,.6); }
+  .lnode i:nth-child(2) { top:74px; } .lnode i:nth-child(3) { top:104px; right:54px; } .lnode i:nth-child(4) { top:134px; right:90px; }
+  .lnode u { position:absolute; inset:-1px; border-radius:14px; border:2px solid var(--gold); opacity:0; }
+  .lwire { position:absolute; top:399px; height:2px; background:rgba(250,249,247,.22); }
+  .lpulse { position:absolute; top:392px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:var(--gold); box-shadow:0 0 22px 6px rgba(205,168,96,.55); }
+</style></head>
+<body>
+<div id="root">
+  <div class="gridbg"></div>
+
+  <section class="scene" id="s1">
+    <h1><span class="w">DropAudio</span> <span class="w">CCS</span> <span class="w gold">×</span><br><span class="w">Mercado</span> <span class="w">Libre</span></h1>
+    <div class="rule"></div>
+    <p>Integración de marketplace en producción</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="kicker">El problema</div>
+    <div>
+      <div class="prob"><b>01</b><span>La tasa BCV cambia. <i>Precios a mano: margen perdido.</i></span></div>
+      <div class="prob"><b>02</b><span>Un inventario, dos canales. <i>Sobreventa.</i></span></div>
+      <div class="prob"><b>03</b><span>Publicar, responder, cerrar. <i>Horas cada semana.</i></span></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="kicker">La arquitectura</div>
+    <h2>Del evento a la venta, sin intervención</h2>
+    <div class="arch" id="arch"></div>
+    <div class="admin-note">Panel de administración en <span class="gold">Nuxt 3</span> · eventos en <span class="gold">Postgres</span></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker">Lo que construí</div>
+    <h2>Un panel para operar la tienda</h2>
+    <div class="panel">
+      <div class="side">
+        <p>Mercado Libre</p>
+        <div class="item"><span class="hl"></span><em>Precios automáticos</em></div>
+        <div class="item"><span class="hl"></span><em>Stock sincronizado</em></div>
+        <div class="item"><span class="hl"></span><em>Publicaciones</em></div>
+        <div class="item"><span class="hl"></span><em>Preguntas</em></div>
+        <div class="item"><span class="hl"></span><em>Ventas</em></div>
+      </div>
+      <div class="main">
+        <div class="beat">
+          <h3>Audífonos KZ modelo X</h3><p class="lead">Precio ML = precio web × tasa BCV + comisión</p>
+          <div class="cards">
+            <div class="kpi"><small>Tasa BCV (ejemplo)</small><b id="rate">100,00</b></div>
+            <div class="kpi"><small>Precio en Mercado Libre</small><b class="gold" id="price">Bs 2.300</b></div>
+          </div>
+          <div class="badge" id="bd1">Recalculado · 3 veces al día</div>
+        </div>
+        <div class="beat">
+          <h3>Stock web ↔ Mercado Libre</h3><p class="lead">Cada venta descuenta en los dos canales, kits incluidos</p>
+          <div class="cards">
+            <div class="kpi"><small>Tienda web</small><b id="st1">12</b></div>
+            <div class="kpi"><small>Mercado Libre</small><b id="st2">12</b></div>
+          </div>
+          <div class="badge" id="bd2">Sincronizado</div>
+        </div>
+        <div class="beat">
+          <h3>Publicar desde el catálogo</h3><p class="lead">Categoría predicha y descripción tipo FAQ</p>
+          <div class="rowline"><span>Audífonos KZ modelo X</span><span class="muted">Audífonos › In-ear</span></div>
+          <div class="rowline"><span>Fotos con marca de agua</span><span class="muted">por API · reversible</span></div>
+          <div class="badge" id="bd3">Publicación creada</div>
+        </div>
+        <div class="beat">
+          <h3>Postventa</h3><p class="lead">Preguntas y mensajes con aviso anti-sanción</p>
+          <div class="bubble q" id="bq">¿Lo tienen disponible?</div>
+          <div class="bubble a" id="ba">Sí, disponible. Hacemos envíos a todo el país.</div>
+          <div class="badge" id="bd4">Pregunta respondida</div>
+        </div>
+        <div class="beat">
+          <h3>Venta cerrada</h3><p class="lead">El cierre con calificación suma reputación</p>
+          <div class="stars" id="stars">★★★★★</div>
+          <div class="badge" id="bd5">Calificación positiva</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="kicker">El stack</div>
+    <h2>Construido con</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="scene" id="s6">
+    <h2>En producción, operando <span class="gold">una tienda real.</span></h2>
+    <div class="who"><b>Daniel Silva</b><span class="muted">dropaudioccs.com</span></div>
+  </section>
+
+  <div id="lp"></div>
+</div>
+
+<script>
+const LOOP = new URLSearchParams(location.search).has('loop');
+if (LOOP) document.documentElement.classList.add('loop');
+window.DURATION = LOOP ? 7 : 48;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out = p => 1 - Math.pow(1 - p, 3), inout = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+
+/* Motor mínimo: cada tween fija propiedades entre t0 y t0+d; fuera del rango queda en el extremo. */
+const tweens = [], hooks = [];
+function tw(el, t0, d, props, ease = out) { if (el) tweens.push({ el, t0, d, props, ease }); }
+function seek(t) {
+  const st = new Map();
+  for (const k of [...tweens].sort((a, b) => a.t0 - b.t0)) {
+    const s = st.get(k.el) || {}; st.set(k.el, s);
+    const p = k.ease(clamp((t - k.t0) / k.d));
+    for (const [n, [a, b]] of Object.entries(k.props)) {
+      if (t >= k.t0 || !(n in s)) s[n] = lerp(a, b, t >= k.t0 ? p : 0);
+    }
+  }
+  for (const [el, s] of st) {
+    if ('o' in s) el.style.opacity = s.o;
+    const tr = [];
+    if ('x' in s || 'y' in s) tr.push(`translate(${s.x || 0}px,${s.y || 0}px)`);
+    if ('sc' in s) tr.push(`scale(${s.sc})`);
+    if ('sx' in s) tr.push(`scaleX(${s.sx})`);
+    if (tr.length) el.style.transform = tr.join(' ');
+  }
+  hooks.forEach(h => h(t));
+}
+window.seek = seek;
+const scene = (id, a, b, fade = .45) => { const el = $(id); tw(el, a, fade, { o: [0, 1] }); tw(el, b - fade, fade, { o: [1, 0] }, inout); return el; };
+const fmt = (n, dec) => n.toLocaleString('es-VE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+if (!LOOP) {
+  hooks.push(t => { $('.gridbg').style.transform = `translate(${-(t * 5) % 80}px,${-(t * 5) % 80}px)`; });
+
+  /* 1 · 0–4 */
+  scene('#s1', 0, 4, .35);
+  $$('#s1 .w').forEach((w, i) => tw(w, .15 + i * .11, .7, { o: [0, 1], y: [70, 0] }));
+  tw($('#s1 .rule'), .9, .8, { sx: [0, 1] }, inout);
+  tw($('#s1 p'), 1.2, .7, { o: [0, 1], y: [24, 0] });
+
+  /* 2 · 4–10 */
+  scene('#s2', 4, 10);
+  tw($('#s2 .kicker'), 4.1, .5, { o: [0, 1], x: [-30, 0] });
+  $$('.prob').forEach((p, i) => tw(p, 4.5 + i * 1.25, .6, { o: [0, 1], x: [90, 0] }));
+
+  /* 3 · 10–22 */
+  scene('#s3', 10, 22);
+  const nodes = [['OAuth 2.0', 'Cuenta autorizada'], ['Webhook', 'Notificaciones'], ['Cola de eventos', 'Postgres'], ['Worker', 'Edge Function'], ['API de Mercado Libre', 'Precios · stock · ventas']];
+  const arch = $('#arch'), W = 1640, NW = 272, GAP = (W - NW * 5) / 4;
+  nodes.forEach(([a, b], i) => {
+    const x = i * (NW + GAP);
+    const n = document.createElement('div'); n.className = 'node'; n.style.left = x + 'px';
+    n.innerHTML = `<span class="n mono">0${i + 1}</span><div><b>${a}</b><br><small>${b}</small></div>`;
+    arch.appendChild(n);
+    tw(n, 10.9 + i * .75, .6, { o: [0, 1], y: [40, 0] });
+    if (i < 4) {
+      const w = document.createElement('div'); w.className = 'wire'; w.style.left = (x + NW + 8) + 'px'; w.style.width = (GAP - 18) + 'px';
+      arch.appendChild(w); tw(w, 11.3 + i * .75, .5, { sx: [0, 1], o: [0, 1] }, inout);
+    }
+  });
+  const pulses = [0, 1, 2].map(() => { const p = document.createElement('div'); p.className = 'pulse'; arch.appendChild(p); return p; });
+  hooks.push(t => pulses.forEach((p, k) => {
+    const u = (t - 14.6 - k * 1.15) / 3.4;                       /* un recorrido completo dura 3,4 s */
+    const on = t > 14.6 + k * 1.15 && t < 21.4;
+    const f = ((u % 1) + 1) % 1;
+    p.style.left = (NW / 2 + f * (W - NW)) + 'px';
+    p.style.opacity = on ? Math.sin(f * Math.PI) ** .5 : 0;
+  }));
+  tw($('.admin-note'), 15.2, .7, { o: [0, 1], y: [20, 0] });
+
+  /* 4 · 22–36: cinco funciones, una por beat de 2,6 s */
+  scene('#s4', 22, 36);
+  const beats = $$('.beat'), items = $$('.item .hl'), B0 = 22.9, BL = 2.6;
+  beats.forEach((b, i) => {
+    const a = B0 + i * BL;
+    tw(b, a, .35, { o: [0, 1], y: [18, 0] }); if (i < 4) tw(b, a + BL - .25, .25, { o: [1, 0] }, inout);
+    tw(items[i], a, .3, { o: [0, 1] }); if (i < 4) tw(items[i], a + BL - .2, .25, { o: [1, 0] });
+    tw($('#bd' + (i + 1)), a + 1.35, .4, { o: [0, 1], sc: [.9, 1] });
+  });
+  hooks.push(t => {
+    const p1 = inout(clamp((t - (B0 + .5)) / 1.0));               /* la tasa sube y el precio se recalcula */
+    $('#rate').textContent = fmt(lerp(100, 104.5, p1), 2);
+    $('#price').textContent = 'Bs ' + fmt(Math.round(lerp(2300, 2404, p1)), 0);
+    const sold = t > B0 + BL + 1.0;                               /* el stock baja en ambos canales a la vez */
+    $('#st1').textContent = $('#st2').textContent = sold ? '11' : '12';
+    const k = clamp((t - (B0 + BL + 1.0)) / .35);
+    $('#st1').style.color = $('#st2').style.color = sold ? `rgb(${lerp(205, 250, k)},${lerp(168, 249, k)},${lerp(96, 247, k)})` : '';
+  });
+  tw($('#bq'), B0 + 3 * BL + .25, .35, { o: [0, 1], y: [16, 0] });
+  tw($('#ba'), B0 + 3 * BL + .85, .35, { o: [0, 1], y: [16, 0] });
+  tw($('#stars'), B0 + 4 * BL + .4, .6, { o: [0, 1], sc: [.7, 1] });
+
+  /* 5 · 36–43 */
+  scene('#s5', 36, 43);
+  ['Nuxt 3', 'Vue 3', 'TypeScript', 'Supabase · Postgres', 'Edge Functions', 'Vercel', 'API de Mercado Libre', 'OAuth 2.0', 'Webhooks'].forEach((c, i) => {
+    const el = document.createElement('div'); el.className = 'chip'; el.textContent = c; $('#chips').appendChild(el);
+    tw(el, 36.7 + i * .28, .5, { o: [0, 1], y: [30, 0] });
+  });
+
+  /* 6 · 43–48 */
+  const s6 = $('#s6'); tw(s6, 43, .5, { o: [0, 1] }); tw(s6, 47.3, .7, { o: [1, 0] }, inout);
+  tw($('#s6 h2'), 43.2, .9, { o: [0, 1], y: [50, 0] });
+  tw($('#s6 .who'), 44.3, .7, { o: [0, 1], y: [24, 0] });
+} else {
+  /* Bucle de 7 s: el diagrama sin texto; el pulso vuelve al punto de partida al cerrar el ciclo. */
+  const lp = $('#lp'), W = 1040, NW = 176, GAP = (W - NW * 5) / 4, X0 = 120;
+  const ln = [0, 1, 2, 3, 4].map(i => {
+    const n = document.createElement('div'); n.className = 'lnode'; n.style.left = (X0 + i * (NW + GAP)) + 'px';
+    n.innerHTML = '<i></i><i></i><i></i><i></i><u></u>'; lp.appendChild(n);
+    if (i < 4) { const w = document.createElement('div'); w.className = 'lwire'; w.style.left = (X0 + i * (NW + GAP) + NW + 6) + 'px'; w.style.width = (GAP - 12) + 'px'; lp.appendChild(w); }
+    return n;
+  });
+  const ps = [0, 1].map(() => { const p = document.createElement('div'); p.className = 'lpulse'; lp.appendChild(p); return p; });
+  hooks.push(t => {
+    $('.gridbg').style.transform = `translate(${-(t / 7) * 80}px,${-(t / 7) * 80}px)`;
+    ps.forEach((p, k) => {
+      const f = ((t / 3.5 + k * .5) % 1 + 1) % 1, x = X0 + NW / 2 + f * (W - NW);
+      p.style.left = x + 'px'; p.style.opacity = Math.sin(f * Math.PI) ** .5;
+      ln.forEach((n, i) => {
+        const cx = X0 + i * (NW + GAP) + NW / 2, d = Math.abs(x - cx);
+        if (k === 0) n._g = 0; n._g = Math.max(n._g, clamp(1 - d / 110));
+        if (k === 1) n.lastChild.style.opacity = n._g;
+      });
+    });
+  });
+}
+seek(new URLSearchParams(location.search).get('t') ? +new URLSearchParams(location.search).get('t') : 0);
+</script>
+</body></html>
