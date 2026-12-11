@@ -68,8 +68,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
     'DropAudio CCS': {
         visibility: 'live',
         whatThis: {
-            es: 'Tienda de e-commerce y panel de gestión para DropAudio CCS, distribuidor especialista en audio KZ (IEMs, DACs y accesorios) en Venezuela. Una sola app cubre la tienda pública (catálogo, carrito, checkout, fichas SEO) y un panel de administración completo (inventario, ventas, entregas, pedidos web, reseñas, cotizaciones, catálogo PDF y avisos push).',
-            en: 'E-commerce store and management panel for DropAudio CCS, a specialist KZ audio distributor (IEMs, DACs and accessories) in Venezuela. A single app covers the public store (catalog, cart, checkout, SEO pages) and a full admin panel (inventory, sales, deliveries, web orders, reviews, quotes, PDF catalog and push alerts).',
+            es: 'Tienda de e-commerce y panel de gestión de DropAudio CCS, mi tienda de audio KZ (IEMs, DACs y accesorios) en Venezuela. Una sola app cubre la tienda pública (catálogo, carrito, checkout, fichas SEO) y un panel de administración completo (inventario, ventas, entregas, pedidos web, reseñas, cotizaciones, catálogo PDF y avisos push).',
+            en: 'E-commerce store and management panel for DropAudio CCS, my KZ audio store (IEMs, DACs and accessories) in Venezuela. A single app covers the public store (catalog, cart, checkout, SEO pages) and a full admin panel (inventory, sales, deliveries, web orders, reviews, quotes, PDF catalog and push alerts).',
         },
         stack: {
             language: 'TypeScript',
@@ -88,8 +88,8 @@ test/              Pruebas Vitest (business, useMoney)`,
             en: 'The public landing reads the catalog from Supabase with RLS; writes are restricted to admins via an allowlist and is_admin(). Checkout records the order, notifies by email (Resend) and builds the WhatsApp link. A pg_cron job triggers an Edge Function that sends delivery reminders via Web Push.',
         },
         practice: {
-            es: 'Resuelve una operación real de venta: catálogo filtrable por uso, recomendador de audio en 3 pasos, comparador técnico frente a frente, checkout multimoneda (USDT, Zinli, Pago Móvil) con tasas BCV/USDT en vivo y un panel que gestiona inventario, ventas, entregas por km y reseñas. Arquitectura resiliente: si Supabase falla, cae a un catálogo de respaldo y el checkout igual genera el enlace de WhatsApp.',
-            en: 'It runs a real sales operation: catalog filterable by use case, a 3-step audio recommender, a head-to-head technical comparator, multi-currency checkout (USDT, Zinli, Pago Móvil) with live BCV/USDT rates, and a panel managing inventory, sales, deliveries by distance and reviews. Resilient by design: if Supabase fails, it falls back to a backup catalog and checkout still generates the WhatsApp link.',
+            es: 'Resuelve una operación real de venta: catálogo filtrable por uso, recomendador de audio en 3 pasos, comparador técnico frente a frente, checkout multimoneda (USDT, Zinli, Pago Móvil) con tasas BCV/USDT en vivo y un panel que gestiona inventario, ventas, entregas por km y reseñas. Arquitectura resiliente: si Supabase falla, cae a un catálogo de respaldo y el checkout igual genera el enlace de WhatsApp. La operación diaria de ventas y entregas la lleva el equipo; mi trabajo es producto, arquitectura e infraestructura.',
+            en: 'It runs a real sales operation: catalog filterable by use case, a 3-step audio recommender, a head-to-head technical comparator, multi-currency checkout (USDT, Zinli, Pago Móvil) with live BCV/USDT rates, and a panel managing inventory, sales, deliveries by distance and reviews. Resilient by design: if Supabase fails, it falls back to a backup catalog and checkout still generates the WhatsApp link. Day-to-day sales and deliveries are run by the team; my work is product, architecture and infrastructure.',
         },
         components: [
             { name: 'composables/useStore.ts', desc: { es: 'Capa de acceso a Supabase para catálogo, pedidos y realtime.', en: 'Supabase access layer for catalog, orders and realtime.' } },

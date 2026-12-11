@@ -1,4 +1,4 @@
-# Daniel Silva — Senior Backend Engineer (Full-Stack) · Real-Time Systems
+# Daniel Silva — Senior Backend & Real-Time Systems Engineer
 
 > Daniel Alejandro Silva Rojas ("Daniel Silva") is a software and systems engineer with 5 years
 > of shipping production systems. He specializes in industrial and real-time software: telemetry
@@ -8,7 +8,7 @@
 > voice assistants, computer vision). He also built and runs DropAudio CCS, an
 > e-commerce platform in production, and is the author of seven open-source systems with passing CI
 > (Go, Rust, TypeScript, Python) at github.com/Dan178A. Based in Caracas, Venezuela; works 100% remote. Open to
-> full-time remote roles (hireable as a contractor with W-8BEN or via an EOR such as Deel) and to
+> full-time remote roles (hireable directly as an independent B2B contractor with W-8BEN) and to
 > freelance engagements (https://www.danielsilvarojas.dev/services). Spanish (native), English (B2, professional).
 
 ## Contact
@@ -27,7 +27,7 @@
 - Custom system, zero to production — from $3,000 USD per project, 3–12 weeks depending on scope. Hardware
   integration, real-time data, offline-first operation, installers, tests and documentation.
 - Fractional systems engineer — $1,800–3,500 USD per month, 10–20 h/week, 2-month minimum.
-- Hourly rate: $35–65 USD depending on the work. Contracting via Deel, Payoneer or crypto. Overlaps American time zones.
+- Hourly rate: $35–65 USD depending on the work. Contracting directly B2B, invoiced monthly in USD. Overlaps American time zones.
 - Also open to senior full-time remote roles (US, Canada, Europe, LATAM).
 
 ## Production systems (client work, private repositories)
@@ -60,7 +60,7 @@
   custom TCP/WebSocket protocols, Rust/C++/Python (PyO3) performance audits.
 - Own product: DropAudio CCS (https://dropaudioccs.com), 2021–present, built and run end to end.
   Complete Nuxt 3 + Supabase e-commerce in production: multi-currency checkout, interactive audio
-  recommender, admin panel, 120+ verified reviews, technical SEO.
+  recommender, admin panel, 275 verified reviews (52 Marketplace · 84 Google · 139 web), technical SEO.
 
 ## Core skills
 - Languages: Python, TypeScript, Rust, C++, JavaScript, SQL

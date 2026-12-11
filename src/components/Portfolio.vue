@@ -91,7 +91,7 @@ const convCopy = {
         refs: 'Referencias profesionales disponibles a solicitud.',
         menu: 'Menú',
         where: 'Caracas, Venezuela · 100 % remoto · UTC−4',
-        hire: 'Fácil de contratar: como contratista independiente (W-8BEN) o vía EOR como Deel. No necesitas entidad en Venezuela.',
+        hire: 'Contratación directa B2B: contrato de servicios como profesional independiente (W-8BEN), facturación mensual en USD.',
         intro: 'Agendar llamada',
     },
     en: {
@@ -103,7 +103,7 @@ const convCopy = {
         refs: 'Professional references available on request.',
         menu: 'Menu',
         where: 'Caracas, Venezuela · 100% remote · UTC−4',
-        hire: 'Easy to hire: as an independent contractor (W-8BEN) or through an EOR such as Deel. No local entity needed.',
+        hire: 'Direct B2B contracting: independent services agreement (W-8BEN), invoiced monthly in USD.',
         intro: 'Book an intro call',
     },
 }
@@ -210,7 +210,7 @@ const dropUrl = 'https://dropaudioccs.com'
 const dropDemoUrl = 'https://dropaudioccs.com/asesorate'
 const dropBoardUrl = '/dropaudioccs-portafolio'
 const flagStack = ['Nuxt 3', 'Vue 3 · SSR', 'Supabase', 'PostgreSQL · RLS', 'Vercel', 'Web Push', 'Tailwind']
-const flagMetricDefs = [{ n: 102, suffix: '+' }, { n: 19, suffix: '' }, { n: 6, suffix: '' }]
+const flagMetricDefs = [{ n: 275, suffix: '' }, { n: 19, suffix: '' }, { n: 6, suffix: '' }]
 const flagIcons = ['fa-solid fa-wand-magic-sparkles', 'fa-solid fa-code-compare', 'fa-solid fa-wallet', 'fa-solid fa-gauge-high']
 const flagMetrics = computed(() => flagMetricDefs.map((d, i) => ({ ...d, label: t.value.flagship.metrics[i] })))
 const flagFeatures = computed(() => t.value.flagship.features.map((f, i) => ({ icon: flagIcons[i], ...f })))
@@ -335,8 +335,8 @@ const projects: Project[] = [
             en: 'Complete e-commerce in production with an admin panel: catalog, multi-currency checkout, audio recommender and real-time deliveries.',
         },
         proof: {
-            es: '120+ reseñas verificadas · pagos en tres monedas',
-            en: '120+ verified reviews · checkout in three currencies',
+            es: '275 reseñas verificadas · pagos en tres monedas',
+            en: '275 verified reviews · checkout in three currencies',
         },
     },
     {

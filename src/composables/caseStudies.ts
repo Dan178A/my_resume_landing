@@ -37,18 +37,18 @@ const allCaseStudies: CaseStudy[] = [
         cat: 'web',
         kind: { es: 'Producto propio, en producción', en: 'My own product, in production' },
         title: { es: 'DropAudio CCS', en: 'DropAudio CCS' },
-        outcome: { to: '120+', label: { es: 'reseñas verificadas de clientes reales', en: 'verified reviews from real customers' } },
+        outcome: { to: '275', label: { es: 'reseñas verificadas de clientes reales', en: 'verified reviews from real customers' } },
         problem: {
-            es: 'Un distribuidor de audio en Venezuela vendía por WhatsApp y hojas de cálculo: sin catálogo navegable, con precios en tres monedas que cambian a diario y entregas coordinadas a mano.',
-            en: 'An audio distributor in Venezuela sold through WhatsApp and spreadsheets: no browsable catalog, prices in three currencies that change daily, and deliveries coordinated by hand.',
+            es: 'Mi tienda de audio KZ vendía por WhatsApp y hojas de cálculo: sin catálogo navegable, con precios en tres monedas que cambian a diario y entregas coordinadas a mano.',
+            en: 'My KZ audio store sold through WhatsApp and spreadsheets: no browsable catalog, prices in three currencies that change daily, and deliveries coordinated by hand.',
         },
         built: {
             es: 'Una sola app en Nuxt 3 y Supabase con la tienda pública y el panel de administración: recomendador de audífonos en 3 pasos, comparador técnico, checkout en USDT, Zinli y Pago Móvil con tasas BCV en vivo, inventario, entregas por km y avisos push.',
             en: 'A single Nuxt 3 and Supabase app covering the public store and the admin panel: a 3-step headphone recommender, a technical comparator, checkout in USDT, Zinli and Pago Móvil with live BCV rates, inventory, per-km deliveries and push alerts.',
         },
         result: {
-            es: 'La tienda opera a diario. Si Supabase cae, el catálogo de respaldo sigue vendiendo y el checkout igual arma el pedido por WhatsApp.',
-            en: 'The store runs every day. If Supabase goes down, the backup catalog keeps selling and checkout still builds the order over WhatsApp.',
+            es: 'La tienda opera a diario con 275 reseñas verificadas. Si Supabase cae, el catálogo de respaldo sigue vendiendo y el checkout igual arma el pedido por WhatsApp. Ventas y entregas las lleva el equipo; mi rol es producto, arquitectura e infraestructura.',
+            en: 'The store runs every day with 275 verified reviews. If Supabase goes down, the backup catalog keeps selling and checkout still builds the order over WhatsApp. Sales and deliveries are handled by the team; my role is product, architecture and infrastructure.',
         },
         facts: [
             { es: '19 modelos en catálogo', en: '19 models in the catalog' },

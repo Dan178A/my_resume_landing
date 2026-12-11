@@ -145,7 +145,7 @@ npm run test:unit
 **Ingeniero de Software Senior — Full Stack & IA**, con sede en Caracas, Venezuela, disponible para roles remotos.
 
 - **Lead Performance & Systems Engineer** en Ea2technology (Canadá, remoto) — Digital Twin industrial y arquitectura WebSocket full-duplex que redujo la latencia de 200–500 ms a 1–10 ms.
-- **Fundador & Arquitecto de Software** de DropAudio CCS — e-commerce en producción sobre Nuxt 3 + Supabase, con 120+ reseñas verificadas.
+- **Fundador & Arquitecto de Software** de DropAudio CCS — e-commerce en producción sobre Nuxt 3 + Supabase, con 275 reseñas verificadas (52 Marketplace · 84 Google · 139 web).
 - **Consultor de Rendimiento & Ingeniero de Algoritmos** (freelance, sector marítimo/petrolero) — motores de estabilización de video con optical flow y FlowNet.
 - **B.Sc. en Ciencias de la Computación** — LUZ-IUTA, Universidad del Zulia.
 
@@ -269,7 +269,7 @@ npm run test:unit
 **Senior Software Engineer — Full Stack & AI**, based in Caracas, Venezuela, available for remote roles.
 
 - **Lead Performance & Systems Engineer** at Ea2technology (Canada, remote) — industrial Digital Twin and a full-duplex WebSocket architecture that cut latency from 200–500 ms to 1–10 ms.
-- **Founder & Software Architect** of DropAudio CCS — a production e-commerce platform on Nuxt 3 + Supabase with 126 verified reviews.
+- **Founder & Software Architect** of DropAudio CCS — a production e-commerce platform on Nuxt 3 + Supabase with 275 verified reviews (52 Marketplace · 84 Google · 139 web).
 - **Software Performance Consultant & Algorithm Engineer** (freelance, maritime/oil sector) — video stabilization engines using optical flow and FlowNet.
 - **B.Sc. in Computer Science** — LUZ-IUTA, University of Zulia.
 

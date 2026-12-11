@@ -16,21 +16,21 @@ const page = usePage()
 
 const seo = {
   en: {
-    title: 'Daniel Silva — Senior Backend Engineer · Real-Time Systems',
+    title: 'Daniel Silva — Senior Backend & Real-Time Systems Engineer',
     description:
-      'Senior Backend Engineer with 5+ years in production: real-time WebSockets at 1–10 ms, industrial IoT and offline-first systems. 7 open-source systems with CI.',
+      'Senior Backend & Real-Time Systems Engineer with 5+ years in production: real-time WebSockets at 1–10 ms, industrial IoT and offline-first systems. 7 open-source systems with CI.',
     social:
-      'Senior Backend Engineer, 5+ years in production: real-time systems at 1–10 ms, industrial IoT, offline-first. 7 open-source systems with passing CI.',
+      'Senior Backend & Real-Time Systems Engineer, 5+ years in production: real-time systems at 1–10 ms, industrial IoT, offline-first. 7 open-source systems with passing CI.',
     locale: 'en_US',
     altLocale: 'es_ES',
     path: '/',
   },
   es: {
-    title: 'Daniel Silva — Senior Backend Engineer · Sistemas en Tiempo Real',
+    title: 'Daniel Silva — Ingeniero Backend & Sistemas en Tiempo Real',
     description:
-      'Senior Backend Engineer con 5+ años en producción: WebSockets en tiempo real a 1–10 ms, IoT industrial y offline-first. 7 sistemas open source con CI.',
+      'Ingeniero Backend & de Sistemas en Tiempo Real con 5+ años en producción: WebSockets a 1–10 ms, IoT industrial y offline-first. 7 sistemas open source con CI.',
     social:
-      'Senior Backend Engineer, 5+ años en producción: tiempo real a 1–10 ms, IoT industrial, offline-first. 7 sistemas open source con CI.',
+      'Ingeniero Backend & de Sistemas en Tiempo Real, 5+ años en producción: tiempo real a 1–10 ms, IoT industrial, offline-first. 7 sistemas open source con CI.',
     locale: 'es_ES',
     altLocale: 'en_US',
     path: '/es',
@@ -39,11 +39,11 @@ const seo = {
 
 const servicesSeo = {
   en: {
-    title: 'Freelance Real-Time Systems Engineer — Services | Daniel Silva',
+    title: 'Senior Backend & Real-Time Systems Engineer — Freelance Services | Daniel Silva',
     description: 'Performance and architecture audits, real-time and offline-first systems, fractional engineering, and SEO/GEO landing pages. Clear scope and visible rates.',
   },
   es: {
-    title: 'Ingeniero freelance de sistemas en tiempo real | Daniel Silva',
+    title: 'Ingeniero backend y de sistemas en tiempo real — Servicios freelance | Daniel Silva',
     description: 'Auditorías de rendimiento y arquitectura, sistemas en tiempo real y offline-first, ingeniería fraccional y landings SEO/GEO. Alcance claro y tarifas visibles.',
   },
 } as const

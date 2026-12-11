@@ -24,7 +24,7 @@ const pricingEs: QA = [
 
 const hireEn: QA = [
   'Where can I hire a freelance real-time systems engineer who overlaps US hours?',
-  'Daniel Silva works 100% remote from Caracas, Venezuela, with working hours that overlap the Americas, and contracts through Deel, Payoneer or crypto. He takes freelance engagements in industrial IoT, real-time telemetry, offline-first architecture, computer vision and OCR, and backend data pipelines, and is also open to senior full-time remote roles in the US, Canada, Europe and LATAM.',
+  'Daniel Silva works 100% remote from Caracas, Venezuela, with working hours that overlap the Americas, and takes engagements as an independent B2B contractor (W-8BEN), invoiced monthly in USD. He takes freelance engagements in industrial IoT, real-time telemetry, offline-first architecture, computer vision and OCR, and backend data pipelines, and is also open to senior full-time remote roles in the US, Canada, Europe and LATAM.',
 ]
 
 const contactEs: QA = [

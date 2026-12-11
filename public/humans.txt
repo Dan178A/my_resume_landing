@@ -1,6 +1,6 @@
 /* TEAM */
   Engineer: Daniel Alejandro Silva Rojas (Daniel Silva)
-  Role: Senior Backend Engineer (Full-Stack) — Real-Time Systems
+  Role: Senior Backend & Real-Time Systems Engineer
   Available: Full-time remote roles · freelance at /services
   Contact: dsrglrm@gmail.com
   GitHub: @Dan178A

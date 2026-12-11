@@ -53,9 +53,9 @@ const messages = {
     es: {
         nav: { home: 'Perfil', freelance: 'Servicios freelance', flagship: 'Caso destacado', impact: 'Impacto', systems: 'Sistemas', experience: 'Experiencia', services: 'Servicios', specialties: 'Especialidades', projects: 'Proyectos', education: 'Formación', stack: 'Stack', contact: 'Contacto' },
         hero: {
-            role: 'Senior Backend Engineer · Full-Stack · Sistemas en Tiempo Real',
+            role: 'Senior Backend & Real-Time Systems Engineer · TypeScript/Node · Python · Rust',
             available: 'Disponible de inmediato para roles remotos a tiempo completo',
-            roleFreelance: 'Ingeniero de Software y Sistemas · Tiempo Real e IoT Industrial',
+            roleFreelance: 'Senior Backend & Real-Time Systems Engineer · Freelance',
             availableFreelance: 'Disponible para proyectos freelance',
             wordsPrefix: 'Construyo',
             words: ['Sistemas en Tiempo Real', 'IoT Industrial', 'Arquitectura Offline-First', 'IA Aplicada'],
@@ -85,7 +85,7 @@ const messages = {
                 { icon: 'fa-solid fa-gauge-high', metric: '1–10 ms', label: 'Latencia en tiempo real', desc: 'Reemplacé polling HTTP por una arquitectura WebSocket full-duplex: de 200–500 ms a 1–10 ms y hasta −95% de ancho de banda.' },
                 { icon: 'fa-solid fa-industry', metric: '5 años', label: 'Operando sin supervisión', desc: 'Sistema de control de hardware industrial en red, diseñado y mantenido como autor principal, en uso real en campo sin soporte técnico presente.' },
                 { icon: 'fa-solid fa-plug-circle-xmark', metric: '100%', label: 'Operación offline', desc: 'Ecosistema offline-first con sincronización bidireccional nube↔local: la planta trabaja sin internet y reconcilia al volver.' },
-                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'Producto de punta a punta', desc: 'Construí y opero DropAudio CCS, un e-commerce en producción: Nuxt 3 + Supabase/PostgreSQL, checkout multimoneda y 120+ reseñas verificadas.' },
+                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'Producto de punta a punta', desc: 'Construí y opero DropAudio CCS, un e-commerce en producción: Nuxt 3 + Supabase/PostgreSQL, checkout multimoneda y 275 reseñas verificadas (52 Marketplace · 84 Google · 139 web).' },
             ],
         },
         systems: {
@@ -154,7 +154,7 @@ const messages = {
         services: {
             title: 'Trabajemos juntos',
             subtitle: 'Cuatro formas de contratarme, de una landing a un sistema completo. Alcance y precio claros desde la primera llamada.',
-            rate: 'Por hora: $35–65 USD según el tipo de trabajo · También presupuesto cerrado por alcance · Pago vía Deel, Payoneer o cripto',
+            rate: 'Por hora: $35–65 USD según el tipo de trabajo · También presupuesto cerrado por alcance · Pago por transferencia internacional o stablecoins',
             from: 'Desde',
             cta: 'Solicitar propuesta',
             items: [
@@ -196,7 +196,7 @@ const messages = {
         },
         experience: {
             title: '¿Dónde ha trabajado Daniel Silva?',
-            subtitle: 'Cinco años enviando software a producción para clientes industriales en Canadá y el sector marítimo/petrolero.',
+            subtitle: 'Cinco años enviando software a producción para clientes industriales en Canadá y el sector marítimo/petrolero. Los contratos de consultoría se ejecutaron por horas, en paralelo a mi rol principal.',
             present: 'Presente',
             items: [
                 {
@@ -212,7 +212,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contrato)', company: 'VIC · Vessel Inspection', location: 'Remoto · Marítimo / Oil & Gas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contrato)', company: 'VIC · Vessel Inspection', location: 'Remoto · Marítimo / Oil & Gas · Por horas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Construí y contenericé servicios backend con NestJS y Docker, con pipelines CI/CD en GitLab CI, GitHub Actions y AWS CodePipeline.',
                         'Auditoría de 4 stacks: detecté 3 fugas de memoria y cuellos de botella de concurrencia procesando nubes de hasta 1,2 M de puntos; un proceso secuencial bajó de 12–14 h a 5 h y la navegación de datos de ~1 s a 15–20 ms.',
@@ -242,11 +242,6 @@ const messages = {
             ],
             certsTitle: 'Certificaciones',
             certs: [
-                'Vue.js 2 Profesional — Platzi (2024)',
-                'TypeScript: Tipos y Funciones Avanzadas — Platzi (2024)',
-                'Fundamentos de TypeScript — Platzi (2024)',
-                'Optimización Web — Platzi (2024)',
-                'Python: NumPy y Pandas — Platzi (2024)',
                 'Introducción a la IA Generativa — Duke University / Coursera (2025)',
             ],
             langTitle: 'Idiomas',
@@ -281,7 +276,7 @@ const messages = {
                 desc: 'Asistentes de voz conversacionales (Rust + Python), transcripción y síntesis en streaming, WebSockets full-duplex y detección de eventos sobre datos de sensores.',
             },
             web: {
-                title: 'Plataformas Full-Stack',
+                title: 'Backend, Tiempo Real & Plataformas',
                 desc: 'Productos completos con Vue 3 y Nuxt 3: e-commerce con panel de administración, plataformas industriales con visualización 2D/3D y despliegues en AWS, Vercel y edge.',
             },
             api: {
@@ -324,7 +319,7 @@ const messages = {
             subtitle: 'Herramientas que uso a diario.',
         },
         contact: {
-            title: '¿Contratando un ingeniero backend o full-stack?',
+            title: '¿Contratando un ingeniero backend y de tiempo real?',
             subtitle: 'Respondo en menos de 24 horas. Con gusto hago una prueba técnica o recorro cualquiera de estos sistemas en una llamada.',
             titleFreelance: '¿Tienes un sistema que arreglar o construir?',
             subtitleFreelance: 'Respondo en menos de 24 horas. Primera llamada de 30 minutos sin costo para revisar tu caso.',
@@ -363,9 +358,9 @@ const messages = {
     en: {
         nav: { home: 'Profile', freelance: 'Freelance services', flagship: 'Case study', impact: 'Impact', systems: 'Systems', experience: 'Experience', services: 'Services', specialties: 'Specialties', projects: 'Projects', education: 'Education', stack: 'Stack', contact: 'Contact' },
         hero: {
-            role: 'Senior Backend Engineer · Full-Stack · Real-Time Systems',
+            role: 'Senior Backend & Real-Time Systems Engineer · TypeScript/Node · Python · Rust',
             available: 'Available now for full-time remote roles',
-            roleFreelance: 'Software & Systems Engineer · Real-Time and Industrial IoT',
+            roleFreelance: 'Senior Backend & Real-Time Systems Engineer · Freelance',
             availableFreelance: 'Available for freelance projects',
             wordsPrefix: 'I build',
             words: ['Real-Time Systems', 'Industrial IoT', 'Offline-First Architecture', 'Applied AI'],
@@ -395,7 +390,7 @@ const messages = {
                 { icon: 'fa-solid fa-gauge-high', metric: '1–10 ms', label: 'Real-time latency', desc: 'Replaced HTTP polling with a full-duplex WebSocket architecture: from 200–500 ms down to 1–10 ms and up to −95% bandwidth.' },
                 { icon: 'fa-solid fa-industry', metric: '5 yrs', label: 'Running unattended', desc: 'A networked industrial hardware-control system, designed and maintained as principal author, in real field use with no technical support on site.' },
                 { icon: 'fa-solid fa-plug-circle-xmark', metric: '100%', label: 'Offline operation', desc: 'Offline-first ecosystem with bidirectional cloud↔local sync: the plant works with no internet and reconciles when it returns.' },
-                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'End-to-end product', desc: 'Built and run DropAudio CCS, a live e-commerce platform: Nuxt 3 + Supabase/PostgreSQL, multi-currency checkout and 120+ verified reviews.' },
+                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'End-to-end product', desc: 'Built and run DropAudio CCS, a live e-commerce platform: Nuxt 3 + Supabase/PostgreSQL, multi-currency checkout and 275 verified reviews (52 Marketplace · 84 Google · 139 web).' },
             ],
         },
         systems: {
@@ -464,7 +459,7 @@ const messages = {
         services: {
             title: 'Work with me',
             subtitle: 'Four ways to hire me, from a landing page to a full system. Clear scope and price from the first call.',
-            rate: 'Hourly: $35–65 USD depending on the work · Fixed-scope quotes available · Paid via Deel, Payoneer or crypto',
+            rate: 'Hourly: $35–65 USD depending on the work · Fixed-scope quotes available · Paid by international transfer or stablecoins',
             from: 'From',
             cta: 'Request a proposal',
             items: [
@@ -506,7 +501,7 @@ const messages = {
         },
         experience: {
             title: 'Where has Daniel Silva worked?',
-            subtitle: 'Five years shipping software to production for industrial clients in Canada and the maritime/oil sector.',
+            subtitle: 'Five years shipping software to production for industrial clients in Canada and the maritime/oil sector. Consulting contracts ran part-time, in parallel with my main role.',
             present: 'Present',
             items: [
                 {
@@ -522,7 +517,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contract)', company: 'VIC · Vessel Inspection', location: 'Remote · Maritime / Oil & Gas', period: 'Jan 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contract)', company: 'VIC · Vessel Inspection', location: 'Remote · Maritime / Oil & Gas · Part-time', period: 'Jan 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Built and containerized backend services with NestJS and Docker, with CI/CD pipelines on GitLab CI, GitHub Actions and AWS CodePipeline.',
                         'Audited 4 stacks and found 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job went from 12–14 h to 5 h and data navigation from ~1 s to 15–20 ms.',
@@ -552,11 +547,6 @@ const messages = {
             ],
             certsTitle: 'Certifications',
             certs: [
-                'Vue.js 2 Professional — Platzi (2024)',
-                'TypeScript: Advanced Types & Functions — Platzi (2024)',
-                'TypeScript Fundamentals — Platzi (2024)',
-                'Web Optimization — Platzi (2024)',
-                'Python: NumPy & Pandas — Platzi (2024)',
                 'Introduction to Generative AI — Duke University / Coursera (2025)',
             ],
             langTitle: 'Languages',
@@ -591,7 +581,7 @@ const messages = {
                 desc: 'Conversational voice assistants (Rust + Python), streaming transcription and synthesis, full-duplex WebSockets and event detection over sensor data.',
             },
             web: {
-                title: 'Full-Stack Platforms',
+                title: 'Backend, Real-Time & Platforms',
                 desc: 'Complete products with Vue 3 and Nuxt 3: e-commerce with admin panel, industrial platforms with 2D/3D visualization, and deployments on AWS, Vercel and the edge.',
             },
             api: {
@@ -634,7 +624,7 @@ const messages = {
             subtitle: 'Tools I use every day.',
         },
         contact: {
-            title: 'Hiring a backend or full-stack engineer?',
+            title: 'Hiring a backend and real-time engineer?',
             subtitle: "I reply within 24 hours. Happy to do a technical screen or walk you through any of these systems on a call.",
             titleFreelance: 'Got a system to fix or build?',
             subtitleFreelance: 'I reply within 24 hours. First 30-minute call is free to review your case.',
