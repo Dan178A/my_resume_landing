@@ -16,21 +16,21 @@ const page = usePage()
 
 const seo = {
   en: {
-    title: 'Daniel Silva — Senior Backend Engineer (Full-Stack) | Node.js · TypeScript · Python · Rust | Remote',
+    title: 'Daniel Silva — Senior Backend Engineer · Real-Time Systems',
     description:
-      'Daniel Silva (Daniel Alejandro Silva Rojas) — Senior Backend Engineer with full-stack delivery and 5+ years in production: real-time systems and WebSockets (1–10 ms latency), microservices on AWS, PostgreSQL, Docker and CI/CD. Node.js/TypeScript, Python, Rust, C++, Vue/Nuxt. Open to full-time remote roles; hireable as a contractor (W-8BEN) or via EOR.',
+      'Senior Backend Engineer with 5+ years in production: real-time WebSockets at 1–10 ms, industrial IoT and offline-first systems. 7 open-source systems with CI.',
     social:
-      'Senior Backend Engineer (full-stack), 5+ years in production: real-time systems at 1–10 ms, AWS microservices, PostgreSQL. Node.js/TypeScript, Python, Rust. Open to full-time remote roles.',
+      'Senior Backend Engineer, 5+ years in production: real-time systems at 1–10 ms, industrial IoT, offline-first. 7 open-source systems with passing CI.',
     locale: 'en_US',
     altLocale: 'es_ES',
     path: '/',
   },
   es: {
-    title: 'Daniel Silva — Senior Backend Engineer (Full-Stack) | Node.js · TypeScript · Python · Rust | Remoto',
+    title: 'Daniel Silva — Senior Backend Engineer · Sistemas en Tiempo Real',
     description:
-      'Daniel Silva (Daniel Alejandro Silva Rojas) — Senior Backend Engineer con entrega full-stack y 5+ años en producción: sistemas en tiempo real y WebSockets (1–10 ms), microservicios en AWS, PostgreSQL, Docker y CI/CD. Node.js/TypeScript, Python, Rust, C++, Vue/Nuxt. Disponible para roles remotos a tiempo completo.',
+      'Senior Backend Engineer con 5+ años en producción: WebSockets en tiempo real a 1–10 ms, IoT industrial y offline-first. 7 sistemas open source con CI.',
     social:
-      'Senior Backend Engineer (full-stack), 5+ años en producción: tiempo real a 1–10 ms, microservicios en AWS, PostgreSQL. Node.js/TypeScript, Python, Rust. Disponible para roles remotos.',
+      'Senior Backend Engineer, 5+ años en producción: tiempo real a 1–10 ms, IoT industrial, offline-first. 7 sistemas open source con CI.',
     locale: 'es_ES',
     altLocale: 'en_US',
     path: '/es',
@@ -39,12 +39,12 @@ const seo = {
 
 const servicesSeo = {
   en: {
-    title: 'Daniel Silva — Freelance Real-Time & Industrial Systems Engineer | Services and Rates',
-    description: 'Freelance services by Daniel Silva: performance and architecture audits, custom real-time and offline-first systems, fractional systems engineering and landing pages with SEO/GEO. Clear scope and rates; paid via Deel, Payoneer or crypto.',
+    title: 'Freelance Real-Time Systems Engineer — Services | Daniel Silva',
+    description: 'Performance and architecture audits, real-time and offline-first systems, fractional engineering, and SEO/GEO landing pages. Clear scope and visible rates.',
   },
   es: {
-    title: 'Daniel Silva — Ingeniero Freelance de Sistemas en Tiempo Real e Industriales | Servicios y tarifas',
-    description: 'Servicios freelance de Daniel Silva: auditorías de rendimiento y arquitectura, sistemas a medida en tiempo real y offline-first, ingeniero de sistemas fraccional y landings con SEO/GEO. Alcance y tarifas claras; pago vía Deel, Payoneer o cripto.',
+    title: 'Ingeniero freelance de sistemas en tiempo real | Daniel Silva',
+    description: 'Auditorías de rendimiento y arquitectura, sistemas en tiempo real y offline-first, ingeniería fraccional y landings SEO/GEO. Alcance claro y tarifas visibles.',
   },
 } as const
 

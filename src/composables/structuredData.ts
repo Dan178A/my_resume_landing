@@ -7,6 +7,8 @@ import type { Lang, Page } from './useI18n'
 
 const SITE = 'https://www.danielsilvarojas.dev'
 const PERSON = { '@id': `${SITE}/#person` }
+/* Fecha del último cambio de contenido: se mantiene alineada con el sitemap. */
+const MODIFIED = '2026-12-11'
 
 type QA = [question: string, answer: string]
 
@@ -45,6 +47,10 @@ const faqs: Record<Page, Record<Lang, QA[]>> = {
         'Can a plant system keep working with no internet and sync later?',
         'Yes, with an offline-first architecture. Daniel Silva has shipped a desktop ecosystem that runs 100% offline on plant floors and reconciles bidirectionally with the cloud when connectivity returns, using per-endpoint sync state, connectivity detection and retries, so no field work is lost. It ships as a self-contained installer that resolves its own dependencies.',
       ],
+      [
+        'Does Daniel Silva publish open-source software?',
+        'Yes: seven public systems with passing CI — KipuGrid (multi-tenant PostgreSQL RLS), FolioPress (JSON → Typst → PDF and DOCX), BridgeMind (whitelisted RPC plus cited RAG), SyncShell (offline-first desktop with an atomic updater), PinLens (georeferenced photo evidence on 2D plans), MeshPulse (Rust/WASM 3D mesh cleanup) and CloakReel (fail-closed leak gate). Together they carry 575 automated tests, all public at github.com/Dan178A.',
+      ],
       hireEn,
     ],
     es: [
@@ -58,7 +64,11 @@ const faqs: Record<Page, Record<Lang, QA[]>> = {
       ],
       [
         '¿Puedo ver el código de sus sistemas de producción?',
-        'Los cuatro sistemas de producción son repositorios privados de cliente bajo confidencialidad, por lo que se describe la arquitectura y las decisiones técnicas, nunca datos del negocio. El código abierto disponible está en github.com/Dan178A y la arquitectura de los sistemas privados se puede recorrer en una llamada.',
+        'Los cuatro sistemas de producción son repositorios privados de cliente bajo confidencialidad, por lo que se describe la arquitectura y las decisiones técnicas, nunca datos del negocio. El código abierto son siete sistemas públicos en github.com/Dan178A, y la arquitectura de los sistemas privados se puede recorrer en una llamada.',
+      ],
+      [
+        '¿Publica Daniel Silva software open source?',
+        'Sí: siete sistemas públicos con CI en verde — KipuGrid (RLS multi-tenant en PostgreSQL), FolioPress (JSON → Typst → PDF y DOCX), BridgeMind (RPC con whitelist y RAG con citas), SyncShell (escritorio offline-first con actualizador atómico), PinLens (evidencia fotográfica sobre planos 2D), MeshPulse (limpieza de mallas 3D en Rust/WASM) y CloakReel (compuerta anti-fugas fail-closed). Suman 575 pruebas automatizadas, todas públicas en github.com/Dan178A.',
       ],
       contactEs,
     ],
@@ -78,6 +88,7 @@ export function pageStructuredData(lang: Lang, page: Page, url: string, name: st
     inLanguage: lang,
     isPartOf: { '@id': `${SITE}/#website` },
     about: PERSON,
+    dateModified: MODIFIED,
     ...(page === 'home' ? { mainEntity: PERSON } : {}),
   }
   const faqNode = {

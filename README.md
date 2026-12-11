@@ -37,9 +37,9 @@
 
 ### ✨ Sobre el proyecto
 
-Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee, count-up), un caso de estudio en profundidad de mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y un visor de CV con 4 variantes (idioma × perfil).
+Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee, count-up), once casos de estudio —cada uno con su propia animación HyperFrames—, entre ellos mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y los siete sistemas open source con CI, y un visor de CV con 4 variantes (idioma × perfil).
 
-> Cinco años y cuatro sistemas en producción: telemetría en tiempo real (1–10 ms), control de hardware IoT industrial en red, ecosistemas offline-first e IA aplicada. Disponible para proyectos freelance y roles senior remotos.
+> Cinco años, cuatro sistemas privados en producción y siete sistemas open source con CI: telemetría en tiempo real (1–10 ms), control de hardware IoT industrial en red, ecosistemas offline-first e IA aplicada. Disponible para proyectos freelance y roles senior remotos.
 
 ### 🚀 Demo en vivo
 
@@ -163,9 +163,9 @@ npm run test:unit
 
 ### ✨ About the project
 
-This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee, count-up stats), an in-depth case study of my flagship project (**DropAudio CCS**, a live e-commerce platform), and a multi-profile resume viewer (4 combinations).
+This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee, count-up stats), eleven case studies —each with its own HyperFrames animation— including my flagship project (**DropAudio CCS**, a live e-commerce platform) and the seven open-source systems with CI, plus a multi-profile resume viewer (4 combinations).
 
-> Five years and four production systems: real-time telemetry (1–10 ms), networked industrial IoT hardware control, offline-first ecosystems and applied AI. Available for freelance projects and senior remote roles.
+> Five years, four private production systems and seven open-source systems with CI: real-time telemetry (1–10 ms), networked industrial IoT hardware control, offline-first ecosystems and applied AI. Available for freelance projects and senior remote roles.
 
 ### 🚀 Live demo
 

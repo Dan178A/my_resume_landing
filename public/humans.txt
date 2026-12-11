@@ -8,7 +8,7 @@
   From: Caracas, Venezuela
 
 /* SITE */
-  Last update: 2026-09-08
+  Last update: 2026-12-11
   Language: English / Spanish
   Stack: Vue 3, Vite, TypeScript, Pinia, Vue Router
   Hosting: Vercel

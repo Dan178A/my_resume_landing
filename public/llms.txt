@@ -6,7 +6,8 @@
 > applications, offline-first ecosystems that keep operating without internet and reconcile with
 > the cloud, industrial time-series analysis, and applied AI (audio transcription/synthesis,
 > voice assistants, computer vision). He also built and runs DropAudio CCS, an
-> e-commerce platform in production. Based in Caracas, Venezuela; works 100% remote. Open to
+> e-commerce platform in production, and is the author of seven open-source systems with passing CI
+> (Go, Rust, TypeScript, Python) at github.com/Dan178A. Based in Caracas, Venezuela; works 100% remote. Open to
 > full-time remote roles (hireable as a contractor with W-8BEN or via an EOR such as Deel) and to
 > freelance engagements (https://www.danielsilvarojas.dev/services). Spanish (native), English (B2, professional).
 
