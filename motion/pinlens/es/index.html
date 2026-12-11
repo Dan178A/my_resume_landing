@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=800" />
+<title>pinlens es</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .plan{position:relative;margin-top:12px;height:420px;border:1px solid rgba(205,168,96,.35);border-radius:12px;
+    background:
+      linear-gradient(rgba(205,168,96,.10) 1px,transparent 1px) 0 0/64px 64px,
+      linear-gradient(90deg,rgba(205,168,96,.10) 1px,transparent 1px) 0 0/64px 64px,
+      radial-gradient(circle at 70% 20%,#241c10,#0f0d09 70%);
+    overflow:hidden}
+  .pin{position:absolute;width:22px;height:22px;border-radius:50%;background:#CDA860;box-shadow:0 0 0 6px rgba(205,168,96,.18)}
+  .pin::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(205,168,96,.45)}
+  .coord{position:absolute;left:22px;bottom:18px;font-family:monospace;font-size:22px;color:#E8D5A8}
+  .workers{display:flex;gap:12px;margin-top:18px}
+  .workers .chip{font-size:21px}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<h2 id="h">Coordenadas que no dependen del zoom</h2><p class="sub">Cada pin, una fracción del plano</p>
+<div class="plan" id="plan"><span class="pin" id="p0" style="left:22%;top:30%"></span><span class="pin" id="p1" style="left:62%;top:26%"></span><span class="pin" id="p2" style="left:44%;top:62%"></span><span class="pin" id="p3" style="left:74%;top:70%"></span><span class="coord" id="coord">(0..1, 0..1)</span></div>
+<div class="workers" id="workers"><span class="chip">EXIF</span><span class="chip">miniaturas</span><span class="chip">WebSocket</span></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#plan",{opacity:0,scale:.98,duration:.5},.55);
+tl.from(".pin",{scale:0,transformOrigin:"50% 50%",duration:.45,ease:"back.out(2)",stagger:.35},1.1);
+tl.from("#coord",{opacity:0,y:8,duration:.4},3);
+tl.from(".workers .chip",{opacity:0,y:10,duration:.35,stagger:.18},3.4);
+
+window.__timelines["main"] = tl;
+</script></body></html>

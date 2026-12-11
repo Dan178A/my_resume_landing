@@ -77,11 +77,28 @@
 
 ## Public projects
 - DropAudio CCS — Nuxt 3 · Supabase · Vercel — production e-commerce platform.
+- DropAudio CCS × Mercado Libre — Nuxt 3 · Supabase Edge Functions · Mercado Libre API — marketplace
+  integration in production, running the store's real account: listing prices computed from the web
+  price, the BCV rate and the fee and recalculated 3 times a day; stock synced web ↔ Mercado Libre
+  (kits included, returned if a sale fails); listing from the catalog with category prediction;
+  after-sales panel. OAuth 2.0 → webhook → event queue in Postgres → worker → Mercado Libre API.
 - RealtimeVoiceAssistant — Rust · Python · Gemini Live — real-time conversational voice assistant.
 - System Stabilization Interpolation — Python · PyTorch · OpenCV — degree thesis on video stabilization.
 - extract_rif — FastAPI · PaddleOCR — OCR microservice extracting structured data from documents.
 - FlowNet_Video_Stabilization — Python · PyTorch — deep-learning video stabilization from optical flow.
 - Camara_OCR_Python — Python · PyQt5 · OpenCV — industrial inspection support tool with computer vision and OCR (private).
+
+### Open-source ecosystem (public, every repository with its own CI pipeline)
+- KipuGrid — https://github.com/Dan178A/kipugrid — Go · PostgreSQL 17 (FORCE ROW LEVEL SECURITY) · Nuxt 4 — catalog-driven multi-tenant operations workspace where the database engine enforces isolation. 32 Go tests (6 against real PostgreSQL: cross-organization isolation, concurrency, no-context) and 25 web tests.
+- FolioPress — https://github.com/Dan178A/foliopress — Go · Typst 0.15 · Next.js 15 — deterministic JSON → Typst → PDF report compiler (plus a native OOXML DOCX exporter) with millimetre-only layout, bundled fonts and byte-for-byte reproducible output. 75 Go test runs against real Typst and 45 web tests.
+- BridgeMind — https://github.com/Dan178A/bridgemind — FastAPI · Qdrant · PostgreSQL 17 — conversational copilot where the model never writes SQL: deterministic intent router, closed-whitelist RPC dispatcher with `SET LOCAL` per call, and RAG answers with document/page citations. 107 Python tests against real PostgreSQL and Qdrant, 10 widget tests.
+- SyncShell — https://github.com/Dan178A/syncshell — Tauri 2 · Rust · SQLite WAL · Vue 3 · Go — offline-first desktop shell with an idempotent outbox, a job queue with progress and an atomic updater (SHA-256 first, zip-slip blocked, `.pending` swap and rollback). 43 Rust, 15 Go and 17 UI tests.
+- PinLens — https://github.com/Dan178A/pinlens — Go · fsnotify · WebSockets · Next.js 15 — georeferenced photo evidence anchored to 2D plans in normalized (0..1, 0..1) coordinates, with a non-blocking ingest worker pool and an append-only capture history. 47 Go tests (PostgreSQL integration) and 20 web tests.
+- MeshPulse — https://github.com/Dan178A/meshpulse — Rust → WebAssembly · Three.js · Nuxt 4 — 3D studio that welds vertices, repairs normals, smooths and decimates meshes in Rust before handing flat buffers to BufferGeometry; imports STL/OBJ/PLY/GLB and exports STL/OBJ. 34 Rust and 18 web tests, including a test of the real WASM bridge.
+- CloakReel — https://github.com/Dan178A/cloakreel — Rust CLI · Nuxt 4 — fail-closed leak gate that audits text, EXIF metadata and `ffprobe` video tags, masks every match in logs and JSON, and verifies the static Hub export contains no drafts. 61 Rust and 26 web tests.
+
+Together: seven public repositories, seven CI pipelines, 575 automated tests and no credentials in source
+(each environment defines its own from `.env.example`). All repositories: https://github.com/Dan178A?tab=repositories
 
 ## Confidentiality
 Client systems live in private repositories under confidentiality. Architecture, decisions and

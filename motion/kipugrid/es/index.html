@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=800" />
+<title>kipugrid es</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .flow{display:flex;align-items:center;gap:20px;margin-top:12px}
+  .orgs{display:flex;flex-direction:column;gap:12px}
+  .org{width:252px;padding:16px 20px;border:1px solid rgba(250,249,247,.16);border-radius:12px;background:rgba(22,19,13,.85)}
+  .org b{display:block;font-size:24px}.org span{display:block;font-family:monospace;font-size:21px;color:#BDB4A4;margin-top:4px}
+  .arrow{font-family:monospace;font-size:28px;color:#8E8576}
+  .gate{width:106px;padding:24px 0;text-align:center;border:1px solid rgba(205,168,96,.6);border-radius:12px;
+    background:rgba(205,168,96,.08);font-family:monospace;font-size:21px;line-height:1.35;color:#CDA860;letter-spacing:.05em}
+  .db{width:272px;padding:22px;border-radius:14px;border:1px solid rgba(205,168,96,.5);
+    background:linear-gradient(160deg,#1c1811,#0f0d09)}
+  .db b{font-size:25px}.db span{display:block;font-family:monospace;font-size:21px;color:#BDB4A4;margin-top:6px}
+  .term{margin-top:26px;font-family:monospace;font-size:22px;line-height:1.7;color:#BDB4A4}
+  .term div{opacity:0}.term div:last-child{color:#E8D5A8;font-weight:600}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<h2 id="h">Aislamiento en el motor</h2><p class="sub">Dos organizaciones, una sola puerta</p>
+<div class="flow">
+  <div class="orgs"><div class="org" id="oa"><b>Andes Salud</b><span>org A</span></div><div class="org" id="ob"><b>Taller Norte</b><span>org B</span></div></div>
+  <span class="arrow" id="ar1">→</span>
+  <div class="gate" id="gate">FORCE<br>RLS</div>
+  <span class="arrow" id="ar2">→</span>
+  <div class="db" id="db"><b>PostgreSQL 17</b><span>core.* · rol kipu_app</span></div>
+</div>
+<div class="term" id="term"><div>SET LOCAL app.current_user_id = …</div><div>40 transacciones concurrentes</div><div>0 filas cruzadas</div></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#oa",{opacity:0,x:-24,duration:.5},.5);
+tl.from("#ob",{opacity:0,x:-24,duration:.5},.72);
+tl.from("#ar1",{opacity:0,duration:.3},.95);
+tl.from("#gate",{scaleY:0,transformOrigin:"50% 0%",duration:.5,ease:"power2.out"},1.1);
+tl.from("#ar2",{opacity:0,duration:.3},1.4);
+tl.from("#db",{opacity:0,x:26,duration:.5},1.55);
+tl.to("#gate",{boxShadow:"0 0 46px rgba(205,168,96,.55)",yoyo:true,repeat:3,duration:.45},2.2);
+tl.to(".term div",{opacity:1,duration:.35,stagger:.55},3.2);
+
+window.__timelines["main"] = tl;
+</script></body></html>

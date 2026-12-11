@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /* Landing premium: aurora bg, tilt 3D, spotlight, marquee, count-up, i18n */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, h, onBeforeUnmount, onMounted, ref, type FunctionalComponent } from 'vue'
 import { useI18n, usePage, rememberLang, pathForLang, type Lang } from '../composables/useI18n'
 import { projectDetails, type Bilingual, type ProjectDetail } from '../composables/projectDetails'
 import { caseStudies } from '../composables/caseStudies'
+import { ecosystem, ecosystemCopy, githubUrl, ciUrl, reposListUrl } from '../composables/ecosystem'
 import { track } from '../composables/useAnalytics'
 
 const { lang, t } = useI18n()
@@ -27,7 +28,7 @@ interface GitHubRepo {
     html_url: string
 }
 
-type Category = 'cv' | 'ai' | 'web' | 'api'
+type Category = 'cv' | 'ai' | 'web' | 'api' | 'oss'
 
 interface Project {
     name: string
@@ -41,6 +42,14 @@ interface Project {
     /* Prueba de vida: una cifra o hecho ya respaldado en caseStudies.ts o el JSON-LD */
     proof?: { es: string; en: string }
 }
+
+/* Texto con tramos de código entre acentos graves: mono, sin parser de Markdown.
+   Los datos del ecosistema usan `términos` para tablas, funciones y comandos. */
+const Rich: FunctionalComponent<{ text: string }> = props =>
+    props.text.split('`').map((part, i) =>
+        i % 2 === 1 ? h('code', { class: 'code' }, part) : part,
+    )
+Rich.props = ['text']
 
 const githubUsername = 'Dan178A'
 const linkedInUrl = 'https://www.linkedin.com/in/daniel-alejandro-silva-rojas/'
@@ -227,8 +236,8 @@ const animateFlagStats = () => {
 /* Casos de estudio: el video solo se reproduce mientras está en pantalla, y con
    movimiento reducido queda el póster. */
 const caseLabels = {
-    es: { title: 'Casos de estudio', subtitle: 'Cuatro sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica' },
-    en: { title: 'Case studies', subtitle: 'Four systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet' },
+    es: { title: 'Casos de estudio', subtitle: 'Once sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica', index: 'Índice de casos' },
+    en: { title: 'Case studies', subtitle: 'Eleven systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet', index: 'Case index' },
 }
 const caseT = computed(() => caseLabels[lang.value])
 const caseVideos = new Set<HTMLVideoElement>()
@@ -253,6 +262,13 @@ const cardVideoSlug: Record<string, string> = {
     RealtimeVoiceAssistant: 'voice',
     extract_rif: 'rif',
     'bolsa-valores-caracas-api': 'bolsa',
+    kipugrid: 'kipugrid',
+    foliopress: 'foliopress',
+    bridgemind: 'bridgemind',
+    syncshell: 'syncshell',
+    pinlens: 'pinlens',
+    meshpulse: 'meshpulse',
+    cloakreel: 'cloakreel',
 }
 
 const cardMedia = (name: string): { src: Bilingual; poster: Bilingual } | undefined => {
@@ -297,6 +313,19 @@ const onCardVideoLeave = (e: MouseEvent) => {
 }
 
 /* Proyectos curados: metadata local bilingüe, enriquecida con la API de GitHub */
+/* Los siete sistemas open source entran al catálogo con categoría propia; la
+   sección "ecosistema" y las fichas del modal leen de la misma fuente. */
+const ossProjects: Project[] = ecosystem.map(e => ({
+    name: e.repo,
+    title: e.name,
+    category: 'oss',
+    icon: e.icon,
+    tech: e.stack.slice(0, 3).join(' · '),
+    url: `${githubUrl(e.repo)}`,
+    desc: e.summary,
+    proof: e.proof,
+}))
+
 const projects: Project[] = [
     {
         name: 'DropAudio CCS', category: 'web', icon: 'fa-solid fa-headphones', tech: 'Nuxt 3 · Supabase',
@@ -388,6 +417,7 @@ const projects: Project[] = [
             en: 'GET /acciones · GET /acciones/{simbolo}',
         },
     },
+    ...ossProjects,
 ]
 
 const categories: { id: Category | 'all'; color: string }[] = [
@@ -396,6 +426,7 @@ const categories: { id: Category | 'all'; color: string }[] = [
     { id: 'ai', color: 'var(--cat-ai)' },
     { id: 'web', color: 'var(--cat-web)' },
     { id: 'api', color: 'var(--cat-api)' },
+    { id: 'oss', color: 'var(--cat-oss)' },
 ]
 
 const categoryLabel = (id: Category | 'all'): string => {
@@ -429,11 +460,18 @@ const knownPublicRepos = new Set([
     'RealtimeVoiceAssistant',
     'extract_rif',
 ])
+/* Los siete repositorios del ecosistema son públicos: sin esto la grilla los
+   mostraría como "Privado" durante el prerender, antes de resolver el fetch. */
+for (const ecoItem of ecosystem) knownPublicRepos.add(ecoItem.repo)
+
+/* Fichas técnicas: las curadas a mano y las del ecosistema, en un solo mapa. */
+const allDetails: Record<string, ProjectDetail> = { ...projectDetails }
+for (const ecoItem of ecosystem) allDetails[ecoItem.repo] = ecoItem.detail
 
 /* Visibilidad del repo: override manual, público conocido, o público si la API de GitHub lo devuelve */
 type Vis = 'public' | 'private' | 'live'
 const visOf = (p: Project): Vis => {
-    const ov = projectDetails[p.name]?.visibility
+    const ov = allDetails[p.name]?.visibility
     if (ov) return ov
     return (knownPublicRepos.has(p.name) || apiRepos.value.has(p.name)) ? 'public' : 'private'
 }
@@ -448,7 +486,7 @@ const activeProject = ref<Project | null>(null)
 const activeDetail = computed<ProjectDetail | null>(() => {
     const p = activeProject.value
     if (!p) return null
-    const rich = projectDetails[p.name]
+    const rich = allDetails[p.name]
     if (rich) return rich
     return {
         whatThis: { es: p.desc.es, en: p.desc.en },
@@ -456,7 +494,7 @@ const activeDetail = computed<ProjectDetail | null>(() => {
         oneLiner: { es: p.desc.es, en: p.desc.en },
     }
 })
-const hasRichDetail = (p: Project): boolean => projectDetails[p.name] !== undefined
+const hasRichDetail = (p: Project): boolean => allDetails[p.name] !== undefined
 const openDetail = (p: Project) => {
     activeProject.value = p
     document.body.style.overflow = 'hidden'
@@ -464,6 +502,16 @@ const openDetail = (p: Project) => {
 const closeDetail = () => {
     activeProject.value = null
     document.body.style.overflow = ''
+}
+
+/* Ecosistema open source: tarjetas propias con código, CI y ficha técnica. */
+const eco = computed(() => ecosystemCopy[lang.value])
+const ecoCards = computed(() =>
+    ecosystem.map(item => ({ item, project: projects.find(p => p.name === item.repo) })),
+)
+const openEcoDetail = (repo: string) => {
+    const p = projects.find(x => x.name === repo)
+    if (p) openDetail(p)
 }
 
 const specialtyList = computed(() => ([
@@ -540,7 +588,7 @@ const tickClock = () => {
 }
 
 /* Nombre de archivo retro por proyecto */
-const fileExt: Record<Category, string> = { cv: '.py', ai: '.exe', web: '.vue', api: '.sh' }
+const fileExt: Record<Category, string> = { cv: '.py', ai: '.exe', web: '.vue', api: '.sh', oss: '.ts' }
 const displayName = (p: Project): string => p.title ?? p.name.replace(/[_-]/g, ' ')
 
 const fileName = (p: Project): string =>
@@ -597,9 +645,12 @@ const onTiltLeave = (e: MouseEvent) => {
 }
 
 onMounted(async () => {
-    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
+    hoverCapable = window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches ?? true
     window.addEventListener('keydown', onKeydown)
+
+    /* jsdom (tests) no trae IntersectionObserver: sin él no hay nada que observar */
+    if (typeof IntersectionObserver === 'undefined') return
 
     /* Reveal on scroll */
     observer = new IntersectionObserver(
@@ -678,11 +729,13 @@ onBeforeUnmount(() => {
           <a href="#cases">{{ caseT.title }}</a>
           <a href="#experience">{{ t.nav.experience }}</a>
           <a href="#projects">{{ t.nav.projects }}</a>
+          <a href="#ecosystem">{{ eco.footerLink }}</a>
           <a href="#contact">{{ t.nav.contact }}</a>
         </template>
         <template v-else>
           <a href="#services">{{ t.nav.services }}</a>
           <a href="#cases">{{ caseT.title }}</a>
+          <a :href="`${homeHref}#ecosystem`">{{ eco.footerLink }}</a>
           <a href="#contact">{{ t.nav.contact }}</a>
           <a :href="homeHref">{{ t.nav.home }}</a>
         </template>
@@ -789,30 +842,38 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
+      <nav class="case-index reveal" :aria-label="caseT.index">
+        <a v-for="(c, i) in caseStudies" :key="c.id" :href="`#case-${c.id}`" class="case-index__item">
+          <span class="case-index__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="case-index__name">{{ c.title[lang] }}</span>
+        </a>
+      </nav>
+
       <article
         v-for="(c, i) in caseStudies" :key="c.id" :id="`case-${c.id}`"
         class="case reveal" :class="{ 'case--flip': i % 2 === 1 }" :data-cat="c.cat"
         :aria-labelledby="`case-${c.id}-title`"
       >
         <div class="case__text">
+          <p class="case__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }} <span>/ {{ String(caseStudies.length).padStart(2, '0') }}</span></p>
           <p class="case__kind"><span class="tag-dot" aria-hidden="true"></span>{{ c.kind[lang] }}</p>
           <h3 :id="`case-${c.id}-title`" class="case__title">{{ c.title[lang] }}</h3>
 
           <p class="case__outcome">
-            <span v-if="c.outcome.from" class="case__from">{{ c.outcome.from }}</span>
+            <span v-if="c.outcome.from" class="case__from">{{ typeof c.outcome.from === 'string' ? c.outcome.from : c.outcome.from[lang] }}</span>
             <span v-if="c.outcome.from" class="case__arrow" aria-hidden="true"></span>
             <span class="case__to">{{ typeof c.outcome.to === 'string' ? c.outcome.to : c.outcome.to[lang] }}</span>
             <span class="case__outcome-label">{{ c.outcome.label[lang] }}</span>
           </p>
 
           <dl class="case__story">
-            <div><dt>{{ caseT.problem }}</dt><dd>{{ c.problem[lang] }}</dd></div>
-            <div><dt>{{ caseT.built }}</dt><dd>{{ c.built[lang] }}</dd></div>
-            <div><dt>{{ caseT.result }}</dt><dd>{{ c.result[lang] }}</dd></div>
+            <div><dt>{{ caseT.problem }}</dt><dd><Rich :text="c.problem[lang]" /></dd></div>
+            <div><dt>{{ caseT.built }}</dt><dd><Rich :text="c.built[lang]" /></dd></div>
+            <div><dt>{{ caseT.result }}</dt><dd><Rich :text="c.result[lang]" /></dd></div>
           </dl>
 
           <ul class="case__facts">
-            <li v-for="f in c.facts" :key="f.en"><i class="fa-solid fa-check" aria-hidden="true"></i>{{ f[lang] }}</li>
+            <li v-for="f in c.facts" :key="f.en"><i class="fa-solid fa-check" aria-hidden="true"></i><Rich :text="f[lang]" /></li>
           </ul>
 
           <ul class="case__stack" aria-label="Stack">
@@ -1020,7 +1081,7 @@ onBeforeUnmount(() => {
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               </a>
             </div>
-            <p class="project-card__description">{{ item.p.desc[lang] || t.projects.fallback }}</p>
+            <p class="project-card__description"><Rich :text="item.p.desc[lang] || t.projects.fallback" /></p>
             <p v-if="item.p.proof" class="project-card__proof">
               <i class="fa-solid fa-check" aria-hidden="true"></i>
               <span>{{ item.p.proof[lang] }}</span>
@@ -1035,6 +1096,93 @@ onBeforeUnmount(() => {
           </div>
         </article>
       </TransitionGroup>
+    </section>
+
+    <!-- ECOSISTEMA OPEN SOURCE -->
+    <section v-if="isHome" id="ecosystem" class="section" aria-labelledby="ecosystem-title">
+      <div class="section-header eco__head reveal">
+        <h2 id="ecosystem-title">{{ eco.title }}</h2>
+        <p class="section-subtitle">{{ eco.subtitle }}</p>
+        <p class="eco__lead">{{ eco.lead }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+
+      <ul class="eco__stats reveal" :aria-label="eco.statsLabel">
+        <li v-for="s in eco.stats" :key="s.label"><strong>{{ s.value }}</strong> {{ s.label }}</li>
+      </ul>
+
+      <figure class="eco__media reveal">
+        <div class="win-bar">
+          <span class="win-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-bar__file">ecosistema.{{ lang }}.mp4</span>
+          <span class="project-card__vis" data-vis="public"><i class="fa-solid fa-check" aria-hidden="true"></i> CI</span>
+        </div>
+        <video
+          :ref="registerCaseVideo" class="eco__video"
+          :key="`ecosistema-${lang}`" muted loop playsinline preload="none" :poster="`/cases/ecosistema.${lang}.jpg`"
+          :aria-label="eco.videoAlt" width="1280" height="720"
+        >
+          <source :src="`/cases/ecosistema.${lang}.mp4`" type="video/mp4" />
+        </video>
+        <figcaption class="eco__caption">{{ eco.videoCaption }}</figcaption>
+      </figure>
+
+      <div class="projects__grid eco__grid">
+        <article
+          v-for="(card, i) in ecoCards" :key="card.item.repo"
+          class="project-card project-card--clickable eco-card reveal"
+          :style="{ '--reveal-delay': `${(i % 2) * 80}ms` }"
+          data-testid="eco-card"
+          role="button" tabindex="0"
+          :aria-label="`${eco.detail}: ${card.item.name}`"
+          @mousemove="onCardMove"
+          @click="openEcoDetail(card.item.repo)"
+          @keydown.enter.prevent="openEcoDetail(card.item.repo)"
+          @keydown.space.prevent="openEcoDetail(card.item.repo)"
+        >
+          <div class="win-bar">
+            <span class="win-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-bar__file">ecosystem/{{ String(i + 1).padStart(2, '0') }}-{{ card.item.repo }}.md</span>
+            <span class="project-card__vis" data-vis="public"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> CI</span>
+          </div>
+          <div class="project-card__content">
+            <div class="project-card__header">
+              <h3>{{ card.item.name }}</h3>
+              <span class="eco-card__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+            </div>
+            <p class="eco-card__tagline">{{ card.item.tagline[lang] }}</p>
+            <p class="project-card__description"><Rich :text="card.item.summary[lang]" /></p>
+            <ul class="eco-card__highlights">
+              <li v-for="hl in card.item.highlights" :key="hl.es"><Rich :text="hl[lang]" /></li>
+            </ul>
+            <ul class="eco-card__tags" :aria-label="`Stack: ${card.item.name}`">
+              <li v-for="st in card.item.stack" :key="st">{{ st }}</li>
+            </ul>
+            <p class="project-card__proof">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i>
+              <span>{{ eco.testsLabel }}: {{ card.item.tests }}</span>
+            </p>
+            <div class="project-card__footer">
+              <span class="project-card__more">{{ eco.detail }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              <span class="eco-card__links">
+                <a class="eco-card__link" :href="githubUrl(card.item.repo)" target="_blank" rel="noopener noreferrer"
+                   :aria-label="`${eco.code}: ${card.item.name}`" @click.stop>
+                  {{ eco.code }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a class="eco-card__link" :href="ciUrl(card.item.repo)" target="_blank" rel="noopener noreferrer"
+                   :aria-label="`${eco.ci}: ${card.item.name}`" @click.stop>
+                  {{ eco.ci }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="eco__note reveal">
+        {{ eco.note }}
+        <a class="eco__all" :href="reposListUrl" target="_blank" rel="noopener noreferrer">{{ eco.all }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </p>
     </section>
 
     <!-- EDUCATION & CERTIFICATIONS -->
@@ -1308,7 +1456,7 @@ onBeforeUnmount(() => {
 
               <section class="detail-block">
                 <h4>{{ t.detail.whatThis }}</h4>
-                <p>{{ activeDetail.whatThis[lang] }}</p>
+                <p><Rich :text="activeDetail.whatThis[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.stack" class="detail-block">
@@ -1327,19 +1475,19 @@ onBeforeUnmount(() => {
 
               <section v-if="activeDetail.howItFits" class="detail-block">
                 <h4>{{ t.detail.howItFits }}</h4>
-                <p>{{ activeDetail.howItFits[lang] }}</p>
+                <p><Rich :text="activeDetail.howItFits[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.practice" class="detail-block">
                 <h4>{{ t.detail.practice }}</h4>
-                <p>{{ activeDetail.practice[lang] }}</p>
+                <p><Rich :text="activeDetail.practice[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.components && activeDetail.components.length" class="detail-block">
                 <h4>{{ t.detail.components }}</h4>
                 <ul class="detail-list">
                   <li v-for="c in activeDetail.components" :key="c.name">
-                    <code>{{ c.name }}</code> — {{ c.desc[lang] }}
+                    <code>{{ c.name }}</code> — <Rich :text="c.desc[lang]" />
                   </li>
                 </ul>
               </section>
@@ -1358,7 +1506,7 @@ onBeforeUnmount(() => {
 
               <section class="detail-block detail-block--oneliner">
                 <h4>{{ t.detail.oneLiner }}</h4>
-                <p>{{ activeDetail.oneLiner[lang] }}</p>
+                <p><Rich :text="activeDetail.oneLiner[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.ask && activeDetail.ask.length" class="detail-block">
@@ -4026,4 +4174,73 @@ onBeforeUnmount(() => {
   .svc__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
   .svc-card { padding: var(--space-6) var(--space-5, 1.25rem); }
 }
+/* ===== ECOSISTEMA OPEN SOURCE ===== */
+.eco__head { margin-bottom: var(--space-8); }
+.eco__lead { max-width: 78ch; margin: 0 auto; color: var(--color-text-muted); font-size: var(--text-base); line-height: 1.75; }
+.eco__stats {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-8);
+  font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ivory-600);
+}
+.eco__stats li { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.eco__stats strong {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700;
+  color: var(--color-accent); letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.eco__media {
+  margin: 0 0 var(--space-8); border: var(--card-border); border-radius: var(--card-radius);
+  overflow: hidden; background: var(--blue-900); box-shadow: var(--shadow-2);
+}
+.eco__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--blue-900); }
+.eco__caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--ivory-600); }
+.eco__grid { margin-top: 0; }
+.eco-card { cursor: pointer; }
+.project-card[data-cat='oss']:hover { box-shadow: var(--shadow-3), var(--glow-web); }
+.eco-card .project-card__content { gap: var(--space-3); }
+.eco-card__index { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); opacity: 0.75; }
+.eco-card__tagline { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent); }
+.eco-card__highlights { display: grid; gap: var(--space-2); font-size: var(--text-base); color: var(--color-text-muted); }
+.eco-card__highlights li { position: relative; padding-left: var(--space-4); }
+.eco-card__highlights li::before { content: '›'; position: absolute; left: 0; color: var(--color-accent); }
+.eco-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.eco-card__tags li {
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ivory-600);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  padding: 2px var(--space-2); background: rgba(var(--raised-rgb), 0.4);
+}
+.eco-card .project-card__footer { flex-wrap: wrap; gap: var(--space-2); }
+.eco-card__links { display: inline-flex; gap: var(--space-4); font-size: var(--text-sm); }
+.eco-card__link {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px;
+  color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-fast) ease;
+}
+.eco-card__link:hover { color: var(--color-accent); }
+.eco__note { margin-top: var(--space-8); text-align: center; font-size: var(--text-sm); color: var(--ivory-600); }
+.eco__all { color: var(--color-accent); text-decoration: none; margin-left: var(--space-2); white-space: nowrap; }
+.eco__all:hover { text-decoration: underline; }
+.code {
+  font-family: var(--font-mono); font-size: 0.92em; color: var(--color-text);
+  background: rgba(var(--accent-rgb), 0.08); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); padding: 0 4px;
+}
+/* ===== Índice de casos y numeración ===== */
+.case-index {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  margin: calc(-1 * var(--space-8)) 0 var(--space-8);
+}
+.case-index__item {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted);
+  text-decoration: none; transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+.case-index__item:hover, .case-index__item:focus-visible {
+  color: var(--color-accent); border-color: var(--color-border-strong); background: rgba(var(--accent-rgb), 0.06);
+}
+.case-index__num { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.case__index {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  color: var(--color-accent); font-variant-numeric: tabular-nums;
+}
+.case__index span { color: var(--ivory-600); }
 </style>

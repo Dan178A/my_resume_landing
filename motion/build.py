@@ -9,7 +9,7 @@ from pathlib import Path
 
 HEAD = """<!doctype html>
 <html lang="{lang}"><head><meta charset="UTF-8" />
-<meta name="viewport" content="width=1280, height=800" />
+<meta name="viewport" content="width={w}, height={h}" />
 <title>{title}</title>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
 <style>
@@ -29,7 +29,7 @@ HEAD = """<!doctype html>
   .mono {{ font-family:monospace; }}
   {css}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div id="root" data-composition-id="main" data-start="0" data-width="{w}" data-height="{h}" data-duration="8">
 <div class="grid"></div>
 <section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
 {body}
@@ -210,6 +210,70 @@ T.update({
         "es": dict(h="El movimiento lo estima una red", c=["PWC-Net destilado", "Trayectoria afín", "Suavizado QP", "CUDA"]),
         "en": dict(h="A network estimates the motion", c=["Distilled PWC-Net", "Affine path", "QP smoothing", "CUDA"]),
     },
+    "ecosistema": {
+        "es": dict(bar="ci · 7 repositorios · 7 pipelines",
+                   cols=("repositorio", "pruebas", "CI"),
+                   rows=[("01", "KipuGrid", "32 Go · 25 web"), ("02", "FolioPress", "75 Go · 45 web"),
+                         ("03", "BridgeMind", "107 Python · 10 widget"), ("04", "SyncShell", "43 Rust · 15 Go · 17 UI"),
+                         ("05", "PinLens", "47 Go · 20 web"), ("06", "MeshPulse", "34 Rust · 18 web"),
+                         ("07", "CloakReel", "61 Rust · 26 web")],
+                   total="575 pruebas · 7/7 pipelines en verde"),
+        "en": dict(bar="ci · 7 repositories · 7 pipelines",
+                   cols=("repository", "tests", "CI"),
+                   rows=[("01", "KipuGrid", "32 Go · 25 web"), ("02", "FolioPress", "75 Go · 45 web"),
+                         ("03", "BridgeMind", "107 Python · 10 widget"), ("04", "SyncShell", "43 Rust · 15 Go · 17 UI"),
+                         ("05", "PinLens", "47 Go · 20 web"), ("06", "MeshPulse", "34 Rust · 18 web"),
+                         ("07", "CloakReel", "61 Rust · 26 web")],
+                   total="575 tests · 7/7 pipelines passing"),
+    },
+    "kipugrid": {
+        "es": dict(h="Aislamiento en el motor", sub="Dos organizaciones, una sola puerta",
+                   orgs=("Andes Salud", "Taller Norte"), db=("PostgreSQL 17", "core.* · rol kipu_app"),
+                   lines=["SET LOCAL app.current_user_id = …", "40 transacciones concurrentes", "0 filas cruzadas"]),
+        "en": dict(h="Isolation in the engine", sub="Two organizations, one gate",
+                   orgs=("Health Co.", "Workshop Co."), db=("PostgreSQL 17", "core.* · role kipu_app"),
+                   lines=["SET LOCAL app.current_user_id = …", "40 concurrent transactions", "0 rows crossed"]),
+    },
+    "foliopress": {
+        "es": dict(h="Del JSON al PDF", sub="La misma entrada, el mismo byte",
+                   blocks=("heading", "paragraph", "table", "photo_grid", "page_break"),
+                   chips=("PDF", "DOCX"), lines=["typst compile --root …", "--creation-timestamp 0", "75 ejecuciones sin skips"]),
+        "en": dict(h="From JSON to PDF", sub="Same input, same bytes",
+                   blocks=("heading", "paragraph", "table", "photo_grid", "page_break"),
+                   chips=("PDF", "DOCX"), lines=["typst compile --root …", "--creation-timestamp 0", "75 runs, no skips"]),
+    },
+    "bridgemind": {
+        "es": dict(h="El modelo nunca escribe SQL", sub="Intención validada, RPC con whitelist",
+                   branches=("direct", "clarify", "rag", "rpc_query"), cite=("manual.pdf · p. 12", "cita verificable")),
+        "en": dict(h="The model never writes SQL", sub="Validated intent, whitelisted RPC",
+                   branches=("direct", "clarify", "rag", "rpc_query"), cite=("manual.pdf · p. 12", "verifiable citation")),
+    },
+    "syncshell": {
+        "es": dict(h="Actualización atómica", sub="SHA-256 antes de tocar el disco",
+                   steps=("SHA-256", "zip-slip", ".pending", "swap"), badge="rollback si el healthcheck falla"),
+        "en": dict(h="Atomic update", sub="SHA-256 before touching disk",
+                   steps=("SHA-256", "zip-slip", ".pending", "swap"), badge="rollback if the healthcheck fails"),
+    },
+    "pinlens": {
+        "es": dict(h="Coordenadas que no dependen del zoom", sub="Cada pin, una fracción del plano",
+                   coord="(0..1, 0..1)", workers=("EXIF", "miniaturas", "WebSocket")),
+        "en": dict(h="Coordinates that ignore zoom", sub="Every pin, a fraction of the plan",
+                   coord="(0..1, 0..1)", workers=("EXIF", "thumbnails", "WebSocket")),
+    },
+    "meshpulse": {
+        "es": dict(h="La malla se limpia sola", sub="24 vértices → 8 tras el weld",
+                   chips=("WASM", "BufferGeometry", "STL · OBJ")),
+        "en": dict(h="The mesh cleans itself", sub="24 vertices → 8 after welding",
+                   chips=("WASM", "BufferGeometry", "STL · OBJ")),
+    },
+    "cloakreel": {
+        "es": dict(h="Nunca reporta limpio por omisión", sub="Fail-closed antes de publicar",
+                   lines=("scan text · EXIF · ffprobe", "C***l", "denylist vacía ⇒ error"),
+                   codes=("0 limpio", "1 hallazgo", "2 error")),
+        "en": dict(h="It never reports clean by default", sub="Fail-closed before publishing",
+                   lines=("scan text · EXIF · ffprobe", "C***l", "empty denylist ⇒ error"),
+                   codes=("0 clean", "1 finding", "2 error")),
+    },
 })
 
 PIPE_CSS = """
@@ -362,8 +426,345 @@ tl.to("#tr",{strokeDashoffset:0,duration:2,ease:"power2.inOut"},3);
     return css, body, js
 
 
+def ecosistema(t):
+    """Tablero de compilación: los siete repositorios y su CI, uno tras otro.
+
+    Sin titular propio: en la página la sección ya tiene su h2, y el video debe
+    leerse como la terminal del build, no como una copia del encabezado."""
+    css = """
+  .stage{padding:44px 64px;gap:16px}
+  .term{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#BDB4A4}
+  .term .dots{display:flex;gap:7px}
+  .term .dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .term .ttl{letter-spacing:.04em}
+  .cols{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;margin:8px 0 2px;
+    font-family:monospace;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:#BDB4A4}
+  .row{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;align-items:center;
+    padding:16px 0;border-top:1px solid rgba(250,249,247,.12)}
+  .row:last-child{border-bottom:1px solid rgba(250,249,247,.12)}
+  .idx{font-family:monospace;font-size:22px;color:#CDA860}
+  .repo{font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .t{font-family:monospace;font-size:21px;color:#BDB4A4}
+  .tick{justify-self:end;width:30px;height:30px}
+  .tick circle{fill:none;stroke:rgba(205,168,96,.35);stroke-width:2}
+  .tick path{fill:none;stroke:#CDA860;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .total{display:flex;align-items:center;gap:16px;margin-top:20px;font-size:26px;font-weight:600;color:#E8D5A8}
+  .total .bar{flex:1;height:2px;background:rgba(250,249,247,.12);overflow:hidden}
+  .total .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#967337,#E2C47F);transform-origin:left;transform:scaleX(0)}
+"""
+    rows = "".join(
+        f'<div class="row"><span class="idx">{i}</span><span class="repo">{name}</span>'
+        f'<span class="t">{tests}</span>'
+        f'<svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/>'
+        f'<path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div>'
+        for i, name, tests in t["rows"]
+    )
+    c1, c2, c3 = t["cols"]
+    body = f"""<div class="term" id="term"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">{t['bar']}</span></div>
+<div class="cols"><span></span><span>{c1}</span><span>{c2}</span><span>{c3}</span></div>
+<div id="rows">{rows}</div>
+<div class="total" id="total"><span>{t['total']}</span><span class="bar"><i id="fill"></i></span></div>"""
+    js = """
+tl.from(".cols",{opacity:0,duration:.4},.45);
+tl.from(".row",{opacity:0,x:-26,duration:.5,ease:"power2.out",stagger:.5},.6);
+tl.from(".tick",{scale:0,transformOrigin:"50% 50%",duration:.42,ease:"back.out(2)",stagger:.5},.85);
+tl.fromTo("#fill",{scaleX:0},{scaleX:1,duration:5.4,ease:"power1.inOut"},.7);
+tl.from("#total",{opacity:0,y:14,duration:.5},5.4);
+tl.to("#rows",{opacity:0,duration:.35},7.55);
+tl.to(".total",{opacity:0,duration:.35},7.55);
+"""
+    return css, body, js, (1280, 720)
+
+
+def _term(lines):
+    return "".join(f'<div>{ln}</div>' for ln in lines)
+
+
+def kipugrid(t):
+    css = """
+  .flow{display:flex;align-items:center;gap:20px;margin-top:12px}
+  .orgs{display:flex;flex-direction:column;gap:12px}
+  .org{width:252px;padding:16px 20px;border:1px solid rgba(250,249,247,.16);border-radius:12px;background:rgba(22,19,13,.85)}
+  .org b{display:block;font-size:24px}.org span{display:block;font-family:monospace;font-size:21px;color:#BDB4A4;margin-top:4px}
+  .arrow{font-family:monospace;font-size:28px;color:#8E8576}
+  .gate{width:106px;padding:24px 0;text-align:center;border:1px solid rgba(205,168,96,.6);border-radius:12px;
+    background:rgba(205,168,96,.08);font-family:monospace;font-size:21px;line-height:1.35;color:#CDA860;letter-spacing:.05em}
+  .db{width:272px;padding:22px;border-radius:14px;border:1px solid rgba(205,168,96,.5);
+    background:linear-gradient(160deg,#1c1811,#0f0d09)}
+  .db b{font-size:25px}.db span{display:block;font-family:monospace;font-size:21px;color:#BDB4A4;margin-top:6px}
+  .term{margin-top:26px;font-family:monospace;font-size:22px;line-height:1.7;color:#BDB4A4}
+  .term div{opacity:0}.term div:last-child{color:#E8D5A8;font-weight:600}
+"""
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="flow">
+  <div class="orgs"><div class="org" id="oa"><b>{t['orgs'][0]}</b><span>org A</span></div><div class="org" id="ob"><b>{t['orgs'][1]}</b><span>org B</span></div></div>
+  <span class="arrow" id="ar1">→</span>
+  <div class="gate" id="gate">FORCE<br>RLS</div>
+  <span class="arrow" id="ar2">→</span>
+  <div class="db" id="db"><b>{t['db'][0]}</b><span>{t['db'][1]}</span></div>
+</div>
+<div class="term" id="term">{_term(t['lines'])}</div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#oa",{opacity:0,x:-24,duration:.5},.5);
+tl.from("#ob",{opacity:0,x:-24,duration:.5},.72);
+tl.from("#ar1",{opacity:0,duration:.3},.95);
+tl.from("#gate",{scaleY:0,transformOrigin:"50% 0%",duration:.5,ease:"power2.out"},1.1);
+tl.from("#ar2",{opacity:0,duration:.3},1.4);
+tl.from("#db",{opacity:0,x:26,duration:.5},1.55);
+tl.to("#gate",{boxShadow:"0 0 46px rgba(205,168,96,.55)",yoyo:true,repeat:3,duration:.45},2.2);
+tl.to(".term div",{opacity:1,duration:.35,stagger:.55},3.2);
+"""
+    return css, body, js
+
+
+def foliopress(t):
+    css = """
+  .fp{display:flex;align-items:center;gap:26px;margin-top:10px}
+  .json{width:320px;display:flex;flex-direction:column;gap:8px}
+  .jl{display:flex;justify-content:space-between;padding:10px 16px;border:1px solid rgba(250,249,247,.14);
+    border-radius:8px;background:rgba(22,19,13,.85);font-family:monospace;font-size:21px;color:#BDB4A4}
+  .jl span{color:#CDA860}
+  .mid{font-family:monospace;font-size:21px;color:#8E8576;text-align:center;line-height:1.5}
+  .mid b{display:block;color:#CDA860;font-size:23px}
+  .pages{position:relative;flex:1;height:330px}
+  .page{position:absolute;right:0;top:0;width:258px;height:318px;border-radius:10px;background:#ECE6DA;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(calc(var(--i) * 2deg)) translate(calc(var(--i) * 12px), calc(var(--i) * 9px))}
+  .page::before{content:'';position:absolute;left:30px;right:30px;top:68px;bottom:34px;opacity:.5;
+    background:repeating-linear-gradient(180deg,#C9BFAE 0 7px,transparent 7px 27px)}
+  .page::after{content:'';position:absolute;left:30px;top:32px;width:96px;height:10px;border-radius:5px;background:#CDA860}
+  .chips{position:absolute;left:0;bottom:0;display:flex;gap:10px}
+  .chips .chip{font-size:21px}
+  .term{margin-top:20px;font-family:monospace;font-size:21px;line-height:1.65;color:#BDB4A4}
+  .term div{opacity:0}
+"""
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="fp">
+  <div class="json" id="json">{''.join(f'<div class="jl"><span>blocks[{i}]</span>{b}</div>' for i, b in enumerate(t['blocks']))}</div>
+  <div class="mid" id="mid">→<b>typst</b>compile</div>
+  <div class="pages" id="pages">
+    <div class="page" style="--i:2"></div><div class="page" style="--i:1"></div><div class="page" style="--i:0"></div>
+    <div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in t['chips'])}</div>
+  </div>
+</div>
+<div class="term" id="term">{_term(t['lines'])}</div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from(".jl",{opacity:0,x:-22,duration:.4,stagger:.18},.55);
+tl.from("#mid",{opacity:0,duration:.4},1.5);
+tl.from(".page",{opacity:0,y:24,rotate:0,duration:.55,stagger:.2,ease:"power2.out"},1.8);
+tl.from(".chips .chip",{opacity:0,y:12,duration:.35,stagger:.15},2.9);
+tl.to(".term div",{opacity:1,duration:.35,stagger:.5},3.4);
+"""
+    return css, body, js
+
+
+def bridgemind(t):
+    css = """
+  .q{display:inline-block;margin-top:8px;padding:14px 22px;border:1px solid rgba(250,249,247,.18);
+    border-radius:12px;background:rgba(22,19,13,.85);font-size:23px;color:#E8D5A8}
+  .router{width:150px;margin:20px auto 14px;padding:12px 0;text-align:center;border:1px solid rgba(205,168,96,.55);
+    border-radius:10px;font-family:monospace;font-size:21px;color:#CDA860;background:rgba(205,168,96,.08)}
+  .branches{display:flex;gap:12px;justify-content:center}
+  .branches .chip{font-size:21px;opacity:0}
+  .branches .chip.on{border-color:#CDA860;color:#E8D5A8;background:rgba(205,168,96,.12)}
+  .flow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+  .gate{padding:14px 18px;border:1px solid rgba(205,168,96,.55);border-radius:10px;font-family:monospace;
+    font-size:21px;color:#CDA860;background:rgba(205,168,96,.07)}
+  .db{padding:14px 18px;border-radius:10px;border:1px solid rgba(250,249,247,.16);background:rgba(22,19,13,.85);
+    font-family:monospace;font-size:21px;color:#BDB4A4}
+  .cite{padding:14px 18px;border-radius:10px;border:1px dashed rgba(205,168,96,.45);
+    font-family:monospace;font-size:21px;color:#CDA860}
+  .arrow{font-family:monospace;font-size:24px;color:#8E8576}
+"""
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div style="text-align:center"><span class="q" id="q">“¿Cuántos pedidos cerrados este mes?”</span></div>
+<div class="router" id="router">intent router</div>
+<div class="branches">{''.join(f'<span class="chip{" on" if b == "rpc_query" else ""}" id="b{i}">{b}</span>' for i, b in enumerate(t['branches']))}</div>
+<div class="flow" id="flow"><span class="gate">WHITELIST</span><span class="arrow">→</span><span class="db">rpc_summary_by_status()</span><span class="arrow">→</span><span class="cite">{t['cite'][0]}<br>{t['cite'][1]}</span></div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#q",{opacity:0,y:14,duration:.45},.55);
+tl.from("#router",{opacity:0,scale:.9,duration:.45,ease:"back.out(1.5)"},1.1);
+tl.fromTo(".branches .chip",{opacity:0,y:12},{opacity:1,y:0,duration:.35,stagger:.18},1.5);
+tl.from("#flow",{opacity:0,y:18,duration:.5},2.6);
+tl.to(".branches .chip.on",{boxShadow:"0 0 32px rgba(205,168,96,.35)",yoyo:true,repeat:3,duration:.4},3.2);
+"""
+    return css, body, js
+
+
+def syncshell(t):
+    css = """
+  .win{margin-top:8px;border:1px solid rgba(250,249,247,.16);border-radius:12px;overflow:hidden;background:rgba(17,15,11,.92)}
+  .wbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#8E8576;background:rgba(28,24,17,.9)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .rows{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+  .r{display:flex;justify-content:space-between;font-family:monospace;font-size:21px;color:#BDB4A4;
+    padding:10px 14px;border:1px solid rgba(250,249,247,.12);border-radius:8px;background:rgba(22,19,13,.7)}
+  .r b{color:#CDA860}
+  .pipe{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+  .pipe .chip{font-size:21px}
+  .pipe i{font-style:normal;color:#8E8576}
+  .badge{display:inline-block;margin-top:20px;padding:10px 18px;border-radius:999px;border:1px solid rgba(211,106,118,.5);
+    color:#D36A76;font-family:monospace;font-size:21px;background:rgba(211,106,118,.08)}
+"""
+    steps = "".join(
+        f'<span class="chip" id="s{i}">{s}</span>' + ('<i>→</i>' if i < len(t['steps']) - 1 else '')
+        for i, s in enumerate(t['steps'])
+    )
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="win" id="win">
+  <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>syncshell · updater</div>
+  <div class="rows">
+    <div class="r" id="r1"><span>outbox · 12 eventos · idempotency_key</span><b>UUID ✓</b></div>
+    <div class="r" id="r2"><span>paquete.zip · 8.4 MB</span><b>sha256 ✓</b></div>
+  </div>
+</div>
+<div class="pipe" id="pipe">{steps}</div>
+<div><span class="badge" id="badge">{t['badge']}</span></div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#win",{opacity:0,y:20,duration:.55},.55);
+tl.from("#r1",{opacity:0,x:-18,duration:.4},1);
+tl.from("#r2",{opacity:0,x:-18,duration:.4},1.35);
+tl.from("#pipe .chip",{opacity:0,scale:.85,duration:.35,stagger:.22,ease:"back.out(1.6)"},2);
+tl.from("#pipe i",{opacity:0,duration:.2,stagger:.22},2.1);
+tl.from("#badge",{opacity:0,y:10,duration:.4},3.5);
+"""
+    return css, body, js
+
+
+def pinlens(t):
+    css = """
+  .plan{position:relative;margin-top:12px;height:420px;border:1px solid rgba(205,168,96,.35);border-radius:12px;
+    background:
+      linear-gradient(rgba(205,168,96,.10) 1px,transparent 1px) 0 0/64px 64px,
+      linear-gradient(90deg,rgba(205,168,96,.10) 1px,transparent 1px) 0 0/64px 64px,
+      radial-gradient(circle at 70% 20%,#241c10,#0f0d09 70%);
+    overflow:hidden}
+  .pin{position:absolute;width:22px;height:22px;border-radius:50%;background:#CDA860;box-shadow:0 0 0 6px rgba(205,168,96,.18)}
+  .pin::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(205,168,96,.45)}
+  .coord{position:absolute;left:22px;bottom:18px;font-family:monospace;font-size:22px;color:#E8D5A8}
+  .workers{display:flex;gap:12px;margin-top:18px}
+  .workers .chip{font-size:21px}
+"""
+    pins = [("22%", "30%"), ("62%", "26%"), ("44%", "62%"), ("74%", "70%")]
+    dots = "".join(f'<span class="pin" id="p{i}" style="left:{x};top:{y}"></span>' for i, (x, y) in enumerate(pins))
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="plan" id="plan">{dots}<span class="coord" id="coord">{t['coord']}</span></div>
+<div class="workers" id="workers">{''.join(f'<span class="chip">{w}</span>' for w in t['workers'])}</div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#plan",{opacity:0,scale:.98,duration:.5},.55);
+tl.from(".pin",{scale:0,transformOrigin:"50% 50%",duration:.45,ease:"back.out(2)",stagger:.35},1.1);
+tl.from("#coord",{opacity:0,y:8,duration:.4},3);
+tl.from(".workers .chip",{opacity:0,y:10,duration:.35,stagger:.18},3.4);
+"""
+    return css, body, js
+
+
+def meshpulse(t):
+    css = """
+  .mesh{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:4px}
+  .mesh svg{width:440px;height:300px}
+  .edge{stroke:#CDA860;stroke-width:2.5;fill:none}
+  .dup{fill:rgba(211,106,118,.7)}
+  .clean{fill:#CDA860}
+  .arw{font-family:monospace;font-size:30px;color:#8E8576}
+  .meta{display:flex;align-items:baseline;gap:14px;justify-content:center;margin-top:6px}
+  .meta b{font-size:52px;color:#E8D5A8;font-variant-numeric:tabular-nums}
+  .meta span{font-family:monospace;font-size:21px;color:#BDB4A4}
+  .chips{display:flex;gap:12px;justify-content:center;margin-top:14px}
+  .chips .chip{font-size:21px}
+"""
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="mesh">
+  <svg viewBox="0 0 460 330" aria-hidden="true">
+    <g id="left">
+      <polyline class="edge" points="60,110 240,60 240,190 60,240 60,110"/>
+      <polyline class="edge" points="240,60 420,110 420,240 240,290 240,190"/>
+      <polyline class="edge" points="420,110 240,60"/><polyline class="edge" points="420,240 240,190"/>
+      <circle class="dup" cx="60" cy="110" r="6"/><circle class="dup" cx="64" cy="114" r="6"/><circle class="dup" cx="240" cy="60" r="6"/>
+      <circle class="dup" cx="244" cy="64" r="6"/><circle class="dup" cx="240" cy="190" r="6"/><circle class="dup" cx="236" cy="186" r="6"/>
+      <circle class="dup" cx="60" cy="240" r="6"/><circle class="dup" cx="420" cy="110" r="6"/><circle class="dup" cx="416" cy="114" r="6"/>
+    </g>
+  </svg>
+  <span class="arw" id="arw">→</span>
+  <svg viewBox="0 0 460 330" aria-hidden="true">
+    <g id="right">
+      <polyline class="edge" points="60,110 240,60 240,190 60,240 60,110"/>
+      <polyline class="edge" points="240,60 420,110 420,240 240,290 240,190"/>
+      <polyline class="edge" points="420,110 240,60"/><polyline class="edge" points="420,240 240,190"/>
+      <circle class="clean" cx="60" cy="110" r="5"/><circle class="clean" cx="240" cy="60" r="5"/><circle class="clean" cx="240" cy="190" r="5"/>
+      <circle class="clean" cx="60" cy="240" r="5"/><circle class="clean" cx="420" cy="110" r="5"/><circle class="clean" cx="420" cy="240" r="5"/>
+      <circle class="clean" cx="240" cy="290" r="5"/>
+    </g>
+  </svg>
+</div>
+<div class="meta"><b id="count">24</b><span>vértices</span></div>
+<div class="chips">{''.join(f'<span class="chip">{c}</span>' for c in t['chips'])}</div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#left",{opacity:0,duration:.5},.55);
+tl.from("#arw",{opacity:0,x:-12,duration:.35},1.4);
+tl.from("#right",{opacity:0,duration:.5},1.7);
+tl.from(".dup",{opacity:0,duration:.25,stagger:.06},1.9);
+tl.to(".dup",{opacity:0,duration:.5,stagger:.05},2.9);
+const C={v:24};
+tl.to(C,{v:8,duration:1.1,ease:"power1.inOut",onUpdate:()=>{document.getElementById("count").textContent=Math.round(C.v);}},2.8);
+tl.from(".chips .chip",{opacity:0,y:10,duration:.35,stagger:.16},3.9);
+"""
+    return css, body, js
+
+
+def cloakreel(t):
+    css = """
+  .win{margin-top:10px;border:1px solid rgba(250,249,247,.16);border-radius:12px;overflow:hidden;background:rgba(17,15,11,.94)}
+  .wbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#8E8576;background:rgba(28,24,17,.9)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .term{padding:22px 24px;font-family:monospace;font-size:22px;line-height:1.8;color:#BDB4A4}
+  .term div{opacity:0}.term b{color:#D36A76;font-weight:600}
+  .codes{display:flex;gap:12px;margin-top:20px}
+  .codes span{padding:10px 16px;border-radius:8px;font-family:monospace;font-size:21px;border:1px solid rgba(250,249,247,.14)}
+  .codes .ok{color:#CDA860;border-color:rgba(205,168,96,.5)}
+  .codes .warn{color:#E8D5A8;border-color:rgba(205,168,96,.3)}
+  .codes .err{color:#D36A76;border-color:rgba(211,106,118,.5)}
+"""
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="win" id="win">
+  <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>cloak-scan</div>
+  <div class="term" id="term">
+    <div>$ cloak-scan --denylist denylist.txt --target studio</div>
+    <div>{t['lines'][0]}</div>
+    <div>hit: <b>{t['lines'][1]}</b> · file.md:12</div>
+    <div>{t['lines'][2]}</div>
+  </div>
+</div>
+<div class="codes">{''.join(f'<span class="{c}">{code}</span>' for c, code in zip(("ok", "warn", "err"), t['codes']))}</div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#win",{opacity:0,y:18,duration:.55},.55);
+tl.to("#term div",{opacity:1,duration:.35,stagger:.65},1.1);
+tl.from(".codes span",{opacity:0,y:10,duration:.35,stagger:.18},3.6);
+"""
+    return css, body, js
+
+
 BUILDERS = {"dropaudio": dropaudio, "reel-studio": reel, "monitoring": monitoring, "stabilization": stabilization,
-            "voice": voice, "rif": rif, "bolsa": bolsa, "mesh": mesh, "flownet": flownet}
+            "voice": voice, "rif": rif, "bolsa": bolsa, "mesh": mesh, "flownet": flownet,
+            "ecosistema": ecosistema, "kipugrid": kipugrid, "foliopress": foliopress,
+            "bridgemind": bridgemind, "syncshell": syncshell, "pinlens": pinlens,
+            "meshpulse": meshpulse, "cloakreel": cloakreel}
 
 
 # --- Hero: fondo de 12 s sin texto, en bucle continuo (el último cuadro empalma con el primero) ---
@@ -448,8 +849,10 @@ print("escrito", root / "hero" / "index.html")
 
 for name, per_lang in T.items():
     for lang, t in per_lang.items():
-        css, body, js = BUILDERS[name](t)
+        out = BUILDERS[name](t)
+        css, body, js = out[:3]
+        w, h = out[3] if len(out) > 3 else (1280, 800)
         d = root / name / lang
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(HEAD.format(lang=lang, title=f"{name} {lang}", css=css, body=body, js=js), encoding="utf-8")
+        (d / "index.html").write_text(HEAD.format(lang=lang, title=f"{name} {lang}", css=css, body=body, js=js, w=w, h=h), encoding="utf-8")
         print("escrito", d / "index.html")

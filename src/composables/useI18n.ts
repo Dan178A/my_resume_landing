@@ -288,6 +288,10 @@ const messages = {
                 title: 'Backend, APIs & Datos',
                 desc: 'Microservicios con FastAPI y gRPC, pipelines de datos con Polars/pandas, sincronización offline-first, Redis y APIs públicas consumidas por terceros.',
             },
+            oss: {
+                title: 'Open Source',
+                desc: 'Siete sistemas públicos con CI en verde: aislamiento multi-tenant, compiladores deterministas, offline-first, evidencia georreferenciada y seguridad de metadatos.',
+            },
         },
         projects: {
             title: '¿Qué proyectos ha construido Daniel Silva?',
@@ -593,6 +597,10 @@ const messages = {
             api: {
                 title: 'Backend, APIs & Data',
                 desc: 'Microservices with FastAPI and gRPC, data pipelines with Polars/pandas, offline-first synchronization, Redis and public APIs consumed by third parties.',
+            },
+            oss: {
+                title: 'Open Source',
+                desc: 'Seven public systems with passing CI: multi-tenant isolation, deterministic compilers, offline-first, georeferenced evidence and metadata security.',
             },
         },
         projects: {

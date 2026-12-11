@@ -52,7 +52,9 @@ Este repositorio contiene el código fuente de mi **portafolio / landing de curr
 | 🌐 **i18n propio (ES/EN)** | Sistema de traducción ligero sin dependencias, con detección automática de idioma del navegador y persistencia en `localStorage`. |
 | 📄 **CV multi-perfil** | Visor de PDF embebido con 4 combinaciones (Español/Inglés × Full Stack/Backend & IA). |
 | 🏆 **Caso de estudio destacado** | Sección dedicada a DropAudio CCS con métricas animadas (count-up), features y enlaces a demo en vivo. |
-| 🗂️ **Proyectos filtrables** | Catálogo de 13 proyectos con filtro por categoría (Computer Vision, IA, Web, APIs) y modal de detalle enriquecido (arquitectura, stack, cómo ejecutarlo). |
+| 🎬 **Once casos animados** | Cada caso de estudio tiene su propia animación HyperFrames (ES/EN), una cifra protagonista, stack, pruebas y ficha técnica; las tarjetas del catálogo reutilizan el vídeo como vista previa. |
+| 🗂️ **Proyectos filtrables** | Catálogo de 15 proyectos con filtro por categoría (Computer Vision, IA, Web, APIs, Open Source) y modal de detalle enriquecido (arquitectura, stack, cómo ejecutarlo). |
+| 🛰️ **Ecosistema open source** | Sección propia para siete sistemas públicos con enlace directo al código, al pipeline de CI y a su ficha técnica, y un tablero de compilación animado con HyperFrames. |
 | 🔌 **Enriquecimiento con la API de GitHub** | Los proyectos públicos consultan metadata en vivo (lenguaje, URL) desde la API de GitHub, con fallback a datos locales si la API falla o el repo es privado. |
 | ⚡ **Rendimiento y SEO** | Pre-renderizado estático (`vite-ssg`), JSON-LD estructurado, sitemap, `robots.txt` y `llms.txt` para motores de búsqueda y agentes de IA. |
 | 🎨 **UI premium** | Fondo tipo aurora, efecto tilt 3D en tarjetas, spotlight cursor-aware, marquee de tecnologías y animaciones de conteo respetando `prefers-reduced-motion`. |
@@ -73,16 +75,18 @@ Este repositorio contiene el código fuente de mi **portafolio / landing de curr
 ```
 my_resume_landing/
 ├── public/                       # Estáticos: CVs (PDF), avatar, robots.txt, sitemap.xml, llms.txt
+├── motion/                       # Composiciones HyperFrames (casos y tablero del ecosistema)
 ├── src/
 │   ├── assets/main.css           # Estilos globales y variables de diseño
 │   ├── components/
-│   │   └── Portfolio.vue         # Landing principal: hero, impacto, experiencia, proyectos, contacto
+│   │   └── Portfolio.vue         # Landing principal: hero, impacto, experiencia, proyectos, ecosistema, contacto
 │   ├── composables/
 │   │   ├── useI18n.ts            # Sistema i18n ligero ES/EN (sin dependencias)
-│   │   └── projectDetails.ts     # Contenido enriquecido por proyecto para el modal de detalle
+│   │   ├── projectDetails.ts     # Contenido enriquecido por proyecto para el modal de detalle
+│   │   └── ecosystem.ts          # Ecosistema open source: 7 sistemas, enlaces y fichas técnicas
 │   ├── router/index.ts
 │   ├── stores/counter.ts
-│   ├── __tests__/App.spec.ts     # Pruebas con Vitest
+│   ├── __tests__/                # Vitest (App + contrato del ecosistema)
 │   ├── App.vue
 │   └── main.ts
 ├── index.html                    # Meta tags, Open Graph, JSON-LD (SEO/GEO)
@@ -126,8 +130,15 @@ npm run test:unit
 | **Camara_OCR_Python** — herramienta de inspección industrial con visión por computadora y OCR | Python · OCR | Computer Vision |
 | **extract-rif** — microservicio que extrae datos estructurados de documentos fiscales | FastAPI · PaddleOCR | API |
 | **bolsa-valores-caracas-api** — API pública con datos de la Bolsa de Valores de Caracas | FastAPI · Selenium | API |
+| **[KipuGrid](https://github.com/Dan178A/kipugrid)** — workspace multi-tenant guiado por catálogo, con RLS forzado en PostgreSQL | Go · PostgreSQL 17 · Nuxt 4 | Open Source |
+| **[FolioPress](https://github.com/Dan178A/foliopress)** — compilador JSON → Typst → PDF determinista con exportación DOCX | Go · Typst · Next.js 15 | Open Source |
+| **[BridgeMind](https://github.com/Dan178A/bridgemind)** — copiloto que nunca escribe SQL: RPC con whitelist y RAG con citas | FastAPI · Qdrant · PostgreSQL | Open Source |
+| **[SyncShell](https://github.com/Dan178A/syncshell)** — escritorio offline-first con actualizador atómico y rollback | Tauri 2 · Rust · SQLite | Open Source |
+| **[PinLens](https://github.com/Dan178A/pinlens)** — evidencia fotográfica georreferenciada en planos 2D | Go · WebSockets · Next.js 15 | Open Source |
+| **[MeshPulse](https://github.com/Dan178A/meshpulse)** — estudio 3D: limpieza de mallas en Rust/WASM y visor Three.js | Rust · WASM · Three.js · Nuxt 4 | Open Source |
+| **[CloakReel](https://github.com/Dan178A/cloakreel)** — compuerta anti-fugas fail-closed antes de publicar | Rust · EXIF · ffprobe · Nuxt 4 | Open Source |
 
-*El detalle completo, con arquitectura, decisiones técnicas y capturas, está disponible en la sección "Proyectos" del [portafolio en vivo](https://www.danielsilvarojas.dev/).*
+*Los siete sistemas open source tienen su pipeline de CI en verde y pruebas reales. El detalle completo está en las secciones "Proyectos" y "Ecosistema open source" del [portafolio en vivo](https://www.danielsilvarojas.dev/).*
 
 ### 👨‍💻 Sobre mí
 
@@ -167,7 +178,9 @@ This repository holds the source code of my **portfolio / resume landing page**:
 | 🌐 **Custom i18n (ES/EN)** | Lightweight, dependency-free translation system with automatic browser-language detection and `localStorage` persistence. |
 | 📄 **Multi-profile resume** | Embedded PDF viewer with 4 combinations (Spanish/English × Full Stack/Backend & AI). |
 | 🏆 **Flagship case study** | A dedicated section for DropAudio CCS with animated count-up metrics, feature highlights and links to the live demo. |
-| 🗂️ **Filterable project catalog** | 13 curated projects filterable by category (Computer Vision, AI, Web, APIs) with a rich detail modal (architecture, stack, how to run it). |
+| 🎬 **Eleven animated case studies** | Every case study ships its own HyperFrames animation (ES/EN), a headline figure, stack, tests and a technical sheet; catalog cards reuse the video as a preview. |
+| 🗂️ **Filterable project catalog** | 15 projects filterable by category (Computer Vision, AI, Web, APIs, Open Source) with a rich detail modal (architecture, stack, how to run it). |
+| 🛰️ **Open-source ecosystem** | A dedicated section for seven public systems with direct links to the code, the CI pipeline and the technical sheet, plus an animated build board rendered with HyperFrames. |
 | 🔌 **GitHub API enrichment** | Public projects fetch live metadata (language, URL) from the GitHub API, falling back to local data if the API fails or the repo is private. |
 | ⚡ **Performance & SEO** | Static pre-rendering (`vite-ssg`), structured JSON-LD, sitemap, `robots.txt` and `llms.txt` for search engines and AI agents. |
 | 🎨 **Premium UI** | Aurora-style background, 3D tilt on cards, cursor-aware spotlight, tech marquee, and count-up animations that respect `prefers-reduced-motion`. |
@@ -241,8 +254,15 @@ npm run test:unit
 | **Camara_OCR_Python** — industrial inspection tool with computer vision and OCR | Python · OCR | Computer Vision |
 | **extract-rif** — microservice extracting structured data from fiscal documents | FastAPI · PaddleOCR | API |
 | **bolsa-valores-caracas-api** — public API serving Caracas Stock Exchange data | FastAPI · Selenium | API |
+| **[KipuGrid](https://github.com/Dan178A/kipugrid)** — catalog-driven multi-tenant workspace with forced RLS in PostgreSQL | Go · PostgreSQL 17 · Nuxt 4 | Open Source |
+| **[FolioPress](https://github.com/Dan178A/foliopress)** — deterministic JSON → Typst → PDF compiler with DOCX export | Go · Typst · Next.js 15 | Open Source |
+| **[BridgeMind](https://github.com/Dan178A/bridgemind)** — a copilot that never writes SQL: whitelisted RPC and RAG with citations | FastAPI · Qdrant · PostgreSQL | Open Source |
+| **[SyncShell](https://github.com/Dan178A/syncshell)** — offline-first desktop shell with an atomic updater and rollback | Tauri 2 · Rust · SQLite | Open Source |
+| **[PinLens](https://github.com/Dan178A/pinlens)** — georeferenced photo evidence anchored to 2D plans | Go · WebSockets · Next.js 15 | Open Source |
+| **[MeshPulse](https://github.com/Dan178A/meshpulse)** — 3D studio: mesh cleanup in Rust/WASM with a Three.js viewport | Rust · WASM · Three.js · Nuxt 4 | Open Source |
+| **[CloakReel](https://github.com/Dan178A/cloakreel)** — fail-closed leak gate before publishing a deliverable | Rust · EXIF · ffprobe · Nuxt 4 | Open Source |
 
-*Full details — architecture, technical decisions and screenshots — are available in the "Projects" section of the [live portfolio](https://www.danielsilvarojas.dev/).*
+*All seven open-source systems ship a passing CI pipeline and real tests. Full details live in the "Projects" and "Open-source ecosystem" sections of the [live portfolio](https://www.danielsilvarojas.dev/).*
 
 ### 👨‍💻 About me
 

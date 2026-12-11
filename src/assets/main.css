@@ -97,6 +97,7 @@
   --cat-ai: var(--violet-400);
   --cat-web: var(--emerald-400);
   --cat-api: var(--amber-400);
+  --cat-oss: var(--emerald-400);
 
   /* Glows por categoría */
   --glow-cv: 0 0 40px rgba(var(--bone-rgb), 0.2);

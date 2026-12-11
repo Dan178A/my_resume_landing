@@ -26,6 +26,15 @@ Tu borrador ya es bueno. Cambios sugeridos (opcionales):
 
 ---
 
+### Preguntas de filtro de Interfell (paso 3, obligatorias)
+
+1. ¿Español/inglés y de acuerdo con USD 5.000–6.000 como contratista? → **Respondida** (falta guardar).
+2. ¿Has implementado RAG, evaluación de IA u observabilidad en producción? ¿Cómo manejaste alucinaciones, calidad y seguimiento? → **Pendiente: necesito tus datos reales.**
+3. ¿Cuántos años con TypeScript? ¿Vercel AI SDK, LangChain, LangGraph, CrewAI o Mastra? → Unos 4 años (Express/TS 2022–2026, NestJS). **Confirma qué frameworks has usado.**
+4. Describe un sistema multiagente en producción: tu rol, la orquestación, la memoria y las herramientas. → **Pendiente: necesito tus datos reales.**
+
+---
+
 ## 2. Senior AI Engineer — Niuro · sin salario publicado (Niuro suele pagar $4.000–5.000) · 55 postulantes
 
 Link: https://www.getonbrd.com/jobs/machine-learning-ai/senior-ai-engineer-niuro-remote-b1c5

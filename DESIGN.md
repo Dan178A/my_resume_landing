@@ -18,7 +18,7 @@ Los tokens viven en `src/assets/main.css`. En componentes se usan siempre variab
 
 Transparencias: `rgba(var(--accent-rgb), 0.3)`. Canales disponibles: `--accent-rgb`, `--wine-rgb`, `--bg-rgb`, `--bone-rgb`, `--copper-rgb`, `--raised-rgb`, `--text-rgb`.
 
-Categorías de proyecto: web = oro, ai = vino, cv = hueso, api = cobre (`--cat-*`).
+Categorías de proyecto: web = oro, ai = vino, cv = hueso, api = cobre (`--cat-*`); open source comparte el oro (`--cat-oss`).
 
 Un solo acento por vista. El oro es para la acción principal y las cifras; el vino solo para detalles (antes/después, alertas).
 
@@ -34,8 +34,18 @@ Un solo acento por vista. El oro es para la acción principal y las cifras; el v
 - Contenedor: `min(1200px, 90vw)`.
 - Puntos de corte: **640, 720, 768, 900 px**. No agregar nuevos sin motivo.
 - Hero alineado a la izquierda, video de fondo a la derecha con velo; el texto nunca queda sobre líneas del video.
-- Orden de secciones: hero → impacto → casos → servicios → sistemas → experiencia → proyectos → formación → stack → contacto.
+- Orden de secciones: hero → impacto → casos → servicios → sistemas → experiencia → proyectos → ecosistema → formación → stack → contacto.
+- La sección de casos abre con un índice de once entradas numeradas (`01`–`11`); cada caso muestra su número `NN / 11`, su cifra protagonista y su ficha técnica.
 - Tarjetas solo cuando la tarjeta es la interacción (proyectos, paquetes).
+
+## Ecosistema open source
+
+- Sección `#ecosystem` entre proyectos y formación: siete sistemas públicos presentados como conjunto, no como una lista de repositorios.
+- Usa el sistema existente, sin piezas nuevas: `.section-header` (h2, subtítulo y `header-decoration`), tarjetas `.project-card` con `win-bar` (`ecosystem/NN-repo.md` + chip de CI), `.project-card__proof` para el conteo de pruebas y `.project-card__footer` con la ficha técnica y los enlaces a Código y CI.
+- La franja de cifras es una línea mono centrada (7 repos · 7 pipelines · 500+ pruebas · 0 credenciales), no cuatro tarjetas: evita repetir el patrón de «impacto».
+- El tablero de compilación (`public/cases/ecosistema.<lang>.mp4`) usa el mismo marco que los casos y se reproduce solo a la vista; con movimiento reducido queda el póster.
+- Fuente única de verdad: `src/composables/ecosystem.ts`. Alimenta la sección, la categoría «Open Source» del catálogo y las fichas del modal.
+- El resumen y las viñetas de las tarjetas van a 16 px (`--text-base`): es texto de lectura, no etiqueta.
 
 ## Conversión
 
@@ -54,5 +64,6 @@ Un solo acento por vista. El oro es para la acción principal y las cifras; el v
 ## Videos (HyperFrames)
 
 - Fuente: `motion/build.py` genera `motion/<caso>/<es|en>/index.html` y `motion/hero/index.html`.
+- Cada caso de estudio tiene su propia pieza en ES/EN: `dropaudio`, `reel-studio`, `monitoring`, `stabilization`, `kipugrid`, `foliopress`, `bridgemind`, `syncshell`, `pinlens`, `meshpulse` y `cloakreel`. Las tarjetas del catálogo reutilizan la misma pieza como vista previa.
 - Flujo: `npx hyperframes check` → `npx hyperframes render --quality looks` → ffmpeg a H.264 CRF 27 sin audio → `public/cases/<caso>.<lang>.mp4` + póster `.jpg`.
 - Paleta y textos de los videos siguen este documento.
