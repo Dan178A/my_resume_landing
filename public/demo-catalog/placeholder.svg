@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Nuevo producto">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#211C13"/>
+      <stop offset="1" stop-color="#0C0B09"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect x="120" y="76" width="160" height="108" rx="10" fill="none" stroke="#CDA860" stroke-width="4"/>
+  <circle cx="168" cy="116" r="12" fill="#CDA860"/>
+  <path d="M134 170l38-34 28 24 22-18 44 28" fill="none" stroke="#CDA860" stroke-width="4" stroke-linejoin="round"/>
+  <text x="200" y="220" fill="#BDB4A4" font-family="monospace" font-size="15" text-anchor="middle">Nuevo producto</text>
+</svg>

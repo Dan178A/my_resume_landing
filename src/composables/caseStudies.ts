@@ -25,7 +25,7 @@ export interface CaseStudy {
     facts: Bilingual[]
     stack: string[]
     links: CaseLink[]
-    media: { src: Bilingual; poster: Bilingual; alt: Bilingual }
+    media: { src: Bilingual; poster: Bilingual; alt: Bilingual; caption: Bilingual }
     /* true = oculto temporalmente en la web (se conserva aquí para reactivarlo). */
     hidden?: boolean
 }
@@ -37,7 +37,7 @@ const allCaseStudies: CaseStudy[] = [
         cat: 'web',
         kind: { es: 'Producto propio, en producción', en: 'My own product, in production' },
         title: { es: 'DropAudio CCS', en: 'DropAudio CCS' },
-        outcome: { to: '275', label: { es: 'reseñas verificadas de clientes reales', en: 'verified reviews from real customers' } },
+        outcome: { to: '275', label: { es: 'reseñas verificadas de clientes reales · diciembre 2026', en: 'verified reviews from real customers · December 2026' } },
         problem: {
             es: 'Mi tienda de audio KZ vendía por WhatsApp y hojas de cálculo: sin catálogo navegable, con precios en tres monedas que cambian a diario y entregas coordinadas a mano.',
             en: 'My KZ audio store sold through WhatsApp and spreadsheets: no browsable catalog, prices in three currencies that change daily, and deliveries coordinated by hand.',
@@ -47,8 +47,8 @@ const allCaseStudies: CaseStudy[] = [
             en: 'A single Nuxt 3 and Supabase app covering the public store and the admin panel: a 3-step headphone recommender, a technical comparator, checkout in USDT, Zinli and Pago Móvil with live BCV rates, inventory, per-km deliveries and push alerts.',
         },
         result: {
-            es: 'La tienda opera a diario con 275 reseñas verificadas. Si Supabase cae, el catálogo de respaldo sigue vendiendo y el checkout igual arma el pedido por WhatsApp. Ventas y entregas las lleva el equipo; mi rol es producto, arquitectura e infraestructura.',
-            en: 'The store runs every day with 275 verified reviews. If Supabase goes down, the backup catalog keeps selling and checkout still builds the order over WhatsApp. Sales and deliveries are handled by the team; my role is product, architecture and infrastructure.',
+            es: 'La tienda opera a diario con 275 reseñas verificadas a diciembre de 2026. Si Supabase cae, el catálogo de respaldo sigue vendiendo y el checkout igual arma el pedido por WhatsApp. Ventas y entregas las lleva el equipo; mi rol es producto, arquitectura e infraestructura.',
+            en: 'The store runs every day with 275 verified reviews as of December 2026. If Supabase goes down, the backup catalog keeps selling and checkout still builds the order over WhatsApp. Sales and deliveries are handled by the team; my role is product, architecture and infrastructure.',
         },
         facts: [
             { es: '19 modelos en catálogo', en: '19 models in the catalog' },
@@ -64,6 +64,7 @@ const allCaseStudies: CaseStudy[] = [
         media: {
             src: { es: '/cases/dropaudio.es.mp4', en: '/cases/dropaudio.en.mp4' }, poster: { es: '/cases/dropaudio.es.jpg', en: '/cases/dropaudio.en.jpg' },
             alt: { es: 'Animación del recomendador de DropAudio: tres preguntas, un audífono sugerido y el pago en tres monedas.', en: 'DropAudio recommender animation: three questions, a suggested headphone and checkout in three currencies.' },
+            caption: { es: 'Flujo real: recomendador de 3 pasos, ficha de producto y checkout con tasas BCV/USDT en vivo.', en: 'Live flow: 3-step recommender, product page and checkout with live BCV/USDT rates.' },
         },
     },
     {
@@ -74,7 +75,7 @@ const allCaseStudies: CaseStudy[] = [
         title: { es: 'DropAudio Reel Studio', en: 'DropAudio Reel Studio' },
         outcome: { from: '2 h', to: '15 min', label: { es: 'de edición por cada reel', en: 'of editing per reel' } },
         problem: {
-            es: 'Cada reel de la tienda exigía revisar a mano todo lo grabado en el teléfono para encontrar las tomas usables. Eran unas dos horas por pieza.',
+            es: 'Cada reel de la tienda exigía revisar a mano todo lo grabado en el teléfono para encontrar las tomas usables. Eran unas 2 horas por pieza.',
             en: 'Every reel for the store meant manually reviewing all the phone footage to find usable takes. About two hours per piece.',
         },
         built: {
@@ -97,6 +98,7 @@ const allCaseStudies: CaseStudy[] = [
         media: {
             src: { es: '/cases/reel-studio.es.mp4', en: '/cases/reel-studio.en.mp4' }, poster: { es: '/cases/reel-studio.es.jpg', en: '/cases/reel-studio.en.jpg' },
             alt: { es: 'Animación del flujo de Reel Studio: tomas puntuadas, guion y línea de tiempo de CapCut.', en: 'Reel Studio pipeline animation: scored takes, script and CapCut timeline.' },
+            caption: { es: 'Pipeline local: transcripción, puntuación de tomas, guion y línea de tiempo exportada a CapCut.', en: 'Local pipeline: transcription, take scoring, script and timeline exported to CapCut.' },
         },
     },
     {
@@ -132,6 +134,7 @@ const allCaseStudies: CaseStudy[] = [
         media: {
             src: { es: '/cases/monitoring.es.mp4', en: '/cases/monitoring.en.mp4' }, poster: { es: '/cases/monitoring.es.jpg', en: '/cases/monitoring.en.jpg' },
             alt: { es: 'Animación: dos equipos en red controlan cámaras y cada enlace tiene su propio timeout.', en: 'Animation: two networked machines control cameras and every link has its own timeout.' },
+            caption: { es: 'Dos equipos, un ejecutable: transferencia de imágenes por bloques y timeouts en cada enlace.', en: 'Two machines, one executable: chunked image transfer and timeouts on every link.' },
         },
     },
     {
@@ -161,11 +164,12 @@ const allCaseStudies: CaseStudy[] = [
         stack: ['Python', 'PyTorch', 'OpenCV', 'scikit-learn', 'FastAPI', 'CUDA'],
         links: [
             { label: { es: 'Código con deep learning', en: 'Deep learning code' }, href: 'https://github.com/Dan178A/FlowNet_Video_Stabilization', icon: 'fa-brands fa-github' },
-            { label: { es: 'Código de la tesis', en: 'Thesis code' }, href: 'https://github.com/Dan178A/System_Stabilitation_Interpolation', icon: 'fa-brands fa-github' },
+            { label: { es: 'Código de la tesis', en: 'Thesis code' }, href: 'https://github.com/Dan178A/System_Stabilization_Interpolation', icon: 'fa-brands fa-github' },
         ],
         media: {
             src: { es: '/cases/stabilization.es.mp4', en: '/cases/stabilization.en.mp4' }, poster: { es: '/cases/stabilization.es.jpg', en: '/cases/stabilization.en.jpg' },
             alt: { es: 'Animación: la trayectoria temblorosa de la cámara se convierte en una curva suave.', en: 'Animation: the shaky camera path turns into a smooth curve.' },
+            caption: { es: 'Estimación de movimiento por malla y flujo óptico, comparada antes/después sobre video real.', en: 'Mesh and optical-flow motion estimation, compared before/after on real footage.' },
         },
     },
 
@@ -207,6 +211,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/kipugrid.es.mp4', en: '/cases/kipugrid.en.mp4' },
             poster: { es: '/cases/kipugrid.es.jpg', en: '/cases/kipugrid.en.jpg' },
             alt: { es: 'Animación: dos organizaciones atraviesan una puerta FORCE RLS hacia PostgreSQL y no cruzan datos.', en: 'Animation: two organizations cross a FORCE RLS gate into PostgreSQL and never cross data.' },
+            caption: { es: 'Dos organizaciones en la misma base: FORCE ROW LEVEL SECURITY filtra cada fila en PostgreSQL 17.', en: 'Two organizations in one database: FORCE ROW LEVEL SECURITY filters every row in PostgreSQL 17.' },
         },
     },
     {
@@ -246,6 +251,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/foliopress.es.mp4', en: '/cases/foliopress.en.mp4' },
             poster: { es: '/cases/foliopress.es.jpg', en: '/cases/foliopress.en.jpg' },
             alt: { es: 'Animación: los bloques JSON entran a Typst y salen como páginas de PDF y DOCX.', en: 'Animation: JSON blocks enter Typst and come out as PDF and DOCX pages.' },
+            caption: { es: 'Contrato JSON en milímetros → Typst → PDF reproducible byte a byte, más export DOCX.', en: 'Millimetre JSON contract → Typst → byte-reproducible PDF, plus DOCX export.' },
         },
     },
     {
@@ -285,6 +291,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/bridgemind.es.mp4', en: '/cases/bridgemind.en.mp4' },
             poster: { es: '/cases/bridgemind.es.jpg', en: '/cases/bridgemind.en.jpg' },
             alt: { es: 'Animación: una pregunta se enruta a rpc_query y atraviesa la whitelist hasta una cita verificable.', en: 'Animation: a question routes to rpc_query and crosses the whitelist to a verifiable citation.' },
+            caption: { es: 'Router determinista, RPC con whitelist y RAG con citas: el modelo nunca escribe SQL.', en: 'Deterministic router, whitelisted RPC and RAG with citations: the model never writes SQL.' },
         },
     },
     {
@@ -324,6 +331,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/syncshell.es.mp4', en: '/cases/syncshell.en.mp4' },
             poster: { es: '/cases/syncshell.es.jpg', en: '/cases/syncshell.en.jpg' },
             alt: { es: 'Animación: un paquete pasa por SHA-256, zip-slip y swap, con un badge de rollback.', en: 'Animation: a package goes through SHA-256, zip-slip and swap, with a rollback badge.' },
+            caption: { es: 'Outbox SQLite en WAL, actualizador SHA-256 con swap .pending y rollback tras healthcheck.', en: 'SQLite WAL outbox, SHA-256 updater with .pending swap and rollback after healthcheck.' },
         },
     },
     {
@@ -363,6 +371,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/pinlens.es.mp4', en: '/cases/pinlens.en.mp4' },
             poster: { es: '/cases/pinlens.es.jpg', en: '/cases/pinlens.en.jpg' },
             alt: { es: 'Animación: los pines aparecen sobre la retícula del plano con la etiqueta (0..1, 0..1).', en: 'Animation: pins appear on the plan grid with the (0..1, 0..1) label.' },
+            caption: { es: 'Ingesta EXIF con worker pool, WebSocket al canvas y pines en coordenadas (0..1, 0..1) invariantes al zoom.', en: 'EXIF ingest with worker pool, WebSocket to canvas and pins in zoom-invariant (0..1, 0..1) coordinates.' },
         },
     },
     {
@@ -402,6 +411,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/meshpulse.es.mp4', en: '/cases/meshpulse.en.mp4' },
             poster: { es: '/cases/meshpulse.es.jpg', en: '/cases/meshpulse.en.jpg' },
             alt: { es: 'Animación: una malla con vértices duplicados se limpia y el contador baja de 24 a 8.', en: 'Animation: a mesh with duplicate vertices is cleaned and the counter drops from 24 to 8.' },
+            caption: { es: 'Motor Rust/WASM: weld con hash espacial, normales y decimación; cubo de 24 a 8 vértices.', en: 'Rust/WASM engine: spatial-hash weld, normals and decimation; cube from 24 to 8 vertices.' },
         },
     },
     {
@@ -441,6 +451,7 @@ const allCaseStudies: CaseStudy[] = [
             src: { es: '/cases/cloakreel.es.mp4', en: '/cases/cloakreel.en.mp4' },
             poster: { es: '/cases/cloakreel.es.jpg', en: '/cases/cloakreel.en.jpg' },
             alt: { es: 'Animación: la terminal del escáner muestra un hallazgo enmascarado y los códigos de salida 0, 1 y 2.', en: 'Animation: the scanner terminal shows a masked finding and exit codes 0, 1 and 2.' },
+            caption: { es: 'Escáner Rust fail-closed: denylist Aho-Corasick, EXIF/ffprobe y códigos de salida 0/1/2.', en: 'Fail-closed Rust scanner: Aho-Corasick denylist, EXIF/ffprobe and exit codes 0/1/2.' },
         },
     },
 ]

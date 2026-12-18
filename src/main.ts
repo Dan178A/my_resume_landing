@@ -16,6 +16,8 @@ export const createApp = ViteSSG(
       { path: '/es', component: App },
       { path: '/services', component: App },
       { path: '/es/services', component: App },
+      { path: '/online-catalog', component: App },
+      { path: '/es/catalogo-online', component: App },
     ],
   },
   ({ app, routePath, isClient }) => {

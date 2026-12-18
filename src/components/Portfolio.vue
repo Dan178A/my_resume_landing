@@ -1,9 +1,10 @@
 <script setup lang="ts">
-/* Landing premium: aurora bg, tilt 3D, spotlight, marquee, count-up, i18n */
+/* Landing premium: aurora bg, tilt 3D, spotlight, marquee, i18n */
 import { computed, h, onBeforeUnmount, onMounted, ref, type FunctionalComponent } from 'vue'
 import { useI18n, usePage, rememberLang, pathForLang, type Lang } from '../composables/useI18n'
 import { projectDetails, type Bilingual, type ProjectDetail } from '../composables/projectDetails'
 import { caseStudies } from '../composables/caseStudies'
+import { faqs } from '../composables/structuredData'
 import { ecosystem, ecosystemCopy, githubUrl, ciUrl, reposListUrl } from '../composables/ecosystem'
 import { track } from '../composables/useAnalytics'
 
@@ -13,6 +14,9 @@ const page = usePage()
 const isHome = computed(() => page.value === 'home')
 const homeHref = computed(() => pathForLang(lang.value, 'home'))
 const servicesHref = computed(() => pathForLang(lang.value, 'services'))
+const catalogHref = computed(() => pathForLang(lang.value, 'catalog'))
+/* Una sola fuente de FAQ para el bloque visible y el FAQPage JSON-LD. */
+const faqItems = computed(() => faqs[page.value][lang.value])
 
 /* Cambiar de idioma es navegar a la otra URL: un enlace real que los
    crawlers pueden seguir, y una carga completa con su propio head. */
@@ -92,6 +96,7 @@ const convCopy = {
         menu: 'Menú',
         where: 'Caracas, Venezuela · 100 % remoto · UTC−4',
         hire: 'Contratación directa B2B: contrato de servicios como profesional independiente (W-8BEN), facturación mensual en USD.',
+        servicesLink: 'Servicios freelance →',
         intro: 'Agendar llamada',
     },
     en: {
@@ -104,6 +109,7 @@ const convCopy = {
         menu: 'Menu',
         where: 'Caracas, Venezuela · 100% remote · UTC−4',
         hire: 'Direct B2B contracting: independent services agreement (W-8BEN), invoiced monthly in USD.',
+        servicesLink: 'Freelance services →',
         intro: 'Book an intro call',
     },
 }
@@ -205,34 +211,6 @@ const cvProfiles = computed(() => ([
     { id: 'backend' as const, label: t.value.hero.cvBackend },
 ]))
 
-/* Caso destacado: DropAudio CCS */
-const dropUrl = 'https://dropaudioccs.com'
-const dropDemoUrl = 'https://dropaudioccs.com/asesorate'
-const dropBoardUrl = '/dropaudioccs-portafolio'
-const flagStack = ['Nuxt 3', 'Vue 3 · SSR', 'Supabase', 'PostgreSQL · RLS', 'Vercel', 'Web Push', 'Tailwind']
-const flagMetricDefs = [{ n: 275, suffix: '' }, { n: 19, suffix: '' }, { n: 6, suffix: '' }]
-const flagIcons = ['fa-solid fa-wand-magic-sparkles', 'fa-solid fa-code-compare', 'fa-solid fa-wallet', 'fa-solid fa-gauge-high']
-const flagMetrics = computed(() => flagMetricDefs.map((d, i) => ({ ...d, label: t.value.flagship.metrics[i] })))
-const flagFeatures = computed(() => t.value.flagship.features.map((f, i) => ({ icon: flagIcons[i], ...f })))
-const flagValues = ref(flagMetricDefs.map(m => m.n))
-let flagAnimated = false
-const animateFlagStats = () => {
-    if (flagAnimated) return
-    flagAnimated = true
-    if (reducedMotion) { flagValues.value = flagMetricDefs.map(m => m.n); return }
-    flagValues.value = flagMetricDefs.map(() => 0)
-    const dur = 1200
-    const start = performance.now()
-    const tick = (now: number) => {
-        const p = Math.min((now - start) / dur, 1)
-        const e = 1 - Math.pow(1 - p, 3)
-        flagValues.value = flagMetricDefs.map(m => Math.round(m.n * e))
-        if (p < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-}
-
-
 /* Casos de estudio: el video solo se reproduce mientras está en pantalla, y con
    movimiento reducido queda el póster. */
 const caseLabels = {
@@ -255,7 +233,7 @@ const openCaseDetail = (name?: string) => {
    en pantallas sin hover al entrar en pantalla; con movimiento reducido, póster. */
 const cardVideoSlug: Record<string, string> = {
     'DropAudio CCS': 'dropaudio',
-    System_Stabilitation_Interpolation: 'mesh',
+    System_Stabilization_Interpolation: 'mesh',
     FlowNet_Video_Stabilization: 'flownet',
     /* Camara_OCR_Python: 'monitoring', — oculto: el video muestra detalles del sistema del cliente */
     'dropaudio-reel-studio': 'reel-studio',
@@ -340,7 +318,7 @@ const projects: Project[] = [
         },
     },
     {
-        name: 'System_Stabilitation_Interpolation', title: 'System Stabilization Interpolation', category: 'cv', icon: 'fa-solid fa-video', tech: 'Python · OpenCV',
+        name: 'System_Stabilization_Interpolation', title: 'System Stabilization Interpolation', category: 'cv', icon: 'fa-solid fa-video', tech: 'Python · OpenCV',
         desc: {
             es: 'Sistema de estabilización de video para dispositivos móviles usando mallas de movimiento e interpolación — tesis de grado.',
             en: 'Video stabilization system for mobile devices using motion meshes and interpolation — undergraduate thesis.',
@@ -376,8 +354,8 @@ const projects: Project[] = [
         name: 'dropaudio-reel-studio', category: 'ai', icon: 'fa-solid fa-film', tech: 'Python · IA local',
         featured: true,
         desc: {
-            es: 'App de escritorio que convierte el material grabado en el teléfono en un borrador de reel listo en CapCut: transcribe, puntúa cada toma, escribe el guion y arma el proyecto. De ~2 h de edición manual a ~15 min.',
-            en: 'Desktop app that turns phone footage into a finished CapCut reel draft: transcribes, scores every take, writes the script and assembles the project. From ~2 h of manual editing to ~15 min.',
+            es: 'App de escritorio que convierte el material grabado en el teléfono en un borrador de reel listo en CapCut: transcribe, puntúa cada toma, escribe el guion y arma el proyecto. De unas 2 horas de edición manual a unos 15 minutos.',
+            en: 'Desktop app that turns phone footage into a finished CapCut reel draft: transcribes, scores every take, writes the script and assembles the project. From about 2 hours of manual editing to about 15 minutes.',
         },
         proof: {
             es: 'Todo local: el material nunca sale de tu equipo',
@@ -455,7 +433,7 @@ const repoTag = (p: Project): string => apiRepos.value.get(p.name)?.language ?? 
    el fetch de enriquecimiento, que solo corre en el cliente. */
 const knownPublicRepos = new Set([
     'dropaudio-reel-studio',
-    'System_Stabilitation_Interpolation',
+    'System_Stabilization_Interpolation',
     'FlowNet_Video_Stabilization',
     'RealtimeVoiceAssistant',
     'extract_rif',
@@ -521,34 +499,14 @@ const specialtyList = computed(() => ([
     { id: 'api' as const, icon: 'fa-solid fa-server', count: '8+', ...t.value.specialties.api },
 ]))
 
-/* Stats con count-up */
+/* Stats: cifras fijas renderizadas también en el HTML del servidor. Sin count-up:
+   un crawler que ejecuta JS no debe capturar valores intermedios (1+, 1, 1K+). */
 const statDefs = computed(() => ([
     { n: 5, suffix: '+', label: t.value.stats.years },
     { n: 4, suffix: '', label: t.value.stats.systems },
     { n: 3, suffix: 'K+', label: t.value.stats.commits },
     { n: 100, suffix: '%', label: t.value.stats.remote },
 ]))
-const statValues = ref(statDefs.value.map(s => s.n))
-let statsAnimated = false
-
-const animateStats = () => {
-    if (statsAnimated) return
-    statsAnimated = true
-    if (reducedMotion) {
-        statValues.value = statDefs.value.map(s => s.n)
-        return
-    }
-    statValues.value = statDefs.value.map(() => 0)
-    const duration = 1200
-    const start = performance.now()
-    const tick = (now: number) => {
-        const p = Math.min((now - start) / duration, 1)
-        const eased = 1 - Math.pow(1 - p, 3)
-        statValues.value = statDefs.value.map(s => Math.round(s.n * eased))
-        if (p < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-}
 
 /* Palabra rotativa del hero */
 const wordIndex = ref(0)
@@ -658,8 +616,6 @@ onMounted(async () => {
             for (const entry of entries) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible')
-                    if ((entry.target as HTMLElement).dataset.stats !== undefined) animateStats()
-                    if ((entry.target as HTMLElement).dataset.flagstats !== undefined) animateFlagStats()
                     observer?.unobserve(entry.target)
                 }
             }
@@ -722,7 +678,7 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- NAV -->
-    <nav class="nav" :class="{ 'nav--open': navOpen }" aria-label="Principal">
+    <nav class="nav" :class="{ 'nav--open': navOpen }" :aria-label="t.labels.primaryNav">
       <a :href="isHome ? '#hero' : homeHref" class="nav__brand">Daniel Silva<span class="nav__brand-dot" aria-hidden="true">.</span></a>
       <div id="nav-links" class="nav__links" @click="navOpen = false">
         <template v-if="isHome">
@@ -768,7 +724,7 @@ onBeforeUnmount(() => {
       <div class="hero__inner">
         <div class="hero__id">
           <span class="hero__photo">
-            <img :src="avatarSrc" alt="Daniel Silva, ingeniero de software" class="hero__avatar" width="112" height="112" fetchpriority="high" />
+            <img :src="avatarSrc" :alt="t.labels.avatarAlt" class="hero__avatar" width="112" height="112" fetchpriority="high" />
           </span>
           <div class="hero__meta">
             <span class="hero__badge">
@@ -781,9 +737,10 @@ onBeforeUnmount(() => {
 
         <h1 id="hero-title" class="hero__h1">
           <span class="hero__name">Daniel Silva</span>
+          <span v-if="!isHome" class="hero__role">{{ t.hero.h1Role }}</span>
           <span class="hero__headline">{{ conv.headline }}</span>
         </h1>
-        <p class="hero__role">{{ isHome ? t.hero.role : t.hero.roleFreelance }}</p>
+        <p v-if="isHome" class="hero__role">{{ t.hero.role }}</p>
         <p class="hero__tagline">{{ t.hero.tagline }}</p>
 
         <div v-if="isHome" class="hero__actions">
@@ -802,11 +759,16 @@ onBeforeUnmount(() => {
           <a href="#services" class="btn btn--outline">{{ t.nav.services }}</a>
           <a href="#cases" class="btn btn--ghost">{{ conv.seeCases }}</a>
         </div>
-        <p class="hero__note">{{ isHome ? conv.hire : conv.free }}</p>
+        <p class="hero__note">
+          {{ isHome ? conv.hire : conv.free }}
+          <template v-if="isHome">
+            <a :href="servicesHref" data-track="services_click">{{ conv.servicesLink }}</a>
+          </template>
+        </p>
 
-        <ul class="hero__proof reveal" data-stats :aria-label="lang === 'es' ? 'Trayectoria' : 'Track record'">
-          <li v-for="(s, i) in statDefs" :key="s.label">
-            <span class="hero__proof-value">{{ statValues[i] }}{{ s.suffix }}</span>
+        <ul class="hero__proof reveal" :aria-label="t.labels.trackRecord">
+          <li v-for="s in statDefs" :key="s.label">
+            <span class="hero__proof-value">{{ s.n }}{{ s.suffix }}</span>
             <span class="hero__proof-label">{{ s.label }}</span>
           </li>
         </ul>
@@ -831,6 +793,21 @@ onBeforeUnmount(() => {
           <h3 class="impact-card__label">{{ it.label }}</h3>
           <p class="impact-card__desc">{{ it.desc }}</p>
         </article>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section v-if="isHome" id="about" class="section" aria-labelledby="about-title">
+      <div class="section-header reveal">
+        <h2 id="about-title">{{ t.about.title }}</h2>
+        <p class="section-subtitle">{{ t.about.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="about__body reveal">
+        <p v-for="(para, idx) in t.about.paragraphs" :key="idx" class="about__p">{{ para }}</p>
+        <p class="about__cta">
+          <a :href="servicesHref" data-track="services_click" class="btn btn--outline">{{ conv.servicesLink }}</a>
+        </p>
       </div>
     </section>
 
@@ -876,7 +853,7 @@ onBeforeUnmount(() => {
             <li v-for="f in c.facts" :key="f.en"><i class="fa-solid fa-check" aria-hidden="true"></i><Rich :text="f[lang]" /></li>
           </ul>
 
-          <ul class="case__stack" aria-label="Stack">
+          <ul class="case__stack" :aria-label="t.labels.stack">
             <li v-for="st in c.stack" :key="st">{{ st }}</li>
           </ul>
 
@@ -906,6 +883,7 @@ onBeforeUnmount(() => {
           >
             <source :src="c.media.src[lang]" type="video/mp4" />
           </video>
+          <figcaption :id="`case-${c.id}-caption`" class="case__caption">{{ c.media.caption[lang] }}</figcaption>
         </figure>
       </article>
     </section>
@@ -920,7 +898,7 @@ onBeforeUnmount(() => {
       <div class="svc__grid">
         <article
           v-for="(sv, i) in t.services.items" :key="sv.name"
-          class="svc-card reveal" :class="{ 'svc-card--featured': i === 2 }"
+          class="svc-card reveal" :class="{ 'svc-card--featured': sv.featured }"
           :style="{ '--reveal-delay': `${i * 80}ms` }"
         >
           <h3 class="svc-card__name">{{ sv.name }}</h3>
@@ -935,13 +913,44 @@ onBeforeUnmount(() => {
               <i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ pt }}</span>
             </li>
           </ul>
-          <button type="button" class="btn svc-card__cta" :class="i === 2 ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
+          <button type="button" class="btn svc-card__cta" :class="sv.featured ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
             {{ t.services.cta }}
           </button>
         </article>
       </div>
 
       <p class="svc__rate reveal">{{ t.services.rate }}</p>
+
+      <div class="promo-catalog reveal">
+        <div class="promo-catalog__text">
+          <span class="promo-catalog__eyebrow">{{ t.catalogPromo.eyebrow }}</span>
+          <h3>{{ t.catalogPromo.title }}</h3>
+          <p>{{ t.catalogPromo.desc }}</p>
+        </div>
+        <a :href="catalogHref" class="btn btn--gradient" data-track="catalog_demo_click">
+          <i class="fa-solid fa-store" aria-hidden="true"></i> {{ t.catalogPromo.cta }}
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ (servicios): misma fuente que el FAQPage JSON-LD -->
+    <section v-if="!isHome" id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-header reveal">
+        <h2 id="faq-title">{{ t.faq.title }}</h2>
+        <p class="section-subtitle">{{ t.faq.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        <article v-for="qa in faqItems" :key="qa[0]" class="faq__item reveal">
+          <h3 class="faq__q">{{ qa[0] }}</h3>
+          <p class="faq__a">{{ qa[1] }}</p>
+        </article>
+      </div>
+      <div class="faq__cta reveal">
+        <a :href="bookingHref" data-track="book_call" class="btn btn--gradient" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ conv.book }}
+        </a>
+      </div>
     </section>
 
     <!-- SISTEMAS EN PRODUCCIÓN -->
@@ -969,7 +978,7 @@ onBeforeUnmount(() => {
             <span class="sys-card__role"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> {{ sy.role }}</span>
             <p class="sys-card__pitch">{{ sy.pitch }}</p>
 
-            <ul class="sys-card__metrics" aria-label="Métricas">
+            <ul class="sys-card__metrics" :aria-label="t.labels.metrics">
               <li v-for="m in sy.metrics" :key="m">{{ m }}</li>
             </ul>
 
@@ -980,7 +989,7 @@ onBeforeUnmount(() => {
             </ul>
           </div>
 
-          <div class="sys-card__stack" aria-label="Stack">
+          <div class="sys-card__stack" :aria-label="t.labels.stack">
             <span v-for="st in sy.stack" :key="st" class="sys-card__tag">{{ st }}</span>
           </div>
         </article>
@@ -1031,7 +1040,7 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
-      <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+      <div class="filters reveal" role="group" :aria-label="t.labels.projectFilters">
         <button
           v-for="c in categories" :key="c.id"
           class="filters__chip" :class="{ 'filters__chip--active': activeFilter === c.id }"
@@ -1155,7 +1164,7 @@ onBeforeUnmount(() => {
             <ul class="eco-card__highlights">
               <li v-for="hl in card.item.highlights" :key="hl.es"><Rich :text="hl[lang]" /></li>
             </ul>
-            <ul class="eco-card__tags" :aria-label="`Stack: ${card.item.name}`">
+            <ul class="eco-card__tags" :aria-label="`${t.labels.stack}: ${card.item.name}`">
               <li v-for="st in card.item.stack" :key="st">{{ st }}</li>
             </ul>
             <p class="project-card__proof">
@@ -1205,6 +1214,7 @@ onBeforeUnmount(() => {
                 <span class="edu-list__main">{{ d.title }}</span>
                 <span class="edu-list__sub">{{ d.school }}</span>
                 <span class="edu-list__meta">{{ d.period }}</span>
+                <span v-if="d.note" class="edu-list__note">{{ d.note }}</span>
               </li>
             </ul>
             <h3 class="edu-card__title edu-card__title--lang"><i class="fa-solid fa-language" aria-hidden="true"></i> {{ t.education.langTitle }}</h3>
@@ -1237,7 +1247,7 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
-      <div class="marquee reveal" aria-label="Tecnologías">
+      <div class="marquee reveal" :aria-label="t.labels.tech">
         <div class="marquee__track">
           <span v-for="(item, idx) in [...marqueeTop, ...marqueeTop]" :key="idx" class="marquee__chip">
             <i :class="item.icon" aria-hidden="true"></i> {{ item.name }}
@@ -1250,6 +1260,26 @@ onBeforeUnmount(() => {
             <i :class="item.icon" aria-hidden="true"></i> {{ item.name }}
           </span>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ (perfil): misma fuente que el FAQPage JSON-LD -->
+    <section v-if="isHome" id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-header reveal">
+        <h2 id="faq-title">{{ t.faq.title }}</h2>
+        <p class="section-subtitle">{{ t.faq.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        <article v-for="qa in faqItems" :key="qa[0]" class="faq__item reveal">
+          <h3 class="faq__q">{{ qa[0] }}</h3>
+          <p class="faq__a">{{ qa[1] }}</p>
+        </article>
+      </div>
+      <div class="faq__cta reveal">
+        <a :href="bookingHref" data-track="book_call" class="btn btn--gradient" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ conv.book }}
+        </a>
       </div>
     </section>
 
@@ -1378,7 +1408,10 @@ onBeforeUnmount(() => {
 
     <footer class="footer">
       <p>© {{ new Date().getFullYear() }} · {{ t.footer }}</p>
-      <p><a :href="isHome ? servicesHref : homeHref">{{ isHome ? t.nav.freelance : t.nav.home }}</a></p>
+      <p>
+        <a :href="isHome ? servicesHref : homeHref" :data-track="isHome ? 'services_click' : 'home_click'">{{ isHome ? t.nav.freelance : t.nav.home }}</a>
+        · <a :href="catalogHref" data-track="catalog_demo_click">{{ t.nav.catalog }}</a>
+      </p>
     </footer>
 
     <!-- VISOR DE CV -->
@@ -2739,177 +2772,6 @@ onBeforeUnmount(() => {
   .cv-panel__btn-label { display: none; }
 }
 
-/* ===== FLAGSHIP CASE STUDY ===== */
-.flagship {
-  position: relative;
-  background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-2), var(--glow-web);
-}
-
-/* Borde cónico animado permanente (sutil) */
-.flagship::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--card-radius);
-  padding: 1.5px;
-  background: var(--grad-border);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: border-spin 6s linear infinite;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-/* Spotlight que sigue el cursor */
-.flagship::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.09), transparent 60%);
-  opacity: 0;
-  transition: opacity var(--duration-base) ease;
-  pointer-events: none;
-  z-index: 0;
-}
-.flagship:hover::before { opacity: 1; }
-
-.flagship__live {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.flagship__body {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-6);
-}
-
-.flagship__role {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--amber-400);
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid rgba(var(--copper-rgb), 0.3);
-  border-radius: var(--radius-full);
-  background: rgba(var(--copper-rgb), 0.08);
-}
-
-.flagship__pitch {
-  margin-top: var(--space-4);
-  color: var(--color-text);
-  font-size: var(--text-md);
-  line-height: 1.7;
-  max-width: 48ch;
-}
-
-.flagship__actions {
-  margin-top: var(--space-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.flagship__metrics {
-  margin-top: var(--space-8);
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
-}
-.flagship__metrics li { display: flex; flex-direction: column; gap: 2px; }
-.flagship__metric-val {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  line-height: 1;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.flagship__metric-label { font-size: var(--text-xs); color: var(--color-text-muted); }
-
-.flagship__features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-3);
-  align-content: start;
-}
-.flagship__feature {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  padding: var(--space-4);
-  background: var(--chip-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: border-color var(--duration-base) ease, transform var(--duration-base) var(--ease-smooth);
-}
-.flagship__feature:hover { border-color: var(--color-border-strong); transform: translateY(-3px); }
-.flagship__feature-ic {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-md);
-  color: var(--color-accent);
-  background: rgba(var(--accent-rgb), 0.1);
-  border: 1px solid var(--color-border-strong);
-  font-size: 1rem;
-}
-.flagship__feature-txt h3 { font-size: var(--text-base); color: var(--color-text); margin: 0 0 2px; }
-.flagship__feature-txt p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0; }
-
-.flagship__stack {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6) var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-.flagship__tag {
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  padding: var(--space-1) var(--space-3);
-  background: rgba(var(--raised-rgb), 0.6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-}
-
-@media (min-width: 900px) {
-  .flagship__body { grid-template-columns: 1.05fr 1fr; align-items: start; }
-}
-@media (max-width: 460px) {
-  .flagship__metrics { grid-template-columns: 1fr 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flagship::after { animation: none; }
-}
-
 /* ===== PROJECT CARD: visibilidad + hint de detalle ===== */
 .project-card--clickable { cursor: pointer; }
 .project-card--clickable:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -4243,4 +4105,28 @@ onBeforeUnmount(() => {
   color: var(--color-accent); font-variant-numeric: tabular-nums;
 }
 .case__index span { color: var(--ivory-600); }
+
+/* ===== ABOUT / FAQ / CASE CAPTIONS ===== */
+.hero__note a { color: var(--color-accent); }
+.hero__h1 .hero__role { display: block; }
+.about__body { max-width: 820px; margin: 0 auto; display: grid; gap: var(--space-4); }
+.about__p { font-family: var(--font-display); font-size: clamp(1rem, 1.25vw, 1.1rem); line-height: 1.7; color: var(--color-text-muted); }
+.about__cta { margin-top: var(--space-2); }
+.faq__list { max-width: 820px; margin: 0 auto; }
+.faq__item { padding: var(--space-5) 0; border-bottom: 1px solid var(--color-border); }
+.faq__q { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.3; margin-bottom: var(--space-2); color: var(--color-text); }
+.faq__a { max-width: 62ch; font-size: var(--text-base); line-height: 1.65; color: var(--color-text-muted); }
+.faq__cta { display: flex; justify-content: center; margin-top: var(--space-8); }
+.case__caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--ivory-600); line-height: 1.5; }
+.edu-list__note { font-size: var(--text-sm); color: var(--color-accent); }
+.promo-catalog {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  max-width: 1120px; margin: var(--space-8) auto 0; padding: var(--space-6);
+  border: 1px solid var(--color-border-strong); border-radius: var(--card-radius);
+  background: var(--card-bg); box-shadow: var(--glow-web);
+}
+.promo-catalog__text { display: grid; gap: var(--space-1); max-width: 68ch; }
+.promo-catalog__eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.promo-catalog h3 { font-family: var(--font-display); font-size: var(--text-lg); }
+.promo-catalog p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
 </style>

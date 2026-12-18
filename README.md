@@ -37,7 +37,7 @@
 
 ### ✨ Sobre el proyecto
 
-Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee, count-up), once casos de estudio —cada uno con su propia animación HyperFrames—, entre ellos mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y los siete sistemas open source con CI, y un visor de CV con 4 variantes (idioma × perfil).
+Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee), once casos de estudio —cada uno con su propia animación HyperFrames—, entre ellos mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y los siete sistemas open source con CI, y un visor de CV con 4 variantes (idioma × perfil).
 
 > Cinco años, cuatro sistemas privados en producción y siete sistemas open source con CI: telemetría en tiempo real (1–10 ms), control de hardware IoT industrial en red, ecosistemas offline-first e IA aplicada. Disponible para proyectos freelance y roles senior remotos.
 
@@ -49,15 +49,16 @@ Este repositorio contiene el código fuente de mi **portafolio / landing de curr
 
 | | |
 |---|---|
-| 🌐 **i18n propio (ES/EN)** | Sistema de traducción ligero sin dependencias, con detección automática de idioma del navegador y persistencia en `localStorage`. |
+| 🌐 **i18n propio (ES/EN)** | Sistema de traducción ligero sin dependencias, con una URL real por idioma (`/`, `/es`, `/services`, `/es/services`) y persistencia de la preferencia en `localStorage`. |
 | 📄 **CV multi-perfil** | Visor de PDF embebido con 4 combinaciones (Español/Inglés × Full Stack/Backend & IA). |
-| 🏆 **Caso de estudio destacado** | Sección dedicada a DropAudio CCS con métricas animadas (count-up), features y enlaces a demo en vivo. |
+| 🏆 **Caso de estudio destacado** | DropAudio CCS abre la sección de casos con su cifra protagonista, ficha técnica y enlaces a la tienda y al asesor en vivo. |
 | 🎬 **Once casos animados** | Cada caso de estudio tiene su propia animación HyperFrames (ES/EN), una cifra protagonista, stack, pruebas y ficha técnica; las tarjetas del catálogo reutilizan el vídeo como vista previa. |
 | 🗂️ **Proyectos filtrables** | Catálogo de 15 proyectos con filtro por categoría (Computer Vision, IA, Web, APIs, Open Source) y modal de detalle enriquecido (arquitectura, stack, cómo ejecutarlo). |
 | 🛰️ **Ecosistema open source** | Sección propia para siete sistemas públicos con enlace directo al código, al pipeline de CI y a su ficha técnica, y un tablero de compilación animado con HyperFrames. |
 | 🔌 **Enriquecimiento con la API de GitHub** | Los proyectos públicos consultan metadata en vivo (lenguaje, URL) desde la API de GitHub, con fallback a datos locales si la API falla o el repo es privado. |
-| ⚡ **Rendimiento y SEO** | Pre-renderizado estático (`vite-ssg`), JSON-LD estructurado, sitemap, `robots.txt` y `llms.txt` para motores de búsqueda y agentes de IA. |
-| 🎨 **UI premium** | Fondo tipo aurora, efecto tilt 3D en tarjetas, spotlight cursor-aware, marquee de tecnologías y animaciones de conteo respetando `prefers-reduced-motion`. |
+| ⚡ **Rendimiento y SEO** | Pre-renderizado estático (`vite-ssg`), JSON-LD estructurado (ProfilePage, FAQPage, SoftwareSourceCode, Service), sitemap, `robots.txt` y `llms.txt` para motores de búsqueda y agentes de IA. |
+| 🛒 **Demo de catálogo online** | Landing `/es/catalogo-online` (EN `/online-catalog`) con una demo funcional en el navegador: catálogo con búsqueda y filtros, carrito, pedidos, panel de administración y persistencia en `localStorage`. Oferta: plan mensual desde $30 USD o sistema a medida desde $300 USD. |
+| 🎨 **UI premium** | Fondo tipo aurora, efecto tilt 3D en tarjetas, spotlight cursor-aware, marquee de tecnologías y revelado al hacer scroll respetando `prefers-reduced-motion`. |
 
 ### 🛠️ Stack tecnológico
 
@@ -115,8 +116,9 @@ npm run build
 # 5. Previsualizar el build de producción
 npm run preview
 
-# 6. Correr las pruebas unitarias
-npm run test:unit
+# 6. Correr las pruebas unitarias (una vez) y verificar el build contra invariantes SEO
+npm run test
+npm run verify
 ```
 
 ### 📌 Proyectos destacados dentro del portafolio
@@ -125,7 +127,7 @@ npm run test:unit
 |---|---|---|
 | **[DropAudio CCS](https://dropaudioccs.com)** — e-commerce en producción con panel de administración, checkout multimoneda y recomendador de audio | Nuxt 3 · Supabase · PostgreSQL | Web |
 | **RealtimeVoiceAssistant** — asistente de voz conversacional en tiempo real con Gemini Live | Rust · Python · Gemini | IA |
-| **System_Stabilitation_Interpolation** — tesis de grado: estabilización de video con mallas de movimiento | Python · OpenCV | Computer Vision |
+| **System_Stabilization_Interpolation** — tesis de grado: estabilización de video con mallas de movimiento | Python · OpenCV | Computer Vision |
 | **FlowNet_Video_Stabilization** — estabilización de video con deep learning (optical flow) | Python · PyTorch | Computer Vision |
 | **Camara_OCR_Python** — herramienta de inspección industrial con visión por computadora y OCR | Python · OCR | Computer Vision |
 | **extract-rif** — microservicio que extrae datos estructurados de documentos fiscales | FastAPI · PaddleOCR | API |
@@ -163,7 +165,7 @@ npm run test:unit
 
 ### ✨ About the project
 
-This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee, count-up stats), eleven case studies —each with its own HyperFrames animation— including my flagship project (**DropAudio CCS**, a live e-commerce platform) and the seven open-source systems with CI, plus a multi-profile resume viewer (4 combinations).
+This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee), eleven case studies —each with its own HyperFrames animation— including my flagship project (**DropAudio CCS**, a live e-commerce platform) and the seven open-source systems with CI, plus a multi-profile resume viewer (4 combinations).
 
 > Five years, four private production systems and seven open-source systems with CI: real-time telemetry (1–10 ms), networked industrial IoT hardware control, offline-first ecosystems and applied AI. Available for freelance projects and senior remote roles.
 
@@ -175,15 +177,16 @@ This repository holds the source code of my **portfolio / resume landing page**:
 
 | | |
 |---|---|
-| 🌐 **Custom i18n (ES/EN)** | Lightweight, dependency-free translation system with automatic browser-language detection and `localStorage` persistence. |
+| 🌐 **Custom i18n (ES/EN)** | Lightweight, dependency-free translation system with a real URL per language (`/`, `/es`, `/services`, `/es/services`) and `localStorage` preference persistence. |
 | 📄 **Multi-profile resume** | Embedded PDF viewer with 4 combinations (Spanish/English × Full Stack/Backend & AI). |
-| 🏆 **Flagship case study** | A dedicated section for DropAudio CCS with animated count-up metrics, feature highlights and links to the live demo. |
+| 🏆 **Flagship case study** | DropAudio CCS opens the case-study section with its headline figure, technical sheet and links to the live store and advisor. |
 | 🎬 **Eleven animated case studies** | Every case study ships its own HyperFrames animation (ES/EN), a headline figure, stack, tests and a technical sheet; catalog cards reuse the video as a preview. |
 | 🗂️ **Filterable project catalog** | 15 projects filterable by category (Computer Vision, AI, Web, APIs, Open Source) with a rich detail modal (architecture, stack, how to run it). |
 | 🛰️ **Open-source ecosystem** | A dedicated section for seven public systems with direct links to the code, the CI pipeline and the technical sheet, plus an animated build board rendered with HyperFrames. |
 | 🔌 **GitHub API enrichment** | Public projects fetch live metadata (language, URL) from the GitHub API, falling back to local data if the API fails or the repo is private. |
-| ⚡ **Performance & SEO** | Static pre-rendering (`vite-ssg`), structured JSON-LD, sitemap, `robots.txt` and `llms.txt` for search engines and AI agents. |
-| 🎨 **Premium UI** | Aurora-style background, 3D tilt on cards, cursor-aware spotlight, tech marquee, and count-up animations that respect `prefers-reduced-motion`. |
+| ⚡ **Performance & SEO** | Static pre-rendering (`vite-ssg`), structured JSON-LD (ProfilePage, FAQPage, SoftwareSourceCode, Service), sitemap, `robots.txt` and `llms.txt` for search engines and AI agents. |
+| 🛒 **Online catalog demo** | Landing `/online-catalog` (ES `/es/catalogo-online`) with a working browser demo: searchable catalog, cart, orders, admin panel and `localStorage` persistence. Offer: managed plan from $30 USD/month or custom system from $300 USD. |
+| 🎨 **Premium UI** | Aurora-style background, 3D tilt on cards, cursor-aware spotlight, tech marquee, and scroll-reveal animations that respect `prefers-reduced-motion`. |
 
 ### 🛠️ Tech stack
 
@@ -239,8 +242,9 @@ npm run build
 # 5. Preview the production build
 npm run preview
 
-# 6. Run unit tests
-npm run test:unit
+# 6. Run unit tests (one-shot) and verify the build against SEO invariants
+npm run test
+npm run verify
 ```
 
 ### 📌 Featured projects inside the portfolio
@@ -249,7 +253,7 @@ npm run test:unit
 |---|---|---|
 | **[DropAudio CCS](https://dropaudioccs.com)** — production e-commerce with an admin panel, multi-currency checkout and an audio recommender | Nuxt 3 · Supabase · PostgreSQL | Web |
 | **RealtimeVoiceAssistant** — real-time conversational voice assistant with Gemini Live | Rust · Python · Gemini | AI |
-| **System_Stabilitation_Interpolation** — undergraduate thesis: video stabilization with motion meshes | Python · OpenCV | Computer Vision |
+| **System_Stabilization_Interpolation** — undergraduate thesis: video stabilization with motion meshes | Python · OpenCV | Computer Vision |
 | **FlowNet_Video_Stabilization** — deep-learning video stabilization (optical flow) | Python · PyTorch | Computer Vision |
 | **Camara_OCR_Python** — industrial inspection tool with computer vision and OCR | Python · OCR | Computer Vision |
 | **extract-rif** — microservice extracting structured data from fiscal documents | FastAPI · PaddleOCR | API |

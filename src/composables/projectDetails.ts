@@ -56,8 +56,8 @@ export const projectDetails: Record<string, ProjectDetail> = {
             { es: 'Windows con Python 3.10+, Ollama en ejecución, ffmpeg en el PATH y CapCut de escritorio.', en: 'Windows with Python 3.10+, Ollama running, ffmpeg on PATH and the CapCut desktop app.' },
         ],
         oneLiner: {
-            es: 'Herramienta interna que convierte dos horas de edición manual en quince minutos, con IA corriendo en la propia máquina.',
-            en: 'Internal tool that turns two hours of manual editing into fifteen minutes, with AI running on the machine itself.',
+            es: 'Herramienta interna que convierte unas 2 horas de edición manual en unos 15 minutos, con IA corriendo en la propia máquina.',
+            en: 'Internal tool that turns about 2 hours of manual editing into about 15 minutes, with AI running on the machine itself.',
         },
         ask: [
             '¿Cómo decide qué toma sirve y cuál no?',
@@ -230,7 +230,7 @@ uvicorn app:app --host 0.0.0.0 --port 8080`,
         ],
     },
 
-    'System_Stabilitation_Interpolation': {
+    'System_Stabilization_Interpolation': {
         whatThis: {
             es: 'Sistema de estabilización de video para dispositivos móviles (trabajo de grado, Universidad del Zulia) que combina estimación de movimiento por malla, interpolación y una red neuronal que predice los pesos adaptativos del algoritmo, con una interfaz web para subir un video, elegir el método y comparar el resultado antes/después.',
             en: 'A video stabilization system for mobile devices (undergraduate thesis, University of Zulia) combining mesh-based motion estimation, interpolation and a neural network that predicts the algorithm\'s adaptive weights, with a web interface to upload a video, pick a method and compare before/after.',

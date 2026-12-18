@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue'
 import './assets/main.css'
 import Portfolio from './components/Portfolio.vue'
+import CatalogDemo from './components/CatalogDemo.vue'
 import { useI18n, usePage, pathForLang } from './composables/useI18n'
 import { pageStructuredData } from './composables/structuredData'
 
@@ -26,11 +27,11 @@ const seo = {
     path: '/',
   },
   es: {
-    title: 'Daniel Silva — Ingeniero Backend & Sistemas en Tiempo Real',
+    title: 'Daniel Silva — Ingeniero Senior Backend y de Sistemas en Tiempo Real',
     description:
-      'Ingeniero Backend & de Sistemas en Tiempo Real con 5+ años en producción: WebSockets a 1–10 ms, IoT industrial y offline-first. 7 sistemas open source con CI.',
+      'Ingeniero Senior Backend y de Sistemas en Tiempo Real con 5+ años en producción: WebSockets a 1–10 ms, IoT industrial y offline-first. 7 sistemas open source con CI.',
     social:
-      'Ingeniero Backend & de Sistemas en Tiempo Real, 5+ años en producción: tiempo real a 1–10 ms, IoT industrial, offline-first. 7 sistemas open source con CI.',
+      'Ingeniero Senior Backend y de Sistemas en Tiempo Real, 5+ años en producción: tiempo real a 1–10 ms, IoT industrial, offline-first. 7 sistemas open source con CI.',
     locale: 'es_ES',
     altLocale: 'en_US',
     path: '/es',
@@ -43,15 +44,28 @@ const servicesSeo = {
     description: 'Performance and architecture audits, real-time and offline-first systems, fractional engineering, and SEO/GEO landing pages. Clear scope and visible rates.',
   },
   es: {
-    title: 'Ingeniero backend y de sistemas en tiempo real — Servicios freelance | Daniel Silva',
-    description: 'Auditorías de rendimiento y arquitectura, sistemas en tiempo real y offline-first, ingeniería fraccional y landings SEO/GEO. Alcance claro y tarifas visibles.',
+    title: 'Ingeniero Backend Senior y de Sistemas en Tiempo Real — Servicios freelance | Daniel Silva',
+    description: 'Auditorías de rendimiento y arquitectura, sistemas en tiempo real y offline-first, ingeniería fraccional y landings SEO/GEO/AEO. Alcance claro y tarifas visibles.',
+  },
+} as const
+
+const catalogSeo = {
+  en: {
+    title: 'Online catalog for your business — Interactive demo and pricing | Daniel Silva',
+    description: 'Try a working online catalog demo with search, cart, WhatsApp orders and an admin panel. It runs in your browser (localStorage). Managed from $30 USD/month or custom from $300 USD.',
+  },
+  es: {
+    title: 'Catálogo online para tu negocio — Demo interactiva y precios | Daniel Silva',
+    description: 'Prueba una demo funcional de catálogo online con búsqueda, carrito, pedidos por WhatsApp y panel de administración. Funciona en tu navegador (localStorage). Desde $30 USD/mes o a medida desde $300 USD.',
   },
 } as const
 
 const base = seo[lang.value]
 const meta = page.value === 'services'
   ? { ...base, ...servicesSeo[lang.value], social: servicesSeo[lang.value].description, path: pathForLang(lang.value, 'services') }
-  : base
+  : page.value === 'catalog'
+    ? { ...base, ...catalogSeo[lang.value], social: catalogSeo[lang.value].description, path: pathForLang(lang.value, 'catalog') }
+    : base
 const canonical = SITE + meta.path
 // hreflang por página: cada URL declara su par en el otro idioma (no la portada).
 const altEn = SITE + pathForLang('en', page.value)
@@ -87,5 +101,6 @@ useHead({
 </script>
 
 <template>
-  <Portfolio />
+  <CatalogDemo v-if="page === 'catalog'" />
+  <Portfolio v-else />
 </template>

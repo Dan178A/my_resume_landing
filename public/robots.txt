@@ -3,6 +3,8 @@ User-agent: *
 Allow: /
 
 # Explicitly welcome AI / generative-engine crawlers (GEO)
+# Search bots (OAI-SearchBot, PerplexityBot): blocking them suppresses citation in AI search answers.
+# Training bots (GPTBot, ClaudeBot, Google-Extended): blocking them only affects model training.
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
