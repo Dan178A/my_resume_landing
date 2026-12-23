@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Daniel Silva — Ingeniero de Automatización e IA — CV</title>
+<style>
+  @page { size: Letter; margin: 0.5in 0.58in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.7pt; line-height: 1.32; color: #111; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0 0 2px; }
+  .headline { color: #1f3a68; font-weight: bold; font-size: 11pt; margin: 0 0 4px; }
+  .contact p { margin: 0; font-size: 9.3pt; }
+  .contact .avail { margin-top: 2px; }
+  h2 { color: #1f3a68; font-size: 10.6pt; letter-spacing: .5px; text-transform: uppercase; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #1f3a68; }
+  p { margin: 0 0 3px; }
+  .job { margin-bottom: 5px; break-inside: avoid-page; }
+  .job-title { font-weight: bold; margin: 0; }
+  .job-meta { font-style: italic; margin: 0 0 2px; }
+  ul { margin: 0 0 3px; padding-left: 17px; }
+  li { margin: 0 0 1px; }
+  .skills p { margin: 0 0 1px; }
+</style>
+</head>
+<body>
+
+<h1>Daniel Alejandro Silva Rojas</h1>
+<p class="headline">Ingeniero de Automatización e IA — n8n · APIs · Gemini · TypeScript/Node · Python · Rust</p>
+<div class="contact">
+  <p>Caracas, Venezuela (UTC−4) · 100 % remoto · +58 414-231-7561 · <a href="mailto:dsrglrm@gmail.com">dsrglrm@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas">linkedin.com/in/daniel-alejandro-silva-rojas</a> · GitHub: <a href="https://github.com/Dan178A">github.com/Dan178A</a></p>
+  <p>Portfolio: <a href="https://www.danielsilvarojas.dev">danielsilvarojas.dev</a> · Demo reformas 360: <a href="https://www.danielsilvarojas.dev/automatizacion-reformas/">danielsilvarojas.dev/automatizacion-reformas</a></p>
+  <p class="avail">Disponible de inmediato · jornada completa remota · contratación directa B2B (W-8BEN), facturación mensual en USD.</p>
+</div>
+
+<h2>Perfil profesional</h2>
+<p>Ingeniero de software con más de 5 años construyendo y automatizando sistemas en producción. Diseño flujos <b>event-driven</b> (webhooks, colas, workers, reintentos, idempotencia) e integro <b>APIs de terceros y modelos de IA</b> —Gemini, RAG, agentes y OCR— en procesos reales de negocio. En DropAudio CCS automaticé el sync de stock con Mercado Libre mediante <b>OAuth 2.0 → webhook → cola PostgreSQL → worker → API</b>, con recálculo de precios 3 veces al día y recordatorios programados con <b>pg_cron + Web Push</b>. Construí un asistente de voz en tiempo real con <b>Gemini 2.5 Flash</b> y, para una empresa de reformas 360, prototipé en <b>n8n</b> un copiloto de leads que convierte un mensaje de cliente en datos estructurados, horquilla de presupuesto y respuesta lista para revisar. Español nativo; inglés B2 (5 años trabajando a diario con un equipo en Canadá).</p>
+
+<h2>Habilidades técnicas</h2>
+<div class="skills">
+  <p><b>Automatización e IA:</b> n8n (webhooks, HTTP Request, Code, IF/Switch, manejo de errores y reintentos), Google Gemini API (2.5 Flash, streaming, salida JSON estructurada), agentes LLM y RAG, prompting, PaddleOCR, speech-to-text / TTS</p>
+  <p><b>APIs e integraciones:</b> REST, webhooks, OAuth 2.0, colas y eventos en PostgreSQL, workers, idempotencia / outbox, timeouts y backoff, circuit breaker, rate limits, normalización y validación de datos</p>
+  <p><b>Lenguajes:</b> TypeScript / JavaScript, Python, Rust, SQL, C++</p>
+  <p><b>Backend:</b> Node.js, NestJS, Express, Nitro, FastAPI, Axum, Tokio, WebSockets, gRPC, Socket.IO</p>
+  <p><b>Datos y Cloud:</b> PostgreSQL (diseño de esquemas, índices, RLS, pg_cron), MySQL, MariaDB, Redis, MongoDB, Supabase, AWS (EC2, S3, RDS, Lambda), Docker, CI/CD (GitHub Actions, GitLab CI), Vercel, Linux</p>
+  <p><b>Frontend (conocimiento de trabajo):</b> Vue 3, Nuxt 3, React</p>
+</div>
+
+<h2>Experiencia profesional</h2>
+<div class="job">
+  <p class="job-title">Lead Performance &amp; Systems Engineer — Ea2technology (Canadá, remoto)</p>
+  <p class="job-meta">Jul 2021 – Sep 2026</p>
+  <ul>
+    <li>Diseñé la capa de integración y sincronización de un ecosistema <b>offline-first</b> (orquestador Python, servicios Node/TypeScript, FastAPI, MariaDB, S3): timeouts explícitos, circuit breaker, reintentos por endpoint, estado de sincronización por destino y reconciliación bidireccional nube↔local.</li>
+    <li>Integré un <b>pipeline de IA</b> de transcripción y síntesis de audio dentro de una plataforma industrial y optimicé los componentes críticos en Rust y C++.</li>
+    <li>Reemplacé el polling HTTP por una capa WebSocket full-duplex: latencia de 200–500 ms a 1–10 ms y hasta 95 % menos ancho de banda.</li>
+    <li>Lideré la migración de monolitos a microservicios en AWS y fui referente de integración y owner de build/release de un equipo de ~14 personas (~2.000 commits en la plataforma principal).</li>
+    <li>Desarrollé una app de escritorio para controlar hardware IoT en red (Python, PyQt5, Socket.IO) que lleva 5 años operando en campo sin supervisión.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">Senior Software Engineer (contrato) — VIAAC (remoto, marítimo / petróleo y gas)</p>
+  <p class="job-meta">Ene 2023 – Jul 2025</p>
+  <ul>
+    <li>Construí y contenericé servicios backend con NestJS y Docker, con CI/CD en GitLab CI, GitHub Actions y AWS CodePipeline.</li>
+    <li>Audité 4 stacks en producción y corregí 3 fugas de memoria y cuellos de botella de concurrencia: un proceso pasó de 12–14 horas a 5 horas y la navegación de datos de ~1 s a 15–20 ms.</li>
+    <li>Ingeniería de servicios TCP/WebSocket con protocolos de transferencia de archivos para entornos de alta frecuencia; presenté hallazgos y estándares de corrección al equipo del cliente.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">Fundador y arquitecto de producto — DropAudio CCS (dropaudioccs.com, en producción)</p>
+  <p class="job-meta">Jun 2021 – Presente · Nuxt 3 · Node.js (Nitro) · PostgreSQL · Supabase · Vercel</p>
+  <ul>
+    <li><b>Automatización Mercado Libre:</b> OAuth 2.0 → webhook → cola de eventos en PostgreSQL → worker → API; sincronización bidireccional de stock, rollback ante venta fallida y precios recalculados 3 veces al día.</li>
+    <li><b>Automatización de pedidos y postventa:</b> checkout multimoneda con tasas BCV/USDT en vivo, aviso por correo (Resend), enlace a WhatsApp y recordatorios de entrega con <b>pg_cron → Edge Function → Web Push</b>.</li>
+    <li>Tienda en producción con 275 reseñas verificadas (dic. 2026), catálogo de respaldo y fallback a WhatsApp si Supabase cae. Mi rol: producto, arquitectura e infraestructura.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">IT Support Specialist — RenéDessés de Venezuela (Caracas)</p>
+  <p class="job-meta">Ene 2021 – Sep 2021</p>
+  <ul>
+    <li>Único administrador de sistemas de una empresa de 80 personas: red Cisco, MySQL Server, servidores Apache/Linux y soporte a usuarios.</li>
+  </ul>
+</div>
+
+<h2>Proyectos relacionados con automatización e IA</h2>
+<div class="job">
+  <p class="job-title">Reformas 360 — Copiloto de leads con n8n + Gemini (prototipo, 2026)</p>
+  <p class="job-meta">n8n · Gemini 2.5 Flash · Webhook · APIs · Google Sheets / Gmail</p>
+  <ul>
+    <li>Workflow n8n que recibe consultas de reformas (interiorismo, obra, decoración) por webhook, extrae datos estructurados con Gemini (servicio, m², provincia, presupuesto, urgencia, estilo), calcula una horquilla orientativa, enruta según prioridad y crea la tarea del comercial, la respuesta al cliente y el seguimiento — con revisión humana antes de enviar.</li>
+    <li>Demo interactiva y workflow importable: <a href="https://www.danielsilvarojas.dev/automatizacion-reformas/">danielsilvarojas.dev/automatizacion-reformas</a></li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">RealtimeVoiceAssistant — Rust (Tokio) · Python · Gemini 2.5 Flash</p>
+  <p>Asistente de voz conversacional en tiempo real: streaming de transcripción y síntesis, WebSocket y componentes de audio críticos en Rust para respuestas por debajo de 100 ms.</p>
+</div>
+<div class="job">
+  <p class="job-title">extract_rif — FastAPI · PaddleOCR · Docker</p>
+  <p>Microservicio HTTP que extrae datos estructurados de documentos fiscales (PDF o imagen) con un pipeline OCR de doble motor, listo para alimentar un CRM o un ERP.</p>
+</div>
+
+<h2>Formación</h2>
+<p><b>Licenciatura en Ciencias de la Computación</b> — Universidad del Zulia (LUZ-IUTA), Venezuela · abril 2025</p>
+<p><b>TSU en Informática</b> — Universidad del Zulia (LUZ-IUTA) · 2018 – 2021</p>
+<p><b>Introduction to Generative AI</b> — Duke University (Coursera, 2025)</p>
+
+<h2>Idiomas</h2>
+<p>Español (nativo) · Inglés (B2 profesional — cinco años trabajando a diario con un equipo con base en Canadá)</p>
+
+</body>
+</html>

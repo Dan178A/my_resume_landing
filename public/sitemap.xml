@@ -56,6 +56,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.danielsilvarojas.dev/online-catalog"/>
   </url>
   <url>
+    <loc>https://www.danielsilvarojas.dev/automatizacion-reformas/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.danielsilvarojas.dev/dropaudioccs-portafolio</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>

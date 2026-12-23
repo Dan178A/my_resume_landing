@@ -1,0 +1,346 @@
+{
+  "name": "Reformas 360 · Copiloto de leads (n8n + Gemini)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Reformas 360 · Copiloto de leads\n\n**Antes de activar:**\n1. Define la variable de entorno `GEMINI_API_KEY` en n8n (o cambia el header del nodo HTTP).\n2. Conecta tu cuenta de Google en los nodos de **Google Sheets** y **Gmail**.\n3. Sustituye `TU_GOOGLE_SHEET_ID`, la hoja `Leads` y los correos de destino.\n4. El workflow se importa **inactivo**: pruébalo con un POST al webhook y revisa el borrador de respuesta antes de automatizar el envío.\n\n**Entrada esperada:**\n`POST /webhook/reformas360-lead`\n`{\"message\": \"...\", \"canal\": \"whatsapp\", \"email\": \"cliente@ejemplo.com\"}`",
+        "height": 380,
+        "width": 420,
+        "color": 4
+      },
+      "id": "b0000000-0000-4000-8000-000000000001",
+      "name": "Nota de configuración",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-120, -40]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reformas360-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "name": "Webhook · consulta",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [360, 320],
+      "webhookId": "reformas360-lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c0000000-0000-4000-8000-000000000001",
+              "name": "message",
+              "value": "={{ $json.body.message || $json.message || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c0000000-0000-4000-8000-000000000002",
+              "name": "canal",
+              "value": "={{ $json.body.canal || $json.canal || 'desconocido' }}",
+              "type": "string"
+            },
+            {
+              "id": "c0000000-0000-4000-8000-000000000003",
+              "name": "email",
+              "value": "={{ $json.body.email || $json.email || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "c0000000-0000-4000-8000-000000000004",
+              "name": "recibido_en",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "name": "Normalizar payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [580, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Eres el asistente comercial de una empresa española de reformas integrales 360 (interiorismo, obra y decoración). Analiza el mensaje del cliente y extrae los datos en el JSON indicado. Reglas: servicio debe ser uno de bano, cocina, integral, decoracion, pintura, suelo, otro; superficie_m2 en metros cuadrados; presupuesto_cliente_eur en euros (0 si no lo menciona); urgencia alta si pide rapidez o hay plazo inminente, media si es próximo mes, baja si no tiene prisa; provincia en España (cadena vacía si no se menciona); datos_faltantes lista los campos relevantes que no aparecen. No inventes datos. Mensaje del cliente:\\n\\n' + ($json.message || '') }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { nombre: { type: 'STRING' }, servicio: { type: 'STRING', enum: ['bano', 'cocina', 'integral', 'decoracion', 'pintura', 'suelo', 'otro'] }, superficie_m2: { type: 'NUMBER' }, provincia: { type: 'STRING' }, presupuesto_cliente_eur: { type: 'NUMBER' }, urgencia: { type: 'STRING', enum: ['alta', 'media', 'baja'] }, estilo: { type: 'STRING' }, resumen: { type: 'STRING' }, datos_faltantes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['servicio', 'urgencia', 'resumen'] } } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "name": "Gemini · extraer lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [820, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst text = item?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';\nlet lead;\ntry {\n  lead = JSON.parse(text);\n} catch (e) {\n  throw new Error('Gemini no devolvió JSON válido: ' + e.message);\n}\n\nconst rates = {\n  bano:      { label: 'Reforma de baño',           low: 900, high: 1500, min: 2500 },\n  cocina:    { label: 'Reforma de cocina',         low: 850, high: 1400, min: 4000 },\n  integral:  { label: 'Reforma integral',          low: 600, high: 1050, min: 12000 },\n  decoracion:{ label: 'Interiorismo y decoración', low: 120, high: 280,  min: 1500 },\n  pintura:   { label: 'Pintura',                   low: 14,  high: 28,   min: 600 },\n  suelo:     { label: 'Suelos',                    low: 35,  high: 70,   min: 900 },\n  otro:      { label: 'Reforma general',           low: 450, high: 850,  min: 2000 }\n};\n\nconst key = rates[lead.servicio] ? lead.servicio : 'otro';\nconst rate = rates[key];\nconst m2 = Number(lead.superficie_m2) || 0;\nconst budget = Number(lead.presupuesto_cliente_eur) || 0;\nconst missing = Array.isArray(lead.datos_faltantes) ? lead.datos_faltantes : [];\n\nlet minimo = null;\nlet maximo = null;\nif (m2 > 0) {\n  minimo = Math.max(rate.min, Math.round((m2 * rate.low) / 50) * 50);\n  maximo = Math.max(minimo + 300, Math.round((m2 * rate.high) / 50) * 50);\n}\n\nlet prioridad = 'media';\nif (lead.urgencia === 'alta' || budget >= 20000 || key === 'integral') prioridad = 'alta';\nif (missing.length >= 2 && lead.urgencia !== 'alta') prioridad = 'baja';\n\nlet siguiente_paso = 'Llamada de cualificación y visita técnica';\nif (prioridad === 'alta') siguiente_paso = 'Agendar visita técnica en 24-48 h';\nif (prioridad === 'baja') siguiente_paso = 'Pedir datos faltantes (superficie y provincia)';\n\nconst lead_id = 'LYN-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);\n\nreturn [{\n  json: {\n    ...lead,\n    lead_id,\n    canal: $('Normalizar payload').first().json.canal,\n    email: $('Normalizar payload').first().json.email,\n    recibido_en: $('Normalizar payload').first().json.recibido_en,\n    servicio_label: rate.label,\n    presupuesto_estimado: minimo ? { minimo_eur: minimo, maximo_eur: maximo } : null,\n    prioridad,\n    siguiente_paso\n  }\n}];"
+      },
+      "id": "a0000000-0000-4000-8000-000000000004",
+      "name": "Calcular horquilla y prioridad",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1080, 320]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "TU_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "recibido_en": "={{ $json.recibido_en }}",
+            "nombre": "={{ $json.nombre || '' }}",
+            "email": "={{ $json.email || '' }}",
+            "canal": "={{ $json.canal || '' }}",
+            "servicio": "={{ $json.servicio_label || $json.servicio }}",
+            "superficie_m2": "={{ $json.superficie_m2 || '' }}",
+            "provincia": "={{ $json.provincia || '' }}",
+            "presupuesto_cliente_eur": "={{ $json.presupuesto_cliente_eur || '' }}",
+            "urgencia": "={{ $json.urgencia || '' }}",
+            "estilo": "={{ $json.estilo || '' }}",
+            "estimado_min_eur": "={{ $json.presupuesto_estimado?.minimo_eur || '' }}",
+            "estimado_max_eur": "={{ $json.presupuesto_estimado?.maximo_eur || '' }}",
+            "prioridad": "={{ $json.prioridad }}",
+            "siguiente_paso": "={{ $json.siguiente_paso }}",
+            "resumen": "={{ $json.resumen || '' }}"
+          },
+          "matchingColumns": [
+            "lead_id"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000005",
+      "name": "CRM · guardar lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1340, 320]
+    },
+    {
+      "parameters": {
+        "sendTo": "comercial@tudominio.com",
+        "subject": "=Nuevo lead {{ $json.prioridad }} · {{ $json.servicio_label }} · {{ $json.provincia || 'sin provincia' }}",
+        "message": "=Ha entrado una consulta nueva.\n\nPrioridad: {{ $json.prioridad }}\nServicio: {{ $json.servicio_label }}\nSuperficie: {{ $json.superficie_m2 || 'sin dato' }} m²\nProvincia: {{ $json.provincia || 'sin dato' }}\nPresupuesto del cliente: {{ $json.presupuesto_cliente_eur || 'sin dato' }} €\nUrgencia: {{ $json.urgencia }}\nEstilo: {{ $json.estilo || 'sin dato' }}\nHorquilla orientativa: {{ $json.presupuesto_estimado ? $json.presupuesto_estimado.minimo_eur + ' - ' + $json.presupuesto_estimado.maximo_eur + ' €' : 'faltan datos' }}\n\nResumen: {{ $json.resumen }}\n\nSiguiente paso: {{ $json.siguiente_paso }}\nID del lead: {{ $json.lead_id }}",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000006",
+      "name": "Gmail · aviso al comercial",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1600, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0000000-0000-4000-8000-000000000010",
+              "leftValue": "={{ $json.prioridad }}",
+              "rightValue": "alta",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000007",
+      "name": "IF · prioridad alta",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1860, 320]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email || 'cliente@ejemplo.com' }}",
+        "subject": "=Tu proyecto de reforma: siguiente paso",
+        "message": "=Hola{{ $json.nombre ? ' ' + $json.nombre : '' }},\n\nGracias por escribirnos y contarnos tu proyecto: {{ $json.servicio_label.toLowerCase() }}{{ $json.superficie_m2 ? ' de ' + $json.superficie_m2 + ' m²' : '' }}{{ $json.provincia ? ' en ' + $json.provincia : '' }}.\n\n{{ $json.presupuesto_estimado ? 'Como orientación inicial, sin haber visto el espacio, una horquilla habitual estaría entre ' + $json.presupuesto_estimado.minimo_eur + ' € y ' + $json.presupuesto_estimado.maximo_eur + ' €. Es una estimación aproximada: el presupuesto definitivo se ajusta tras la visita técnica, según instalaciones, materiales y acabados.' : 'Para darte una horquilla orientativa necesitamos conocer los metros cuadrados aproximados y la provincia.' }}\n\nPor la urgencia que nos comentas, podemos organizar una visita técnica en los próximos días para medir y dejar el presupuesto cerrado.\n\nUn saludo,\nEquipo de Grupo LYN",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000008",
+      "name": "Gmail · respuesta visita (revisar antes de enviar)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2140, 220]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email || 'cliente@ejemplo.com' }}",
+        "subject": "=Tu proyecto de reforma: nos faltan un par de datos",
+        "message": "=Hola{{ $json.nombre ? ' ' + $json.nombre : '' }},\n\nGracias por escribirnos y contarnos tu proyecto: {{ $json.servicio_label.toLowerCase() }}.\n\nPara preparar una horquilla orientativa necesitamos confirmar la superficie aproximada (m²) y la provincia donde está la vivienda. ¿Nos los puedes indicar respondiendo a este correo?\n\nEn cuanto los tengamos, te enviamos una primera estimación y coordinamos una visita técnica sin compromiso.\n\nUn saludo,\nEquipo de Grupo LYN",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000009",
+      "name": "Gmail · pedir datos (revisar antes de enviar)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2140, 440]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, lead_id: $('Calcular horquilla y prioridad').first().json.lead_id, prioridad: $('Calcular horquilla y prioridad').first().json.prioridad, presupuesto_estimado: $('Calcular horquilla y prioridad').first().json.presupuesto_estimado }) }}",
+        "options": {}
+      },
+      "id": "a0000000-0000-4000-8000-000000000010",
+      "name": "Responder webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [2380, 320]
+    }
+  ],
+  "connections": {
+    "Webhook · consulta": {
+      "main": [
+        [
+          {
+            "node": "Normalizar payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar payload": {
+      "main": [
+        [
+          {
+            "node": "Gemini · extraer lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini · extraer lead": {
+      "main": [
+        [
+          {
+            "node": "Calcular horquilla y prioridad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular horquilla y prioridad": {
+      "main": [
+        [
+          {
+            "node": "CRM · guardar lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM · guardar lead": {
+      "main": [
+        [
+          {
+            "node": "Gmail · aviso al comercial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · aviso al comercial": {
+      "main": [
+        [
+          {
+            "node": "IF · prioridad alta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · prioridad alta": {
+      "main": [
+        [
+          {
+            "node": "Gmail · respuesta visita (revisar antes de enviar)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail · pedir datos (revisar antes de enviar)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · respuesta visita (revisar antes de enviar)": {
+      "main": [
+        [
+          {
+            "node": "Responder webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · pedir datos (revisar antes de enviar)": {
+      "main": [
+        [
+          {
+            "node": "Responder webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}
