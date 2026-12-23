@@ -98,6 +98,10 @@ const convCopy = {
         hire: 'Contratación directa B2B: contrato de servicios como profesional independiente (W-8BEN), facturación mensual en USD.',
         servicesLink: 'Servicios freelance →',
         intro: 'Agendar llamada',
+        automationTag: 'Automatización e IA',
+        automationText: 'n8n · CRM · Odoo · Mercado Libre',
+        automationCta: 'Ver demo interactiva',
+        automationAria: 'Trabajo en automatización e IA con n8n, CRM, Odoo y Mercado Libre. Ver demo interactiva.',
     },
     en: {
         headline: "Software that keeps running when the network doesn't.",
@@ -111,6 +115,10 @@ const convCopy = {
         hire: 'Direct B2B contracting: independent services agreement (W-8BEN), invoiced monthly in USD.',
         servicesLink: 'Freelance services →',
         intro: 'Book an intro call',
+        automationTag: 'Automation & AI',
+        automationText: 'n8n · CRM · Odoo · Mercado Libre',
+        automationCta: 'See interactive demo',
+        automationAria: 'I work on automation and AI with n8n, CRM, Odoo and Mercado Libre. See interactive demo.',
     },
 }
 const conv = computed(() => convCopy[lang.value])
@@ -734,6 +742,22 @@ onBeforeUnmount(() => {
             <span class="hero__where"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ conv.where }}</span>
           </div>
         </div>
+
+        <a
+          v-if="isHome"
+          class="hero__automation reveal"
+          href="/automatizacion-reformas/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="automation_demo_click"
+          :aria-label="conv.automationAria"
+        >
+          <span class="hero__automation-tag">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> {{ conv.automationTag }}
+          </span>
+          <span class="hero__automation-text">{{ conv.automationText }}</span>
+          <span class="hero__automation-cta">{{ conv.automationCta }} →</span>
+        </a>
 
         <h1 id="hero-title" class="hero__h1">
           <span class="hero__name">Daniel Silva</span>
@@ -1753,6 +1777,54 @@ onBeforeUnmount(() => {
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(ellipse 58% 52% at 50% 46%, rgba(var(--bg-rgb), 0.72), transparent 72%);
+}
+
+/* Franja de automatización: al principio de la portada para que se vea antes del titular */
+.hero__automation {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14), rgba(var(--raised-rgb), 0.7));
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.hero__automation:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero__automation-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__automation-text {
+  font-weight: 600;
+}
+
+.hero__automation-cta {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hero__badge {

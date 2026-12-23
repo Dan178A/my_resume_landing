@@ -1,9 +1,9 @@
 {
-  "name": "Reformas 360 · Copiloto de leads (n8n + Gemini)",
+  "name": "Reformas 360 · Copiloto de leads (n8n + Ollama Mistral Large 4)",
   "nodes": [
     {
       "parameters": {
-        "content": "## Reformas 360 · Copiloto de leads\n\n**Antes de activar:**\n1. Define la variable de entorno `GEMINI_API_KEY` en n8n (o cambia el header del nodo HTTP).\n2. Conecta tu cuenta de Google en los nodos de **Google Sheets** y **Gmail**.\n3. Sustituye `TU_GOOGLE_SHEET_ID`, la hoja `Leads` y los correos de destino.\n4. El workflow se importa **inactivo**: pruébalo con un POST al webhook y revisa el borrador de respuesta antes de automatizar el envío.\n\n**Entrada esperada:**\n`POST /webhook/reformas360-lead`\n`{\"message\": \"...\", \"canal\": \"whatsapp\", \"email\": \"cliente@ejemplo.com\"}`",
+        "content": "## Reformas 360 · Copiloto de leads\n\n**Modelo:** Ollama · `mistral-large-4:cloud` (Mistral Large 4)\n\n**Antes de activar:**\n1. Ten Ollama disponible en la misma máquina que n8n (el nodo llama a `http://localhost:11434/api/chat` con `mistral-large-4:cloud`). Si n8n corre en Docker u otro host, cambia solo la URL del nodo **Ollama · Mistral Large 4**; no necesita variables de entorno ni API key si usas la sesión local de Ollama.\n2. Conecta tu cuenta de Google en los nodos de **Google Sheets** y **Gmail**.\n3. Sustituye `TU_GOOGLE_SHEET_ID`, la hoja `Leads` y los correos de destino (o cambia Google Sheets por Odoo / vuestra API).\n4. El workflow se importa **inactivo**: pruébalo con un POST al webhook y revisa el borrador de respuesta antes de automatizar el envío.\n\n**Entrada esperada:**\n`POST /webhook/reformas360-lead`\n`{\"message\": \"...\", \"canal\": \"whatsapp\", \"email\": \"cliente@ejemplo.com\"}`",
         "height": 380,
         "width": 420,
         "color": 4
@@ -69,32 +69,23 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "x-goog-api-key",
-              "value": "={{ $env.GEMINI_API_KEY }}"
-            }
-          ]
-        },
+        "url": "http://localhost:11434/api/chat",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Eres el asistente comercial de una empresa española de reformas integrales 360 (interiorismo, obra y decoración). Analiza el mensaje del cliente y extrae los datos en el JSON indicado. Reglas: servicio debe ser uno de bano, cocina, integral, decoracion, pintura, suelo, otro; superficie_m2 en metros cuadrados; presupuesto_cliente_eur en euros (0 si no lo menciona); urgencia alta si pide rapidez o hay plazo inminente, media si es próximo mes, baja si no tiene prisa; provincia en España (cadena vacía si no se menciona); datos_faltantes lista los campos relevantes que no aparecen. No inventes datos. Mensaje del cliente:\\n\\n' + ($json.message || '') }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { nombre: { type: 'STRING' }, servicio: { type: 'STRING', enum: ['bano', 'cocina', 'integral', 'decoracion', 'pintura', 'suelo', 'otro'] }, superficie_m2: { type: 'NUMBER' }, provincia: { type: 'STRING' }, presupuesto_cliente_eur: { type: 'NUMBER' }, urgencia: { type: 'STRING', enum: ['alta', 'media', 'baja'] }, estilo: { type: 'STRING' }, resumen: { type: 'STRING' }, datos_faltantes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['servicio', 'urgencia', 'resumen'] } } }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: 'mistral-large-4:cloud', stream: false, format: { type: 'object', properties: { nombre: { type: 'string' }, servicio: { type: 'string', enum: ['bano', 'cocina', 'integral', 'decoracion', 'pintura', 'suelo', 'otro'] }, superficie_m2: { type: 'number' }, provincia: { type: 'string' }, presupuesto_cliente_eur: { type: 'number' }, urgencia: { type: 'string', enum: ['alta', 'media', 'baja'] }, estilo: { type: 'string' }, resumen: { type: 'string' }, datos_faltantes: { type: 'array', items: { type: 'string' } } }, required: ['servicio', 'urgencia', 'resumen'] }, messages: [{ role: 'system', content: 'Eres el asistente comercial de una empresa española de reformas integrales 360 (interiorismo, obra y decoración). Analiza el mensaje del cliente y extrae los datos en el JSON indicado. Reglas: servicio debe ser uno de bano, cocina, integral, decoracion, pintura, suelo, otro; superficie_m2 en metros cuadrados; presupuesto_cliente_eur en euros (0 si no lo menciona); urgencia alta si pide rapidez o hay plazo inminente, media si es próximo mes, baja si no tiene prisa; provincia en España (cadena vacía si no se menciona); datos_faltantes lista los campos relevantes que no aparecen. No inventes datos.' }, { role: 'user', content: $json.message || '' }] }) }}",
         "options": {
-          "timeout": 30000
+          "timeout": 120000
         }
       },
       "id": "a0000000-0000-4000-8000-000000000003",
-      "name": "Gemini · extraer lead",
+      "name": "Ollama · Mistral Large 4",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [820, 320]
     },
     {
       "parameters": {
-        "jsCode": "const item = $input.first().json;\nconst text = item?.candidates?.[0]?.content?.parts?.[0]?.text ?? '{}';\nlet lead;\ntry {\n  lead = JSON.parse(text);\n} catch (e) {\n  throw new Error('Gemini no devolvió JSON válido: ' + e.message);\n}\n\nconst rates = {\n  bano:      { label: 'Reforma de baño',           low: 900, high: 1500, min: 2500 },\n  cocina:    { label: 'Reforma de cocina',         low: 850, high: 1400, min: 4000 },\n  integral:  { label: 'Reforma integral',          low: 600, high: 1050, min: 12000 },\n  decoracion:{ label: 'Interiorismo y decoración', low: 120, high: 280,  min: 1500 },\n  pintura:   { label: 'Pintura',                   low: 14,  high: 28,   min: 600 },\n  suelo:     { label: 'Suelos',                    low: 35,  high: 70,   min: 900 },\n  otro:      { label: 'Reforma general',           low: 450, high: 850,  min: 2000 }\n};\n\nconst key = rates[lead.servicio] ? lead.servicio : 'otro';\nconst rate = rates[key];\nconst m2 = Number(lead.superficie_m2) || 0;\nconst budget = Number(lead.presupuesto_cliente_eur) || 0;\nconst missing = Array.isArray(lead.datos_faltantes) ? lead.datos_faltantes : [];\n\nlet minimo = null;\nlet maximo = null;\nif (m2 > 0) {\n  minimo = Math.max(rate.min, Math.round((m2 * rate.low) / 50) * 50);\n  maximo = Math.max(minimo + 300, Math.round((m2 * rate.high) / 50) * 50);\n}\n\nlet prioridad = 'media';\nif (lead.urgencia === 'alta' || budget >= 20000 || key === 'integral') prioridad = 'alta';\nif (missing.length >= 2 && lead.urgencia !== 'alta') prioridad = 'baja';\n\nlet siguiente_paso = 'Llamada de cualificación y visita técnica';\nif (prioridad === 'alta') siguiente_paso = 'Agendar visita técnica en 24-48 h';\nif (prioridad === 'baja') siguiente_paso = 'Pedir datos faltantes (superficie y provincia)';\n\nconst lead_id = 'LYN-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);\n\nreturn [{\n  json: {\n    ...lead,\n    lead_id,\n    canal: $('Normalizar payload').first().json.canal,\n    email: $('Normalizar payload').first().json.email,\n    recibido_en: $('Normalizar payload').first().json.recibido_en,\n    servicio_label: rate.label,\n    presupuesto_estimado: minimo ? { minimo_eur: minimo, maximo_eur: maximo } : null,\n    prioridad,\n    siguiente_paso\n  }\n}];"
+        "jsCode": "const item = $input.first().json;\nconst text = item?.message?.content ?? '{}';\nlet lead;\ntry {\n  lead = JSON.parse(text);\n} catch (e) {\n  throw new Error('Ollama no devolvió JSON válido: ' + e.message);\n}\n\nconst rates = {\n  bano:      { label: 'Reforma de baño',           low: 900, high: 1500, min: 2500 },\n  cocina:    { label: 'Reforma de cocina',         low: 850, high: 1400, min: 4000 },\n  integral:  { label: 'Reforma integral',          low: 600, high: 1050, min: 12000 },\n  decoracion:{ label: 'Interiorismo y decoración', low: 120, high: 280,  min: 1500 },\n  pintura:   { label: 'Pintura',                   low: 14,  high: 28,   min: 600 },\n  suelo:     { label: 'Suelos',                    low: 35,  high: 70,   min: 900 },\n  otro:      { label: 'Reforma general',           low: 450, high: 850,  min: 2000 }\n};\n\nconst key = rates[lead.servicio] ? lead.servicio : 'otro';\nconst rate = rates[key];\nconst m2 = Number(lead.superficie_m2) || 0;\nconst budget = Number(lead.presupuesto_cliente_eur) || 0;\nconst missing = Array.isArray(lead.datos_faltantes) ? lead.datos_faltantes : [];\n\nlet minimo = null;\nlet maximo = null;\nif (m2 > 0) {\n  minimo = Math.max(rate.min, Math.round((m2 * rate.low) / 50) * 50);\n  maximo = Math.max(minimo + 300, Math.round((m2 * rate.high) / 50) * 50);\n}\n\nlet prioridad = 'media';\nif (lead.urgencia === 'alta' || budget >= 20000 || key === 'integral') prioridad = 'alta';\nif (missing.length >= 2 && lead.urgencia !== 'alta') prioridad = 'baja';\n\nlet siguiente_paso = 'Llamada de cualificación y visita técnica';\nif (prioridad === 'alta') siguiente_paso = 'Agendar visita técnica en 24-48 h';\nif (prioridad === 'baja') siguiente_paso = 'Pedir datos faltantes (superficie y provincia)';\n\nconst lead_id = 'LYN-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);\n\nreturn [{\n  json: {\n    ...lead,\n    lead_id,\n    proveedor: 'ollama',\n    modelo: item.model || 'mistral-large-4:cloud',\n    canal: $('Normalizar payload').first().json.canal,\n    email: $('Normalizar payload').first().json.email,\n    recibido_en: $('Normalizar payload').first().json.recibido_en,\n    servicio_label: rate.label,\n    presupuesto_estimado: minimo ? { minimo_eur: minimo, maximo_eur: maximo } : null,\n    prioridad,\n    siguiente_paso\n  }\n}];"
       },
       "id": "a0000000-0000-4000-8000-000000000004",
       "name": "Calcular horquilla y prioridad",
@@ -246,14 +237,14 @@
       "main": [
         [
           {
-            "node": "Gemini · extraer lead",
+            "node": "Ollama · Mistral Large 4",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Gemini · extraer lead": {
+    "Ollama · Mistral Large 4": {
       "main": [
         [
           {

@@ -34,11 +34,11 @@
 </div>
 
 <h2>Perfil profesional</h2>
-<p>Ingeniero de software con más de 5 años construyendo y automatizando sistemas en producción. Diseño flujos <b>event-driven</b> (webhooks, colas, workers, reintentos, idempotencia) e integro <b>APIs de terceros y modelos de IA</b> —Gemini, RAG, agentes y OCR— en procesos reales de negocio. En DropAudio CCS automaticé el sync de stock con Mercado Libre mediante <b>OAuth 2.0 → webhook → cola PostgreSQL → worker → API</b>, con recálculo de precios 3 veces al día y recordatorios programados con <b>pg_cron + Web Push</b>. Construí un asistente de voz en tiempo real con <b>Gemini 2.5 Flash</b> y, para una empresa de reformas 360, prototipé en <b>n8n</b> un copiloto de leads que convierte un mensaje de cliente en datos estructurados, horquilla de presupuesto y respuesta lista para revisar. Español nativo; inglés B2 (5 años trabajando a diario con un equipo en Canadá).</p>
+<p>Ingeniero de software con más de 5 años construyendo y automatizando sistemas en producción. Diseño flujos <b>event-driven</b> (webhooks, colas, workers, reintentos, idempotencia) e integro <b>APIs de terceros y modelos de IA</b> —Gemini, RAG, agentes y OCR— en procesos reales de negocio. En DropAudio CCS automaticé el sync de stock con Mercado Libre mediante <b>OAuth 2.0 → webhook → cola PostgreSQL → worker → API</b>, con recálculo de precios 3 veces al día y recordatorios programados con <b>pg_cron + Web Push</b>. Construí un asistente de voz en tiempo real con <b>Gemini 2.5 Flash</b> y, para una empresa de reformas 360, prototipé en <b>n8n + Ollama (Mistral Large 4)</b> un copiloto de leads que convierte un mensaje de cliente en datos estructurados, horquilla de presupuesto y respuesta lista para revisar. Español nativo; inglés B2 (5 años trabajando a diario con un equipo en Canadá).</p>
 
 <h2>Habilidades técnicas</h2>
 <div class="skills">
-  <p><b>Automatización e IA:</b> n8n (webhooks, HTTP Request, Code, IF/Switch, manejo de errores y reintentos), Google Gemini API (2.5 Flash, streaming, salida JSON estructurada), agentes LLM y RAG, prompting, PaddleOCR, speech-to-text / TTS</p>
+  <p><b>Automatización e IA:</b> n8n (webhooks, HTTP Request, Code, IF/Switch, manejo de errores y reintentos), Ollama (Mistral Large 4) y Google Gemini API (2.5 Flash, streaming, salida JSON estructurada), agentes LLM y RAG, prompting, PaddleOCR, speech-to-text / TTS</p>
   <p><b>APIs e integraciones:</b> REST, webhooks, OAuth 2.0, colas y eventos en PostgreSQL, workers, idempotencia / outbox, timeouts y backoff, circuit breaker, rate limits, normalización y validación de datos</p>
   <p><b>Lenguajes:</b> TypeScript / JavaScript, Python, Rust, SQL, C++</p>
   <p><b>Backend:</b> Node.js, NestJS, Express, Nitro, FastAPI, Axum, Tokio, WebSockets, gRPC, Socket.IO</p>
@@ -86,10 +86,10 @@
 
 <h2>Proyectos relacionados con automatización e IA</h2>
 <div class="job">
-  <p class="job-title">Reformas 360 — Copiloto de leads con n8n + Gemini (prototipo, 2026)</p>
-  <p class="job-meta">n8n · Gemini 2.5 Flash · Webhook · APIs · Google Sheets / Gmail</p>
+  <p class="job-title">Reformas 360 — Copiloto de leads con n8n + Ollama (Mistral Large 4) · Prototipo, 2026</p>
+  <p class="job-meta">n8n · Ollama (mistral-large-4:cloud) · Webhook · APIs · CRM (Google Sheets / Odoo) · Gmail</p>
   <ul>
-    <li>Workflow n8n que recibe consultas de reformas (interiorismo, obra, decoración) por webhook, extrae datos estructurados con Gemini (servicio, m², provincia, presupuesto, urgencia, estilo), calcula una horquilla orientativa, enruta según prioridad y crea la tarea del comercial, la respuesta al cliente y el seguimiento — con revisión humana antes de enviar.</li>
+    <li>Workflow n8n que recibe consultas de reformas (interiorismo, obra, decoración) por webhook, extrae datos estructurados con Ollama (Mistral Large 4), que captura servicio, m², provincia, presupuesto, urgencia y estilo, calcula una horquilla orientativa, enruta según prioridad y crea la tarea del comercial, la respuesta al cliente y el seguimiento — con revisión humana antes de enviar.</li>
     <li>Demo interactiva y workflow importable: <a href="https://www.danielsilvarojas.dev/automatizacion-reformas/">danielsilvarojas.dev/automatizacion-reformas</a></li>
   </ul>
 </div>
