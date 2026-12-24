@@ -104,5 +104,6 @@ useHead({
 <template>
   <CatalogDemo v-if="page === 'catalog'" />
   <Portfolio v-else />
+  <Analytics />
 </template>
 
