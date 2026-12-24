@@ -102,7 +102,6 @@ useHead({
 </script>
 
 <template>
-<template>
   <CatalogDemo v-if="page === 'catalog'" />
   <Portfolio v-else />
 </template>
