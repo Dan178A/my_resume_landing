@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { Analytics } from '@vercel/analytics/vue'
 import './assets/main.css'
 import Portfolio from './components/Portfolio.vue'
 import CatalogDemo from './components/CatalogDemo.vue'
@@ -101,6 +102,8 @@ useHead({
 </script>
 
 <template>
+<template>
   <CatalogDemo v-if="page === 'catalog'" />
   <Portfolio v-else />
 </template>
+
