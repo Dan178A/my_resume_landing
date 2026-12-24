@@ -833,11 +833,15 @@
     return isNaN(n) ? null : n;
   }
 
+  function fold(str) {
+    return String(str).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
   function analyze(text) {
     var t = text.toLowerCase();
     var name = null;
-    var mName = t.match(/(?:me llamo|soy)\s+([a-záéíóúñ]+(?:\s+[a-záéíóúñ]+)?)/);
-    if (mName) name = mName[1].replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    var mName = t.match(/(?:me llamo|soy)\s+([a-záéíóúüñ]+(?:\s+(?!(?:y|e|que|de|del|para|necesito|quiero|me|mi|un|una|el|la)\b)[a-záéíóúüñ]+)?)/);
+    if (mName) name = mName[1].split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
 
     var service = "otro";
     if (/\b(baño|bano|aseo)\b/.test(t) && /\b(cocina)\b/.test(t)) service = "integral";
@@ -853,8 +857,9 @@
     if (mM2) m2 = parseNumber(mM2[1]);
 
     var province = null;
+    var tFold = fold(t);
     for (var i = 0; i < provinces.length; i++) {
-      if (t.indexOf(provinces[i].toLowerCase()) !== -1) { province = provinces[i]; break; }
+      if (tFold.indexOf(fold(provinces[i])) !== -1) { province = provinces[i]; break; }
     }
 
     var budget = null;
@@ -890,14 +895,18 @@
 
     var priority = "media";
     if (urgency === "alta" || (budget && budget >= 20000) || service === "integral") priority = "alta";
-    if (missing.length >= 2) priority = "baja";
+    if (missing.length >= 2 && urgency !== "alta") priority = "baja";
 
     var next;
     if (priority === "alta") next = "Agendar visita técnica en 24–48 h";
     else if (priority === "media") next = "Llamada de cualificación y visita técnica";
     else next = "Pedir datos faltantes (m² y provincia)";
 
-    var id = "LYN-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+    /* ID determinista: un reintento del mismo mensaje reutiliza el lead_id (idempotencia). */
+    var seed = text.trim().toLowerCase() + "|" + (province || "");
+    var hash = 2166136261;
+    for (var k = 0; k < seed.length; k++) { hash ^= seed.charCodeAt(k); hash = Math.imul(hash, 16777619); }
+    var id = "LYN-" + new Date().getFullYear() + "-" + String((hash >>> 0) % 90000 + 10000);
 
     return {
       lead_id: id,
