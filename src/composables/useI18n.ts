@@ -33,29 +33,56 @@ export const rememberLang = (l: Lang): void => {
     try { localStorage.setItem(STORAGE_KEY, l) } catch { /* noop */ }
 }
 
-/* Dos páginas: el perfil (para reclutadores) y /services (clientes freelance). */
-export type Page = 'home' | 'services'
+/* Tres páginas: el perfil (para reclutadores), /services (clientes freelance)
+   y el catálogo online (demo local + oferta de producto). */
+export type Page = 'home' | 'services' | 'catalog'
 export const PAGE_KEY: InjectionKey<Ref<Page>> = Symbol('page')
 export const createPageState = (p: Page): Ref<Page> => ref<Page>(p)
 const fallbackPage = ref<Page>('home')
 export const usePage = () => inject(PAGE_KEY, fallbackPage)
-export const pageForPath = (path: string): Page =>
-    (path.replace(/^\/es/, '').startsWith('/services') ? 'services' : 'home')
+export const pageForPath = (path: string): Page => {
+    const clean = path.replace(/^\/es/, '')
+    if (clean.startsWith('/services')) return 'services'
+    if (clean.startsWith('/online-catalog') || clean.startsWith('/catalogo-online')) return 'catalog'
+    return 'home'
+}
 
 /* Ruta canónica de cada idioma (y página) */
 export const pathForLang = (l: Lang, page: Page = 'home'): string => {
     if (page === 'services') return l === 'es' ? '/es/services' : '/services'
+    if (page === 'catalog') return l === 'es' ? '/es/catalogo-online' : '/online-catalog'
     return l === 'es' ? '/es' : '/'
 }
 export const langForPath = (path: string): Lang => (path.startsWith('/es') ? 'es' : 'en')
 
 const messages = {
     es: {
-        nav: { home: 'Perfil', freelance: 'Servicios freelance', flagship: 'Caso destacado', impact: 'Impacto', systems: 'Sistemas', experience: 'Experiencia', services: 'Servicios', specialties: 'Especialidades', projects: 'Proyectos', education: 'Formación', stack: 'Stack', contact: 'Contacto' },
+        nav: { home: 'Perfil', freelance: 'Servicios freelance', flagship: 'Caso destacado', impact: 'Impacto', systems: 'Sistemas', experience: 'Experiencia', services: 'Servicios', catalog: 'Catálogo online', specialties: 'Especialidades', projects: 'Proyectos', education: 'Formación', stack: 'Stack', contact: 'Contacto' },
+        labels: {
+            primaryNav: 'Principal',
+            projectFilters: 'Filtrar proyectos',
+            metrics: 'Métricas',
+            stack: 'Stack',
+            tech: 'Tecnologías',
+            trackRecord: 'Trayectoria',
+            avatarAlt: 'Daniel Silva, ingeniero de software',
+        },
+        faq: {
+            title: 'Preguntas frecuentes',
+            subtitle: 'Lo que suelen preguntar antes de contratar.',
+        },
+        about: {
+            title: 'Sobre mí',
+            subtitle: 'Ingeniería de sistemas en tiempo real, aplicada a operaciones reales.',
+            paragraphs: [
+                'Soy ingeniero de software y sistemas con cinco años enviando software industrial a producción. Trabajé como Lead Performance & Systems Engineer en Ea2technology (Canadá, remoto) entre julio de 2021 y septiembre de 2026 y, en paralelo, cursé la Licenciatura en Ciencias de la Computación en la Universidad del Zulia (LUZ), graduado en abril de 2025 con tesis 20/20 y Mención Publicación. Antes mantuve servidores Apache/Linux y redes Cisco en RenéDessés.',
+                'Desde 2021 fundé y arquitecto DropAudio CCS, un e-commerce en producción sobre Nuxt 3 y Supabase: la operación diaria de ventas y entregas la lleva el equipo y yo me encargo de producto, arquitectura e infraestructura. Hoy estoy disponible para roles remotos a tiempo completo y tomo auditorías y sistemas a medida desde la página de servicios.',
+            ],
+        },
         hero: {
-            role: 'Senior Backend Engineer · Full-Stack · Sistemas en Tiempo Real',
+            role: 'Ingeniero Senior Backend y de Sistemas en Tiempo Real · TypeScript/Node · Python · Rust',
+            h1Role: 'Ingeniero Senior Backend y de Sistemas en Tiempo Real',
             available: 'Disponible de inmediato para roles remotos a tiempo completo',
-            roleFreelance: 'Ingeniero de Software y Sistemas · Tiempo Real e IoT Industrial',
             availableFreelance: 'Disponible para proyectos freelance',
             wordsPrefix: 'Construyo',
             words: ['Sistemas en Tiempo Real', 'IoT Industrial', 'Arquitectura Offline-First', 'IA Aplicada'],
@@ -85,7 +112,7 @@ const messages = {
                 { icon: 'fa-solid fa-gauge-high', metric: '1–10 ms', label: 'Latencia en tiempo real', desc: 'Reemplacé polling HTTP por una arquitectura WebSocket full-duplex: de 200–500 ms a 1–10 ms y hasta −95% de ancho de banda.' },
                 { icon: 'fa-solid fa-industry', metric: '5 años', label: 'Operando sin supervisión', desc: 'Sistema de control de hardware industrial en red, diseñado y mantenido como autor principal, en uso real en campo sin soporte técnico presente.' },
                 { icon: 'fa-solid fa-plug-circle-xmark', metric: '100%', label: 'Operación offline', desc: 'Ecosistema offline-first con sincronización bidireccional nube↔local: la planta trabaja sin internet y reconcilia al volver.' },
-                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'Producto de punta a punta', desc: 'Construí y opero DropAudio CCS, un e-commerce en producción: Nuxt 3 + Supabase/PostgreSQL, checkout multimoneda y 120+ reseñas verificadas.' },
+                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'Producto de punta a punta', desc: 'Fundé y arquitecto DropAudio CCS, un e-commerce en producción: Nuxt 3 + Supabase/PostgreSQL, checkout multimoneda y 275 reseñas verificadas a diciembre de 2026 (52 Marketplace · 84 Google · 139 web).' },
             ],
         },
         systems: {
@@ -153,19 +180,11 @@ const messages = {
         },
         services: {
             title: 'Trabajemos juntos',
-            subtitle: 'Cuatro formas de contratarme, de una landing a un sistema completo. Alcance y precio claros desde la primera llamada.',
-            rate: 'Por hora: $35–65 USD según el tipo de trabajo · También presupuesto cerrado por alcance · Pago vía Deel, Payoneer o cripto',
+            subtitle: 'Auditoría, sistema a medida o ingeniería fraccional: tres formas de resolver el problema de fondo, con una landing SEO/GEO/AEO como complemento de entrada. Alcance y precio claros desde la primera llamada.',
+            rate: 'Por hora: $35–65 USD según el tipo de trabajo · También presupuesto cerrado por alcance · Pago por transferencia internacional o stablecoins',
             from: 'Desde',
             cta: 'Solicitar propuesta',
             items: [
-                {
-                    icon: 'fa-solid fa-magnifying-glass',
-                    name: 'Landing y posicionamiento SEO, GEO y AEO',
-                    price: '$300+ USD',
-                    meta: 'Por landing · 1 – 2 semanas',
-                    desc: 'Una página rápida y bilingüe que Google encuentra, que las IAs citan y que convierte visitas en contactos.',
-                    points: ['Landing a medida, rápida y adaptada a móvil', 'SEO técnico: metadatos, sitemap y Core Web Vitals', 'AEO: preguntas frecuentes y datos estructurados para aparecer en respuestas', 'GEO: contenido y llms.txt listos para que ChatGPT, Gemini y Perplexity te citen'],
-                },
                 {
                     icon: 'fa-solid fa-magnifying-glass-chart',
                     name: 'Auditoría de rendimiento y arquitectura',
@@ -173,6 +192,7 @@ const messages = {
                     meta: '1 – 3 semanas, según el tamaño del sistema',
                     desc: 'Reviso tu sistema y te digo exactamente qué lo está frenando y en qué orden arreglarlo.',
                     points: ['Diagnóstico de latencia, fugas de memoria y concurrencia', 'Mapa de puntos únicos de fallo', 'Roadmap de refactor priorizado por impacto/costo', 'Sesión de traspaso con tu equipo'],
+                    featured: false,
                 },
                 {
                     icon: 'fa-solid fa-cubes',
@@ -181,6 +201,7 @@ const messages = {
                     meta: 'Por proyecto · 3 – 12 semanas, según el alcance',
                     desc: 'Diseño, construyo y entrego el sistema completo: integración de hardware, tiempo real, offline-first, instaladores y pruebas.',
                     points: ['Arquitectura y prototipo funcional en las primeras 2 semanas', 'Suite de pruebas y documentación técnica', 'Empaquetado y despliegue (escritorio o web)', 'Código y traspaso completo: sin dependencia de mí'],
+                    featured: true,
                 },
                 {
                     icon: 'fa-solid fa-handshake-angle',
@@ -189,14 +210,30 @@ const messages = {
                     meta: 'De 10 a 20 h/semana · Mínimo 2 meses',
                     desc: 'Me hago cargo de un sistema tuyo de forma continua: features, releases y salud de la arquitectura.',
                     points: ['Ownership real, no tickets sueltos', 'Demo y reporte semanal', 'Horario solapado con América', 'Escalable a dedicación completa'],
+                    featured: false,
+                },
+                {
+                    icon: 'fa-solid fa-magnifying-glass',
+                    name: 'Landing y posicionamiento SEO, GEO y AEO',
+                    price: '$300+ USD',
+                    meta: 'Complemento de entrada · 1 – 2 semanas',
+                    desc: 'Una página rápida y bilingüe que Google encuentra, que las IAs citan y que convierte visitas en contactos.',
+                    points: ['Landing a medida, rápida y adaptada a móvil', 'SEO técnico: metadatos, sitemap y Core Web Vitals', 'AEO: preguntas frecuentes y datos estructurados para aparecer en respuestas', 'GEO: contenido y llms.txt listos para que ChatGPT, Gemini y Perplexity te citen'],
+                    featured: false,
                 },
             ],
             howTitle: 'Cómo trabajo',
             how: ['Asíncrono por defecto, con una llamada semanal fija.', 'Entrego software que se ejecuta, no diapositivas.', 'Todo lo que construyo queda con pruebas y documentación.', 'Si el alcance cambia, se cotiza antes, no después.'],
         },
+        catalogPromo: {
+            eyebrow: 'Demo interactiva',
+            title: '¿Buscas un catálogo online para tu negocio?',
+            desc: 'Prueba una demo completa con búsqueda, carrito, pedidos y panel de administración — funciona en tu navegador. Te lo dejo listo desde $30/mes o como sistema a medida.',
+            cta: 'Probar la demo de catálogo',
+        },
         experience: {
             title: '¿Dónde ha trabajado Daniel Silva?',
-            subtitle: 'Cinco años enviando software a producción para clientes industriales en Canadá y el sector marítimo/petrolero.',
+            subtitle: 'Cinco años enviando software a producción para clientes industriales en Canadá y el sector marítimo/petrolero. Los contratos de consultoría se ejecutaron por horas, en paralelo a mi rol principal.',
             present: 'Presente',
             items: [
                 {
@@ -212,7 +249,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contrato)', company: 'VIAAC · Vessel Inspection and Assessment Corp', location: 'Remoto · Marítimo / Oil & Gas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contrato)', company: 'VIC · Vessel Inspection', location: 'Remoto · Marítimo / Oil & Gas · Por horas', period: 'Ene 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Construí y contenericé servicios backend con NestJS y Docker, con pipelines CI/CD en GitLab CI, GitHub Actions y AWS CodePipeline.',
                         'Auditoría de 4 stacks: detecté 3 fugas de memoria y cuellos de botella de concurrencia procesando nubes de hasta 1,2 M de puntos; un proceso secuencial bajó de 12–14 h a 5 h y la navegación de datos de ~1 s a 15–20 ms.',
@@ -237,37 +274,15 @@ const messages = {
             subtitle: 'Título universitario cursado en paralelo a la experiencia profesional.',
             degreesTitle: 'Educación',
             degrees: [
-                { title: 'Licenciatura en Ciencias de la Computación (B.Sc.)', school: 'LUZ-IUTA · Universidad del Zulia', period: 'Graduación Abr 2025' },
-                { title: 'TSU en Informática', school: 'LUZ-IUTA · Universidad del Zulia', period: '2018 — 2021' },
+                { title: 'Licenciatura en Ciencias de la Computación (B.Sc.)', school: 'LUZ-IUTA · Universidad del Zulia', period: 'Graduación Abr 2025', note: 'Tesis 20/20 · Mención Publicación' },
+                { title: 'TSU en Informática', school: 'LUZ-IUTA · Universidad del Zulia', period: '2018 — 2021', note: '' },
             ],
             certsTitle: 'Certificaciones',
             certs: [
-                'Vue.js 2 Profesional — Platzi (2024)',
-                'TypeScript: Tipos y Funciones Avanzadas — Platzi (2024)',
-                'Fundamentos de TypeScript — Platzi (2024)',
-                'Optimización Web — Platzi (2024)',
-                'Python: NumPy y Pandas — Platzi (2024)',
                 'Introducción a la IA Generativa — Duke University / Coursera (2025)',
             ],
             langTitle: 'Idiomas',
             languages: 'Español (nativo) · Inglés B2 profesional',
-        },
-        flagship: {
-            badge: 'En producción',
-            role: 'Proyecto propio · Ingeniero principal',
-            title: 'DropAudio CCS',
-            tagline: 'Producto propio en producción: tienda pública y panel de administración, construidos de extremo a extremo.',
-            pitch: 'El sistema industrial demuestra cómo trabajo bajo restricciones; DropAudio demuestra que también sé llevar un producto entero al mercado — de la arquitectura de datos con Supabase y RLS a la experiencia de compra, sobre Nuxt 3 y Vercel. No es una demo: es una tienda real operando.',
-            live: 'Ver en vivo',
-            demo: 'Probar el asesor',
-            caseStudy: 'Caso de estudio',
-            metrics: ['reseñas verificadas', 'modelos en catálogo', 'categorías de uso'],
-            features: [
-                { title: 'Recomendador de audio', desc: 'Asesor interactivo de 3 pasos que sugiere el IEM ideal según gustos y presupuesto.' },
-                { title: 'Comparador técnico', desc: 'Comparación frente a frente de especificaciones entre modelos para decidir con datos.' },
-                { title: 'Checkout multimoneda', desc: 'Pago propio en USDT, Zinli y Pago Móvil con tasas BCV/USDT en vivo.' },
-                { title: 'Panel de administración', desc: 'Inventario, ventas, entregas, pedidos en tiempo real y catálogo PDF en un solo lugar.' },
-            ],
         },
         specialties: {
             title: '¿En qué se especializa Daniel Silva?',
@@ -281,12 +296,16 @@ const messages = {
                 desc: 'Asistentes de voz conversacionales (Rust + Python), transcripción y síntesis en streaming, WebSockets full-duplex y detección de eventos sobre datos de sensores.',
             },
             web: {
-                title: 'Plataformas Full-Stack',
+                title: 'Backend, Tiempo Real & Plataformas',
                 desc: 'Productos completos con Vue 3 y Nuxt 3: e-commerce con panel de administración, plataformas industriales con visualización 2D/3D y despliegues en AWS, Vercel y edge.',
             },
             api: {
                 title: 'Backend, APIs & Datos',
                 desc: 'Microservicios con FastAPI y gRPC, pipelines de datos con Polars/pandas, sincronización offline-first, Redis y APIs públicas consumidas por terceros.',
+            },
+            oss: {
+                title: 'Open Source',
+                desc: 'Siete sistemas públicos con CI en verde: aislamiento multi-tenant, compiladores deterministas, offline-first, evidencia georreferenciada y seguridad de metadatos.',
             },
         },
         projects: {
@@ -320,7 +339,7 @@ const messages = {
             subtitle: 'Herramientas que uso a diario.',
         },
         contact: {
-            title: '¿Contratando un ingeniero backend o full-stack?',
+            title: '¿Contratando un ingeniero backend y de tiempo real?',
             subtitle: 'Respondo en menos de 24 horas. Con gusto hago una prueba técnica o recorro cualquiera de estos sistemas en una llamada.',
             titleFreelance: '¿Tienes un sistema que arreglar o construir?',
             subtitleFreelance: 'Respondo en menos de 24 horas. Primera llamada de 30 minutos sin costo para revisar tu caso.',
@@ -357,11 +376,32 @@ const messages = {
         footer: 'Diseñado y construido por Daniel Silva',
     },
     en: {
-        nav: { home: 'Profile', freelance: 'Freelance services', flagship: 'Case study', impact: 'Impact', systems: 'Systems', experience: 'Experience', services: 'Services', specialties: 'Specialties', projects: 'Projects', education: 'Education', stack: 'Stack', contact: 'Contact' },
+        nav: { home: 'Profile', freelance: 'Freelance services', flagship: 'Case study', impact: 'Impact', systems: 'Systems', experience: 'Experience', services: 'Services', catalog: 'Online catalog', specialties: 'Specialties', projects: 'Projects', education: 'Education', stack: 'Stack', contact: 'Contact' },
+        labels: {
+            primaryNav: 'Primary',
+            projectFilters: 'Filter projects',
+            metrics: 'Metrics',
+            stack: 'Stack',
+            tech: 'Technologies',
+            trackRecord: 'Track record',
+            avatarAlt: 'Daniel Silva, software engineer',
+        },
+        faq: {
+            title: 'Frequently asked questions',
+            subtitle: 'What clients usually ask before hiring.',
+        },
+        about: {
+            title: 'About',
+            subtitle: 'Real-time systems engineering applied to real operations.',
+            paragraphs: [
+                'I am a software and systems engineer with five years shipping industrial software to production. I worked as Lead Performance & Systems Engineer at Ea2technology (Canada, remote) from July 2021 to September 2026 and, in parallel, earned my B.Sc. in Computer Science at the University of Zulia (LUZ), graduating in April 2025 with a 20/20 thesis and a Publication Mention. Before that I maintained Apache/Linux servers and Cisco networks at RenéDessés.',
+                'Since 2021 I have founded and architected DropAudio CCS, a production e-commerce platform on Nuxt 3 and Supabase: the team handles daily sales and deliveries while I own product, architecture and infrastructure. Today I am available for full-time remote roles and take on audits and custom systems through the services page.',
+            ],
+        },
         hero: {
-            role: 'Senior Backend Engineer · Full-Stack · Real-Time Systems',
+            role: 'Senior Backend & Real-Time Systems Engineer · TypeScript/Node · Python · Rust',
+            h1Role: 'Senior Backend & Real-Time Systems Engineer',
             available: 'Available now for full-time remote roles',
-            roleFreelance: 'Software & Systems Engineer · Real-Time and Industrial IoT',
             availableFreelance: 'Available for freelance projects',
             wordsPrefix: 'I build',
             words: ['Real-Time Systems', 'Industrial IoT', 'Offline-First Architecture', 'Applied AI'],
@@ -391,7 +431,7 @@ const messages = {
                 { icon: 'fa-solid fa-gauge-high', metric: '1–10 ms', label: 'Real-time latency', desc: 'Replaced HTTP polling with a full-duplex WebSocket architecture: from 200–500 ms down to 1–10 ms and up to −95% bandwidth.' },
                 { icon: 'fa-solid fa-industry', metric: '5 yrs', label: 'Running unattended', desc: 'A networked industrial hardware-control system, designed and maintained as principal author, in real field use with no technical support on site.' },
                 { icon: 'fa-solid fa-plug-circle-xmark', metric: '100%', label: 'Offline operation', desc: 'Offline-first ecosystem with bidirectional cloud↔local sync: the plant works with no internet and reconciles when it returns.' },
-                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'End-to-end product', desc: 'Built and run DropAudio CCS, a live e-commerce platform: Nuxt 3 + Supabase/PostgreSQL, multi-currency checkout and 120+ verified reviews.' },
+                { icon: 'fa-solid fa-rocket', metric: '0 → prod', label: 'End-to-end product', desc: 'Founded and architect DropAudio CCS, a live e-commerce platform: Nuxt 3 + Supabase/PostgreSQL, multi-currency checkout and 275 verified reviews as of December 2026 (52 Marketplace · 84 Google · 139 web).' },
             ],
         },
         systems: {
@@ -459,19 +499,11 @@ const messages = {
         },
         services: {
             title: 'Work with me',
-            subtitle: 'Four ways to hire me, from a landing page to a full system. Clear scope and price from the first call.',
-            rate: 'Hourly: $35–65 USD depending on the work · Fixed-scope quotes available · Paid via Deel, Payoneer or crypto',
+            subtitle: 'An audit, a custom system or fractional engineering: three ways to fix the underlying problem, with a SEO/GEO/AEO landing page as an entry add-on. Clear scope and price from the first call.',
+            rate: 'Hourly: $35–65 USD depending on the work · Fixed-scope quotes available · Paid by international transfer or stablecoins',
             from: 'From',
             cta: 'Request a proposal',
             items: [
-                {
-                    icon: 'fa-solid fa-magnifying-glass',
-                    name: 'Landing page and SEO, GEO & AEO',
-                    price: '$300+ USD',
-                    meta: 'Per landing page · 1 – 2 weeks',
-                    desc: 'A fast, bilingual page that Google finds, AI assistants cite and that turns visits into leads.',
-                    points: ['Custom landing page, fast and mobile-first', 'Technical SEO: metadata, sitemap and Core Web Vitals', 'AEO: FAQs and structured data to show up in answers', 'GEO: content and llms.txt ready for ChatGPT, Gemini and Perplexity to cite you'],
-                },
                 {
                     icon: 'fa-solid fa-magnifying-glass-chart',
                     name: 'Performance & architecture audit',
@@ -479,6 +511,7 @@ const messages = {
                     meta: '1 – 3 weeks, depending on system size',
                     desc: 'I review your system and tell you exactly what is slowing it down and in what order to fix it.',
                     points: ['Latency, memory-leak and concurrency diagnosis', 'Map of single points of failure', 'Refactor roadmap prioritized by impact/cost', 'Handover session with your team'],
+                    featured: false,
                 },
                 {
                     icon: 'fa-solid fa-cubes',
@@ -487,6 +520,7 @@ const messages = {
                     meta: 'Per project · 3 – 12 weeks, depending on scope',
                     desc: 'I design, build and deliver the whole system: hardware integration, real-time, offline-first, installers and tests.',
                     points: ['Architecture and working prototype in the first 2 weeks', 'Test suite and technical documentation', 'Packaging and deployment (desktop or web)', 'Full code handover: no lock-in to me'],
+                    featured: true,
                 },
                 {
                     icon: 'fa-solid fa-handshake-angle',
@@ -495,14 +529,30 @@ const messages = {
                     meta: '10 to 20 h/week · 2-month minimum',
                     desc: 'I take ongoing ownership of one of your systems: features, releases and architectural health.',
                     points: ['Real ownership, not scattered tickets', 'Weekly demo and written report', 'Overlapping hours with the Americas', 'Scalable to full-time'],
+                    featured: false,
+                },
+                {
+                    icon: 'fa-solid fa-magnifying-glass',
+                    name: 'Landing page and SEO, GEO & AEO',
+                    price: '$300+ USD',
+                    meta: 'Entry add-on · 1 – 2 weeks',
+                    desc: 'A fast, bilingual page that Google finds, AI assistants cite and that turns visits into leads.',
+                    points: ['Custom landing page, fast and mobile-first', 'Technical SEO: metadata, sitemap and Core Web Vitals', 'AEO: FAQs and structured data to show up in answers', 'GEO: content and llms.txt ready for ChatGPT, Gemini and Perplexity to cite you'],
+                    featured: false,
                 },
             ],
             howTitle: 'How I work',
             how: ['Async by default, with one fixed weekly call.', 'I deliver software that runs, not slides.', 'Everything I build ships with tests and documentation.', 'If scope changes, it gets quoted before, not after.'],
         },
+        catalogPromo: {
+            eyebrow: 'Interactive demo',
+            title: 'Looking for an online catalog for your business?',
+            desc: 'Try a complete demo with search, cart, orders and an admin panel — it runs in your browser. I can set it up from $30/month or as a custom system.',
+            cta: 'Try the catalog demo',
+        },
         experience: {
             title: 'Where has Daniel Silva worked?',
-            subtitle: 'Five years shipping software to production for industrial clients in Canada and the maritime/oil sector.',
+            subtitle: 'Five years shipping software to production for industrial clients in Canada and the maritime/oil sector. Consulting contracts ran part-time, in parallel with my main role.',
             present: 'Present',
             items: [
                 {
@@ -518,7 +568,7 @@ const messages = {
                     tags: ['Rust', 'C++', 'AWS', 'WebSockets', 'IoT', 'Offline-first'],
                 },
                 {
-                    role: 'Senior Software Engineer (Contract)', company: 'VIAAC · Vessel Inspection and Assessment Corp', location: 'Remote · Maritime / Oil & Gas', period: 'Jan 2023 — Jul 2025', accent: 'ai',
+                    role: 'Senior Software Engineer (Contract)', company: 'VIC · Vessel Inspection', location: 'Remote · Maritime / Oil & Gas · Part-time', period: 'Jan 2023 — Jul 2025', accent: 'ai',
                     bullets: [
                         'Built and containerized backend services with NestJS and Docker, with CI/CD pipelines on GitLab CI, GitHub Actions and AWS CodePipeline.',
                         'Audited 4 stacks and found 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job went from 12–14 h to 5 h and data navigation from ~1 s to 15–20 ms.',
@@ -543,37 +593,15 @@ const messages = {
             subtitle: 'University degree completed in parallel with professional experience.',
             degreesTitle: 'Education',
             degrees: [
-                { title: 'Bachelor\'s Degree in Computer Science', school: 'LUZ-IUTA · University of Zulia', period: 'Graduated Apr 2025' },
-                { title: 'Associate Degree (TSU) in IT', school: 'LUZ-IUTA · University of Zulia', period: '2018 — 2021' },
+                { title: 'Bachelor\'s Degree in Computer Science', school: 'LUZ-IUTA · University of Zulia', period: 'Graduated Apr 2025', note: 'Thesis 20/20 · Publication Mention' },
+                { title: 'Associate Degree (TSU) in IT', school: 'LUZ-IUTA · University of Zulia', period: '2018 — 2021', note: '' },
             ],
             certsTitle: 'Certifications',
             certs: [
-                'Vue.js 2 Professional — Platzi (2024)',
-                'TypeScript: Advanced Types & Functions — Platzi (2024)',
-                'TypeScript Fundamentals — Platzi (2024)',
-                'Web Optimization — Platzi (2024)',
-                'Python: NumPy & Pandas — Platzi (2024)',
                 'Introduction to Generative AI — Duke University / Coursera (2025)',
             ],
             langTitle: 'Languages',
             languages: 'Spanish (native) · English B2 professional',
-        },
-        flagship: {
-            badge: 'In production',
-            role: 'Own product · Lead engineer',
-            title: 'DropAudio CCS',
-            tagline: 'My own product in production: public storefront and admin panel, built end to end.',
-            pitch: 'The industrial systems show how I work under constraints; DropAudio shows I can also take a whole product to market — from the Supabase data layer with RLS to the buying experience, on Nuxt 3 and Vercel. Not a demo: a real store in operation.',
-            live: 'View live',
-            demo: 'Try the advisor',
-            caseStudy: 'Case study',
-            metrics: ['verified reviews', 'catalogued models', 'use categories'],
-            features: [
-                { title: 'Audio recommender', desc: 'Interactive 3-step advisor that suggests the ideal IEM based on taste and budget.' },
-                { title: 'Technical comparator', desc: 'Head-to-head spec comparison between models to decide with data.' },
-                { title: 'Multi-currency checkout', desc: 'Custom payment in USDT, Zinli and Pago Móvil with live BCV/USDT rates.' },
-                { title: 'Admin panel', desc: 'Inventory, sales, deliveries, real-time orders and a PDF catalog in one place.' },
-            ],
         },
         specialties: {
             title: 'What does Daniel Silva specialize in?',
@@ -587,12 +615,16 @@ const messages = {
                 desc: 'Conversational voice assistants (Rust + Python), streaming transcription and synthesis, full-duplex WebSockets and event detection over sensor data.',
             },
             web: {
-                title: 'Full-Stack Platforms',
+                title: 'Backend, Real-Time & Platforms',
                 desc: 'Complete products with Vue 3 and Nuxt 3: e-commerce with admin panel, industrial platforms with 2D/3D visualization, and deployments on AWS, Vercel and the edge.',
             },
             api: {
                 title: 'Backend, APIs & Data',
                 desc: 'Microservices with FastAPI and gRPC, data pipelines with Polars/pandas, offline-first synchronization, Redis and public APIs consumed by third parties.',
+            },
+            oss: {
+                title: 'Open Source',
+                desc: 'Seven public systems with passing CI: multi-tenant isolation, deterministic compilers, offline-first, georeferenced evidence and metadata security.',
             },
         },
         projects: {
@@ -626,7 +658,7 @@ const messages = {
             subtitle: 'Tools I use every day.',
         },
         contact: {
-            title: 'Hiring a backend or full-stack engineer?',
+            title: 'Hiring a backend and real-time engineer?',
             subtitle: "I reply within 24 hours. Happy to do a technical screen or walk you through any of these systems on a call.",
             titleFreelance: 'Got a system to fix or build?',
             subtitleFreelance: 'I reply within 24 hours. First 30-minute call is free to review your case.',

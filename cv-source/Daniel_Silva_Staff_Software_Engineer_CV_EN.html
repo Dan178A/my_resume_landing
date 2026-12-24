@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Silva - Staff Software Engineer (Cashea) - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.5in 0.58in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.9pt; line-height: 1.32; color: #111; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0 0 2px; }
+  .headline { color: #1f3a68; font-weight: bold; font-size: 11.2pt; margin: 0 0 4px; }
+  .contact p { margin: 0; font-size: 9.4pt; }
+  .contact .avail { margin-top: 2px; }
+  h2 { color: #1f3a68; font-size: 10.8pt; letter-spacing: .5px; text-transform: uppercase; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #1f3a68; }
+  p { margin: 0 0 3px; }
+  .job { margin-bottom: 5px; break-inside: avoid-page; }
+  .job-title { font-weight: bold; margin: 0; }
+  .job-meta { font-style: italic; margin: 0 0 2px; }
+  ul { margin: 0 0 3px; padding-left: 17px; }
+  li { margin: 0 0 1px; }
+  .skills p { margin: 0 0 1px; }
+</style>
+</head>
+<body>
+
+<h1>Daniel Alejandro Silva Rojas</h1>
+<p class="headline">Senior Backend Engineer — Node.js · NestJS · TypeScript · Rust · Distributed Systems</p>
+<div class="contact">
+  <p>Caracas, Venezuela (UTC−4) · Remote · +58 414-231-7561 · <a href="mailto:dsrglrm@gmail.com">dsrglrm@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas">https://www.linkedin.com/in/daniel-alejandro-silva-rojas</a></p>
+  <p>GitHub: <a href="https://github.com/Dan178A">https://github.com/Dan178A</a> · Portfolio: <a href="https://danielsilvarojas.dev">https://danielsilvarojas.dev</a></p>
+  <p class="avail">Available immediately for full-time remote roles.</p>
+</div>
+
+<h2>Summary</h2>
+<p>Senior Backend Engineer with 5+ years building and operating production distributed systems end to end. Strong in <b>Node.js/NestJS and TypeScript</b>, with Rust and Python for high-performance services; PostgreSQL schema design and query optimization (indexing, RLS); resilient third-party integrations using explicit timeouts, circuit breakers, retries and fallbacks; and asynchronous event flows (webhooks, PostgreSQL event queues, idempotent outbox). At Ea2technology (Canada, remote) I led the monolith-to-microservices migration on AWS, replaced HTTP polling with a full-duplex WebSocket layer (200–500 ms → 1–10 ms, up to 95% less bandwidth), and acted as integration point and build/release owner for a ~14-person team. I also built and run DropAudio CCS, a production e-commerce platform on Nuxt 3 + PostgreSQL with multi-currency checkout and 275 verified reviews. Spanish native; English B2, five years working daily with a Canadian team.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> TypeScript, JavaScript, Python, Rust, C++, SQL</p>
+  <p><b>Backend &amp; Architecture:</b> Node.js, NestJS, Express, REST APIs, gRPC, WebSockets, Socket.IO, Microservices, Event-Driven Architecture, Service Boundaries, Outbox / Idempotency, Circuit Breakers, Timeouts &amp; Retries</p>
+  <p><b>Data &amp; Caching:</b> PostgreSQL (schema design, indexing, query optimization, RLS), MySQL, MariaDB, Redis, Supabase, MongoDB</p>
+  <p><b>Async &amp; Messaging:</b> webhooks, PostgreSQL event queues, background workers, pg_cron, offline-first sync, per-endpoint retry state</p>
+  <p><b>Cloud &amp; DevOps:</b> AWS (EC2, S3, RDS, Lambda, CodeCommit, CodeArtifact, CodeBuild, CodeDeploy, CodePipeline), Docker, GitHub Actions, GitLab CI, Linux, Vercel</p>
+  <p><b>Real-time &amp; Applied AI:</b> low-latency systems, concurrency, profiling, RAG, speech-to-text / TTS pipelines, OpenCV, PyTorch</p>
+  <p><b>Frontend (working knowledge):</b> Vue 3, Nuxt 3, React</p>
+</div>
+
+<h2>Experience</h2>
+<div class="job">
+  <p class="job-title">Lead Performance &amp; Systems Engineer — Ea2technology</p>
+  <p class="job-meta">Remote (Canada) | Jul 2021 – Sep 2026</p>
+  <ul>
+    <li>Led the migration of legacy monoliths to cloud-native microservices on AWS, defining service boundaries, deployment flow and architectural trade-offs.</li>
+    <li>Architected a full-duplex WebSocket layer that replaced HTTP polling for real-time telemetry dashboards: latency from 200–500 ms to 1–10 ms and up to 95% less bandwidth.</li>
+    <li>Designed resilient integration and sync patterns: explicit timeouts at every network boundary, a connection circuit breaker, connectivity-aware retries, per-endpoint sync state and bidirectional cloud↔local reconciliation for an offline-first desktop ecosystem (Python orchestrator, Node/TypeScript services, FastAPI, MariaDB, S3).</li>
+    <li>Created and maintained the main industrial web platform (Nuxt/Vue, Express/TypeScript, Sequelize/MySQL, AWS): ~2,000 commits; integration point and build/release owner for a ~14-person team.</li>
+    <li>Built a desktop application for coordinated control of networked industrial IoT hardware (Python, PyQt5, Socket.IO) designed to run unattended on unreliable networks; in field use for 5 years.</li>
+    <li>Built an industrial Digital Twin platform ingesting high-frequency sensor telemetry for real-time structural monitoring, from ingestion and API layer to operator UI.</li>
+    <li>Optimized compute-intensive pipelines in C++ and Rust for memory safety and concurrency under sustained load; integrated an AI audio transcription and synthesis pipeline.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">Senior Software Engineer (Contract) — Vessel Inspection and Assessment Corp (VIAAC)</p>
+  <p class="job-meta">Remote, maritime / oil &amp; gas | Jan 2023 – Jul 2025</p>
+  <ul>
+    <li>Built and containerized TypeScript backend services with NestJS and Docker; set up CI/CD with GitLab CI, GitHub Actions and AWS CodePipeline (CodeCommit, CodeArtifact, CodeBuild, CodeDeploy).</li>
+    <li>Audited 4 production stacks and fixed 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job went from 12–14 hours to 5 hours and data-navigation response from ~1 s to 15–20 ms.</li>
+    <li>Engineered TCP socket and WebSocket services with custom file-transfer protocols for high-frequency environments.</li>
+    <li>Presented audit findings and remediation standards to the client's engineering team; specified the changes they adopted.</li>
+    <li>Developed video stabilization engines (optical flow, matrix interpolation; Python, NumPy, SciPy, OpenCV) with 65–80% jitter reduction at 60 fps.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">IT Support Specialist — RenéDessés de Venezuela</p>
+  <p class="job-meta">Caracas, Venezuela | Jan 2021 – Sep 2021</p>
+  <ul>
+    <li>Sole systems administrator for an 80-person company: Cisco network, MySQL Server, Apache/Linux servers and user support.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="job">
+  <p class="job-title">DropAudio CCS — production e-commerce platform (dropaudioccs.com)</p>
+  <p class="job-meta">Nuxt 3 · Node.js (Nitro) · PostgreSQL · Supabase · Vercel</p>
+  <ul>
+    <li>Built and run the live store end to end: PostgreSQL schema with Row Level Security and role-based admin policies (is_admin()), indexes and optimized queries, API routes, storefront and admin panel; 275 verified customer reviews.</li>
+    <li>Integrated checkout and third-party flows: multi-currency checkout (USDT, Zinli, Pago Móvil) with live BCV/USDT rates, order state handling, pg_cron + Web Push; Mercado Libre integration via OAuth 2.0 → webhook → event queue in PostgreSQL → worker → API, with two-way stock sync, rollback on failed sales and prices recalculated 3×/day; backup catalog and WhatsApp fallback if Supabase is down.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">RealtimeVoiceAssistant — Rust (Tokio) · Python · Gemini Live</p>
+  <p>Real-time conversational voice assistant with streaming transcription and speech synthesis on an async Rust runtime.</p>
+</div>
+<div class="job">
+  <p class="job-title">extract_rif — FastAPI · PaddleOCR · Docker</p>
+  <p>HTTP microservice that extracts structured data from tax documents (PDF or image) with a dual-engine OCR pipeline.</p>
+</div>
+
+<h2>Education</h2>
+<p><b>B.Sc. in Computer Science</b> — Universidad del Zulia (LUZ-IUTA), Venezuela | Apr 2025</p>
+<p><b>Associate Degree (TSU) in Information Technology</b> — Universidad del Zulia (LUZ-IUTA) | 2018 – 2021</p>
+
+<h2>Languages</h2>
+<p>Spanish (native) · English (B2, professional — five years working daily with a Canada-based team)</p>
+
+</body>
+</html>

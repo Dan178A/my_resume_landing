@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=800" />
+<title>syncshell en</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .win{margin-top:8px;border:1px solid rgba(250,249,247,.16);border-radius:12px;overflow:hidden;background:rgba(17,15,11,.92)}
+  .wbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#8E8576;background:rgba(28,24,17,.9)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .rows{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+  .r{display:flex;justify-content:space-between;font-family:monospace;font-size:21px;color:#BDB4A4;
+    padding:10px 14px;border:1px solid rgba(250,249,247,.12);border-radius:8px;background:rgba(22,19,13,.7)}
+  .r b{color:#CDA860}
+  .pipe{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+  .pipe .chip{font-size:21px}
+  .pipe i{font-style:normal;color:#8E8576}
+  .badge{display:inline-block;margin-top:20px;padding:10px 18px;border-radius:999px;border:1px solid rgba(211,106,118,.5);
+    color:#D36A76;font-family:monospace;font-size:21px;background:rgba(211,106,118,.08)}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<h2 id="h">Atomic update</h2><p class="sub">SHA-256 before touching disk</p>
+<div class="win" id="win">
+  <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>syncshell · updater</div>
+  <div class="rows">
+    <div class="r" id="r1"><span>outbox · 12 eventos · idempotency_key</span><b>UUID ✓</b></div>
+    <div class="r" id="r2"><span>paquete.zip · 8.4 MB</span><b>sha256 ✓</b></div>
+  </div>
+</div>
+<div class="pipe" id="pipe"><span class="chip" id="s0">SHA-256</span><i>→</i><span class="chip" id="s1">zip-slip</span><i>→</i><span class="chip" id="s2">.pending</span><i>→</i><span class="chip" id="s3">swap</span></div>
+<div><span class="badge" id="badge">rollback if the healthcheck fails</span></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#win",{opacity:0,y:20,duration:.55},.55);
+tl.from("#r1",{opacity:0,x:-18,duration:.4},1);
+tl.from("#r2",{opacity:0,x:-18,duration:.4},1.35);
+tl.from("#pipe .chip",{opacity:0,scale:.85,duration:.35,stagger:.22,ease:"back.out(1.6)"},2);
+tl.from("#pipe i",{opacity:0,duration:.2,stagger:.22},2.1);
+tl.from("#badge",{opacity:0,y:10,duration:.4},3.5);
+
+window.__timelines["main"] = tl;
+</script></body></html>

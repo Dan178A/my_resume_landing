@@ -1,9 +1,11 @@
 <script setup lang="ts">
-/* Landing premium: aurora bg, tilt 3D, spotlight, marquee, count-up, i18n */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+/* Landing premium: aurora bg, tilt 3D, spotlight, marquee, i18n */
+import { computed, h, onBeforeUnmount, onMounted, ref, type FunctionalComponent } from 'vue'
 import { useI18n, usePage, rememberLang, pathForLang, type Lang } from '../composables/useI18n'
 import { projectDetails, type Bilingual, type ProjectDetail } from '../composables/projectDetails'
 import { caseStudies } from '../composables/caseStudies'
+import { faqs } from '../composables/structuredData'
+import { ecosystem, ecosystemCopy, githubUrl, ciUrl, reposListUrl } from '../composables/ecosystem'
 import { track } from '../composables/useAnalytics'
 
 const { lang, t } = useI18n()
@@ -12,6 +14,9 @@ const page = usePage()
 const isHome = computed(() => page.value === 'home')
 const homeHref = computed(() => pathForLang(lang.value, 'home'))
 const servicesHref = computed(() => pathForLang(lang.value, 'services'))
+const catalogHref = computed(() => pathForLang(lang.value, 'catalog'))
+/* Una sola fuente de FAQ para el bloque visible y el FAQPage JSON-LD. */
+const faqItems = computed(() => faqs[page.value][lang.value])
 
 /* Cambiar de idioma es navegar a la otra URL: un enlace real que los
    crawlers pueden seguir, y una carga completa con su propio head. */
@@ -27,7 +32,7 @@ interface GitHubRepo {
     html_url: string
 }
 
-type Category = 'cv' | 'ai' | 'web' | 'api'
+type Category = 'cv' | 'ai' | 'web' | 'api' | 'oss'
 
 interface Project {
     name: string
@@ -41,6 +46,14 @@ interface Project {
     /* Prueba de vida: una cifra o hecho ya respaldado en caseStudies.ts o el JSON-LD */
     proof?: { es: string; en: string }
 }
+
+/* Texto con tramos de código entre acentos graves: mono, sin parser de Markdown.
+   Los datos del ecosistema usan `términos` para tablas, funciones y comandos. */
+const Rich: FunctionalComponent<{ text: string }> = props =>
+    props.text.split('`').map((part, i) =>
+        i % 2 === 1 ? h('code', { class: 'code' }, part) : part,
+    )
+Rich.props = ['text']
 
 const githubUsername = 'Dan178A'
 const linkedInUrl = 'https://www.linkedin.com/in/daniel-alejandro-silva-rojas/'
@@ -82,8 +95,13 @@ const convCopy = {
         refs: 'Referencias profesionales disponibles a solicitud.',
         menu: 'Menú',
         where: 'Caracas, Venezuela · 100 % remoto · UTC−4',
-        hire: 'Fácil de contratar: como contratista independiente (W-8BEN) o vía EOR como Deel. No necesitas entidad en Venezuela.',
+        hire: 'Contratación directa B2B: contrato de servicios como profesional independiente (W-8BEN), facturación mensual en USD.',
+        servicesLink: 'Servicios freelance →',
         intro: 'Agendar llamada',
+        automationTag: 'Automatización e IA',
+        automationText: 'n8n · CRM · Odoo · Mercado Libre',
+        automationCta: 'Ver demo interactiva',
+        automationAria: 'Trabajo en automatización e IA con n8n, CRM, Odoo y Mercado Libre. Ver demo interactiva.',
     },
     en: {
         headline: "Software that keeps running when the network doesn't.",
@@ -94,8 +112,13 @@ const convCopy = {
         refs: 'Professional references available on request.',
         menu: 'Menu',
         where: 'Caracas, Venezuela · 100% remote · UTC−4',
-        hire: 'Easy to hire: as an independent contractor (W-8BEN) or through an EOR such as Deel. No local entity needed.',
+        hire: 'Direct B2B contracting: independent services agreement (W-8BEN), invoiced monthly in USD.',
+        servicesLink: 'Freelance services →',
         intro: 'Book an intro call',
+        automationTag: 'Automation & AI',
+        automationText: 'n8n · CRM · Odoo · Mercado Libre',
+        automationCta: 'See interactive demo',
+        automationAria: 'I work on automation and AI with n8n, CRM, Odoo and Mercado Libre. See interactive demo.',
     },
 }
 const conv = computed(() => convCopy[lang.value])
@@ -196,39 +219,11 @@ const cvProfiles = computed(() => ([
     { id: 'backend' as const, label: t.value.hero.cvBackend },
 ]))
 
-/* Caso destacado: DropAudio CCS */
-const dropUrl = 'https://dropaudioccs.com'
-const dropDemoUrl = 'https://dropaudioccs.com/asesorate'
-const dropBoardUrl = '/dropaudioccs-portafolio'
-const flagStack = ['Nuxt 3', 'Vue 3 · SSR', 'Supabase', 'PostgreSQL · RLS', 'Vercel', 'Web Push', 'Tailwind']
-const flagMetricDefs = [{ n: 102, suffix: '+' }, { n: 19, suffix: '' }, { n: 6, suffix: '' }]
-const flagIcons = ['fa-solid fa-wand-magic-sparkles', 'fa-solid fa-code-compare', 'fa-solid fa-wallet', 'fa-solid fa-gauge-high']
-const flagMetrics = computed(() => flagMetricDefs.map((d, i) => ({ ...d, label: t.value.flagship.metrics[i] })))
-const flagFeatures = computed(() => t.value.flagship.features.map((f, i) => ({ icon: flagIcons[i], ...f })))
-const flagValues = ref(flagMetricDefs.map(m => m.n))
-let flagAnimated = false
-const animateFlagStats = () => {
-    if (flagAnimated) return
-    flagAnimated = true
-    if (reducedMotion) { flagValues.value = flagMetricDefs.map(m => m.n); return }
-    flagValues.value = flagMetricDefs.map(() => 0)
-    const dur = 1200
-    const start = performance.now()
-    const tick = (now: number) => {
-        const p = Math.min((now - start) / dur, 1)
-        const e = 1 - Math.pow(1 - p, 3)
-        flagValues.value = flagMetricDefs.map(m => Math.round(m.n * e))
-        if (p < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-}
-
-
 /* Casos de estudio: el video solo se reproduce mientras está en pantalla, y con
    movimiento reducido queda el póster. */
 const caseLabels = {
-    es: { title: 'Casos de estudio', subtitle: 'Cuatro sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica' },
-    en: { title: 'Case studies', subtitle: 'Four systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet' },
+    es: { title: 'Casos de estudio', subtitle: 'Once sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica', index: 'Índice de casos' },
+    en: { title: 'Case studies', subtitle: 'Eleven systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet', index: 'Case index' },
 }
 const caseT = computed(() => caseLabels[lang.value])
 const caseVideos = new Set<HTMLVideoElement>()
@@ -246,13 +241,20 @@ const openCaseDetail = (name?: string) => {
    en pantallas sin hover al entrar en pantalla; con movimiento reducido, póster. */
 const cardVideoSlug: Record<string, string> = {
     'DropAudio CCS': 'dropaudio',
-    System_Stabilitation_Interpolation: 'mesh',
+    System_Stabilization_Interpolation: 'mesh',
     FlowNet_Video_Stabilization: 'flownet',
     /* Camara_OCR_Python: 'monitoring', — oculto: el video muestra detalles del sistema del cliente */
     'dropaudio-reel-studio': 'reel-studio',
     RealtimeVoiceAssistant: 'voice',
     extract_rif: 'rif',
     'bolsa-valores-caracas-api': 'bolsa',
+    kipugrid: 'kipugrid',
+    foliopress: 'foliopress',
+    bridgemind: 'bridgemind',
+    syncshell: 'syncshell',
+    pinlens: 'pinlens',
+    meshpulse: 'meshpulse',
+    cloakreel: 'cloakreel',
 }
 
 const cardMedia = (name: string): { src: Bilingual; poster: Bilingual } | undefined => {
@@ -297,6 +299,19 @@ const onCardVideoLeave = (e: MouseEvent) => {
 }
 
 /* Proyectos curados: metadata local bilingüe, enriquecida con la API de GitHub */
+/* Los siete sistemas open source entran al catálogo con categoría propia; la
+   sección "ecosistema" y las fichas del modal leen de la misma fuente. */
+const ossProjects: Project[] = ecosystem.map(e => ({
+    name: e.repo,
+    title: e.name,
+    category: 'oss',
+    icon: e.icon,
+    tech: e.stack.slice(0, 3).join(' · '),
+    url: `${githubUrl(e.repo)}`,
+    desc: e.summary,
+    proof: e.proof,
+}))
+
 const projects: Project[] = [
     {
         name: 'DropAudio CCS', category: 'web', icon: 'fa-solid fa-headphones', tech: 'Nuxt 3 · Supabase',
@@ -306,12 +321,12 @@ const projects: Project[] = [
             en: 'Complete e-commerce in production with an admin panel: catalog, multi-currency checkout, audio recommender and real-time deliveries.',
         },
         proof: {
-            es: '120+ reseñas verificadas · pagos en tres monedas',
-            en: '120+ verified reviews · checkout in three currencies',
+            es: '275 reseñas verificadas · pagos en tres monedas',
+            en: '275 verified reviews · checkout in three currencies',
         },
     },
     {
-        name: 'System_Stabilitation_Interpolation', title: 'System Stabilization Interpolation', category: 'cv', icon: 'fa-solid fa-video', tech: 'Python · OpenCV',
+        name: 'System_Stabilization_Interpolation', title: 'System Stabilization Interpolation', category: 'cv', icon: 'fa-solid fa-video', tech: 'Python · OpenCV',
         desc: {
             es: 'Sistema de estabilización de video para dispositivos móviles usando mallas de movimiento e interpolación — tesis de grado.',
             en: 'Video stabilization system for mobile devices using motion meshes and interpolation — undergraduate thesis.',
@@ -347,8 +362,8 @@ const projects: Project[] = [
         name: 'dropaudio-reel-studio', category: 'ai', icon: 'fa-solid fa-film', tech: 'Python · IA local',
         featured: true,
         desc: {
-            es: 'App de escritorio que convierte el material grabado en el teléfono en un borrador de reel listo en CapCut: transcribe, puntúa cada toma, escribe el guion y arma el proyecto. De ~2 h de edición manual a ~15 min.',
-            en: 'Desktop app that turns phone footage into a finished CapCut reel draft: transcribes, scores every take, writes the script and assembles the project. From ~2 h of manual editing to ~15 min.',
+            es: 'App de escritorio que convierte el material grabado en el teléfono en un borrador de reel listo en CapCut: transcribe, puntúa cada toma, escribe el guion y arma el proyecto. De unas 2 horas de edición manual a unos 15 minutos.',
+            en: 'Desktop app that turns phone footage into a finished CapCut reel draft: transcribes, scores every take, writes the script and assembles the project. From about 2 hours of manual editing to about 15 minutes.',
         },
         proof: {
             es: 'Todo local: el material nunca sale de tu equipo',
@@ -388,6 +403,7 @@ const projects: Project[] = [
             en: 'GET /acciones · GET /acciones/{simbolo}',
         },
     },
+    ...ossProjects,
 ]
 
 const categories: { id: Category | 'all'; color: string }[] = [
@@ -396,6 +412,7 @@ const categories: { id: Category | 'all'; color: string }[] = [
     { id: 'ai', color: 'var(--cat-ai)' },
     { id: 'web', color: 'var(--cat-web)' },
     { id: 'api', color: 'var(--cat-api)' },
+    { id: 'oss', color: 'var(--cat-oss)' },
 ]
 
 const categoryLabel = (id: Category | 'all'): string => {
@@ -424,16 +441,23 @@ const repoTag = (p: Project): string => apiRepos.value.get(p.name)?.language ?? 
    el fetch de enriquecimiento, que solo corre en el cliente. */
 const knownPublicRepos = new Set([
     'dropaudio-reel-studio',
-    'System_Stabilitation_Interpolation',
+    'System_Stabilization_Interpolation',
     'FlowNet_Video_Stabilization',
     'RealtimeVoiceAssistant',
     'extract_rif',
 ])
+/* Los siete repositorios del ecosistema son públicos: sin esto la grilla los
+   mostraría como "Privado" durante el prerender, antes de resolver el fetch. */
+for (const ecoItem of ecosystem) knownPublicRepos.add(ecoItem.repo)
+
+/* Fichas técnicas: las curadas a mano y las del ecosistema, en un solo mapa. */
+const allDetails: Record<string, ProjectDetail> = { ...projectDetails }
+for (const ecoItem of ecosystem) allDetails[ecoItem.repo] = ecoItem.detail
 
 /* Visibilidad del repo: override manual, público conocido, o público si la API de GitHub lo devuelve */
 type Vis = 'public' | 'private' | 'live'
 const visOf = (p: Project): Vis => {
-    const ov = projectDetails[p.name]?.visibility
+    const ov = allDetails[p.name]?.visibility
     if (ov) return ov
     return (knownPublicRepos.has(p.name) || apiRepos.value.has(p.name)) ? 'public' : 'private'
 }
@@ -448,7 +472,7 @@ const activeProject = ref<Project | null>(null)
 const activeDetail = computed<ProjectDetail | null>(() => {
     const p = activeProject.value
     if (!p) return null
-    const rich = projectDetails[p.name]
+    const rich = allDetails[p.name]
     if (rich) return rich
     return {
         whatThis: { es: p.desc.es, en: p.desc.en },
@@ -456,7 +480,7 @@ const activeDetail = computed<ProjectDetail | null>(() => {
         oneLiner: { es: p.desc.es, en: p.desc.en },
     }
 })
-const hasRichDetail = (p: Project): boolean => projectDetails[p.name] !== undefined
+const hasRichDetail = (p: Project): boolean => allDetails[p.name] !== undefined
 const openDetail = (p: Project) => {
     activeProject.value = p
     document.body.style.overflow = 'hidden'
@@ -466,6 +490,16 @@ const closeDetail = () => {
     document.body.style.overflow = ''
 }
 
+/* Ecosistema open source: tarjetas propias con código, CI y ficha técnica. */
+const eco = computed(() => ecosystemCopy[lang.value])
+const ecoCards = computed(() =>
+    ecosystem.map(item => ({ item, project: projects.find(p => p.name === item.repo) })),
+)
+const openEcoDetail = (repo: string) => {
+    const p = projects.find(x => x.name === repo)
+    if (p) openDetail(p)
+}
+
 const specialtyList = computed(() => ([
     { id: 'cv' as const, icon: 'fa-solid fa-video', count: '10+', ...t.value.specialties.cv },
     { id: 'ai' as const, icon: 'fa-solid fa-brain', count: '6+', ...t.value.specialties.ai },
@@ -473,34 +507,14 @@ const specialtyList = computed(() => ([
     { id: 'api' as const, icon: 'fa-solid fa-server', count: '8+', ...t.value.specialties.api },
 ]))
 
-/* Stats con count-up */
+/* Stats: cifras fijas renderizadas también en el HTML del servidor. Sin count-up:
+   un crawler que ejecuta JS no debe capturar valores intermedios (1+, 1, 1K+). */
 const statDefs = computed(() => ([
     { n: 5, suffix: '+', label: t.value.stats.years },
     { n: 4, suffix: '', label: t.value.stats.systems },
     { n: 3, suffix: 'K+', label: t.value.stats.commits },
     { n: 100, suffix: '%', label: t.value.stats.remote },
 ]))
-const statValues = ref(statDefs.value.map(s => s.n))
-let statsAnimated = false
-
-const animateStats = () => {
-    if (statsAnimated) return
-    statsAnimated = true
-    if (reducedMotion) {
-        statValues.value = statDefs.value.map(s => s.n)
-        return
-    }
-    statValues.value = statDefs.value.map(() => 0)
-    const duration = 1200
-    const start = performance.now()
-    const tick = (now: number) => {
-        const p = Math.min((now - start) / duration, 1)
-        const eased = 1 - Math.pow(1 - p, 3)
-        statValues.value = statDefs.value.map(s => Math.round(s.n * eased))
-        if (p < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-}
 
 /* Palabra rotativa del hero */
 const wordIndex = ref(0)
@@ -540,7 +554,7 @@ const tickClock = () => {
 }
 
 /* Nombre de archivo retro por proyecto */
-const fileExt: Record<Category, string> = { cv: '.py', ai: '.exe', web: '.vue', api: '.sh' }
+const fileExt: Record<Category, string> = { cv: '.py', ai: '.exe', web: '.vue', api: '.sh', oss: '.ts' }
 const displayName = (p: Project): string => p.title ?? p.name.replace(/[_-]/g, ' ')
 
 const fileName = (p: Project): string =>
@@ -597,9 +611,12 @@ const onTiltLeave = (e: MouseEvent) => {
 }
 
 onMounted(async () => {
-    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
+    hoverCapable = window.matchMedia?.('(hover: hover) and (pointer: fine)')?.matches ?? true
     window.addEventListener('keydown', onKeydown)
+
+    /* jsdom (tests) no trae IntersectionObserver: sin él no hay nada que observar */
+    if (typeof IntersectionObserver === 'undefined') return
 
     /* Reveal on scroll */
     observer = new IntersectionObserver(
@@ -607,8 +624,6 @@ onMounted(async () => {
             for (const entry of entries) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible')
-                    if ((entry.target as HTMLElement).dataset.stats !== undefined) animateStats()
-                    if ((entry.target as HTMLElement).dataset.flagstats !== undefined) animateFlagStats()
                     observer?.unobserve(entry.target)
                 }
             }
@@ -671,18 +686,20 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- NAV -->
-    <nav class="nav" :class="{ 'nav--open': navOpen }" aria-label="Principal">
+    <nav class="nav" :class="{ 'nav--open': navOpen }" :aria-label="t.labels.primaryNav">
       <a :href="isHome ? '#hero' : homeHref" class="nav__brand">Daniel Silva<span class="nav__brand-dot" aria-hidden="true">.</span></a>
       <div id="nav-links" class="nav__links" @click="navOpen = false">
         <template v-if="isHome">
           <a href="#cases">{{ caseT.title }}</a>
           <a href="#experience">{{ t.nav.experience }}</a>
           <a href="#projects">{{ t.nav.projects }}</a>
+          <a href="#ecosystem">{{ eco.footerLink }}</a>
           <a href="#contact">{{ t.nav.contact }}</a>
         </template>
         <template v-else>
           <a href="#services">{{ t.nav.services }}</a>
           <a href="#cases">{{ caseT.title }}</a>
+          <a :href="`${homeHref}#ecosystem`">{{ eco.footerLink }}</a>
           <a href="#contact">{{ t.nav.contact }}</a>
           <a :href="homeHref">{{ t.nav.home }}</a>
         </template>
@@ -715,7 +732,7 @@ onBeforeUnmount(() => {
       <div class="hero__inner">
         <div class="hero__id">
           <span class="hero__photo">
-            <img :src="avatarSrc" alt="Daniel Silva, ingeniero de software" class="hero__avatar" width="112" height="112" fetchpriority="high" />
+            <img :src="avatarSrc" :alt="t.labels.avatarAlt" class="hero__avatar" width="112" height="112" fetchpriority="high" />
           </span>
           <div class="hero__meta">
             <span class="hero__badge">
@@ -726,11 +743,28 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
+        <a
+          v-if="isHome"
+          class="hero__automation reveal"
+          href="/automatizacion-reformas/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="automation_demo_click"
+          :aria-label="conv.automationAria"
+        >
+          <span class="hero__automation-tag">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i> {{ conv.automationTag }}
+          </span>
+          <span class="hero__automation-text">{{ conv.automationText }}</span>
+          <span class="hero__automation-cta">{{ conv.automationCta }} →</span>
+        </a>
+
         <h1 id="hero-title" class="hero__h1">
           <span class="hero__name">Daniel Silva</span>
+          <span v-if="!isHome" class="hero__role">{{ t.hero.h1Role }}</span>
           <span class="hero__headline">{{ conv.headline }}</span>
         </h1>
-        <p class="hero__role">{{ isHome ? t.hero.role : t.hero.roleFreelance }}</p>
+        <p v-if="isHome" class="hero__role">{{ t.hero.role }}</p>
         <p class="hero__tagline">{{ t.hero.tagline }}</p>
 
         <div v-if="isHome" class="hero__actions">
@@ -749,11 +783,16 @@ onBeforeUnmount(() => {
           <a href="#services" class="btn btn--outline">{{ t.nav.services }}</a>
           <a href="#cases" class="btn btn--ghost">{{ conv.seeCases }}</a>
         </div>
-        <p class="hero__note">{{ isHome ? conv.hire : conv.free }}</p>
+        <p class="hero__note">
+          {{ isHome ? conv.hire : conv.free }}
+          <template v-if="isHome">
+            <a :href="servicesHref" data-track="services_click">{{ conv.servicesLink }}</a>
+          </template>
+        </p>
 
-        <ul class="hero__proof reveal" data-stats :aria-label="lang === 'es' ? 'Trayectoria' : 'Track record'">
-          <li v-for="(s, i) in statDefs" :key="s.label">
-            <span class="hero__proof-value">{{ statValues[i] }}{{ s.suffix }}</span>
+        <ul class="hero__proof reveal" :aria-label="t.labels.trackRecord">
+          <li v-for="s in statDefs" :key="s.label">
+            <span class="hero__proof-value">{{ s.n }}{{ s.suffix }}</span>
             <span class="hero__proof-label">{{ s.label }}</span>
           </li>
         </ul>
@@ -781,6 +820,21 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <!-- SOBRE MÍ -->
+    <section v-if="isHome" id="about" class="section" aria-labelledby="about-title">
+      <div class="section-header reveal">
+        <h2 id="about-title">{{ t.about.title }}</h2>
+        <p class="section-subtitle">{{ t.about.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="about__body reveal">
+        <p v-for="(para, idx) in t.about.paragraphs" :key="idx" class="about__p">{{ para }}</p>
+        <p class="about__cta">
+          <a :href="servicesHref" data-track="services_click" class="btn btn--outline">{{ conv.servicesLink }}</a>
+        </p>
+      </div>
+    </section>
+
     <!-- CASOS DE ESTUDIO -->
     <section id="cases" class="section" aria-labelledby="cases-title">
       <div class="section-header reveal">
@@ -789,33 +843,41 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
+      <nav class="case-index reveal" :aria-label="caseT.index">
+        <a v-for="(c, i) in caseStudies" :key="c.id" :href="`#case-${c.id}`" class="case-index__item">
+          <span class="case-index__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="case-index__name">{{ c.title[lang] }}</span>
+        </a>
+      </nav>
+
       <article
         v-for="(c, i) in caseStudies" :key="c.id" :id="`case-${c.id}`"
         class="case reveal" :class="{ 'case--flip': i % 2 === 1 }" :data-cat="c.cat"
         :aria-labelledby="`case-${c.id}-title`"
       >
         <div class="case__text">
+          <p class="case__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }} <span>/ {{ String(caseStudies.length).padStart(2, '0') }}</span></p>
           <p class="case__kind"><span class="tag-dot" aria-hidden="true"></span>{{ c.kind[lang] }}</p>
           <h3 :id="`case-${c.id}-title`" class="case__title">{{ c.title[lang] }}</h3>
 
           <p class="case__outcome">
-            <span v-if="c.outcome.from" class="case__from">{{ c.outcome.from }}</span>
+            <span v-if="c.outcome.from" class="case__from">{{ typeof c.outcome.from === 'string' ? c.outcome.from : c.outcome.from[lang] }}</span>
             <span v-if="c.outcome.from" class="case__arrow" aria-hidden="true"></span>
             <span class="case__to">{{ typeof c.outcome.to === 'string' ? c.outcome.to : c.outcome.to[lang] }}</span>
             <span class="case__outcome-label">{{ c.outcome.label[lang] }}</span>
           </p>
 
           <dl class="case__story">
-            <div><dt>{{ caseT.problem }}</dt><dd>{{ c.problem[lang] }}</dd></div>
-            <div><dt>{{ caseT.built }}</dt><dd>{{ c.built[lang] }}</dd></div>
-            <div><dt>{{ caseT.result }}</dt><dd>{{ c.result[lang] }}</dd></div>
+            <div><dt>{{ caseT.problem }}</dt><dd><Rich :text="c.problem[lang]" /></dd></div>
+            <div><dt>{{ caseT.built }}</dt><dd><Rich :text="c.built[lang]" /></dd></div>
+            <div><dt>{{ caseT.result }}</dt><dd><Rich :text="c.result[lang]" /></dd></div>
           </dl>
 
           <ul class="case__facts">
-            <li v-for="f in c.facts" :key="f.en"><i class="fa-solid fa-check" aria-hidden="true"></i>{{ f[lang] }}</li>
+            <li v-for="f in c.facts" :key="f.en"><i class="fa-solid fa-check" aria-hidden="true"></i><Rich :text="f[lang]" /></li>
           </ul>
 
-          <ul class="case__stack" aria-label="Stack">
+          <ul class="case__stack" :aria-label="t.labels.stack">
             <li v-for="st in c.stack" :key="st">{{ st }}</li>
           </ul>
 
@@ -845,6 +907,7 @@ onBeforeUnmount(() => {
           >
             <source :src="c.media.src[lang]" type="video/mp4" />
           </video>
+          <figcaption :id="`case-${c.id}-caption`" class="case__caption">{{ c.media.caption[lang] }}</figcaption>
         </figure>
       </article>
     </section>
@@ -859,7 +922,7 @@ onBeforeUnmount(() => {
       <div class="svc__grid">
         <article
           v-for="(sv, i) in t.services.items" :key="sv.name"
-          class="svc-card reveal" :class="{ 'svc-card--featured': i === 2 }"
+          class="svc-card reveal" :class="{ 'svc-card--featured': sv.featured }"
           :style="{ '--reveal-delay': `${i * 80}ms` }"
         >
           <h3 class="svc-card__name">{{ sv.name }}</h3>
@@ -874,13 +937,44 @@ onBeforeUnmount(() => {
               <i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ pt }}</span>
             </li>
           </ul>
-          <button type="button" class="btn svc-card__cta" :class="i === 2 ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
+          <button type="button" class="btn svc-card__cta" :class="sv.featured ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
             {{ t.services.cta }}
           </button>
         </article>
       </div>
 
       <p class="svc__rate reveal">{{ t.services.rate }}</p>
+
+      <div class="promo-catalog reveal">
+        <div class="promo-catalog__text">
+          <span class="promo-catalog__eyebrow">{{ t.catalogPromo.eyebrow }}</span>
+          <h3>{{ t.catalogPromo.title }}</h3>
+          <p>{{ t.catalogPromo.desc }}</p>
+        </div>
+        <a :href="catalogHref" class="btn btn--gradient" data-track="catalog_demo_click">
+          <i class="fa-solid fa-store" aria-hidden="true"></i> {{ t.catalogPromo.cta }}
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ (servicios): misma fuente que el FAQPage JSON-LD -->
+    <section v-if="!isHome" id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-header reveal">
+        <h2 id="faq-title">{{ t.faq.title }}</h2>
+        <p class="section-subtitle">{{ t.faq.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        <article v-for="qa in faqItems" :key="qa[0]" class="faq__item reveal">
+          <h3 class="faq__q">{{ qa[0] }}</h3>
+          <p class="faq__a">{{ qa[1] }}</p>
+        </article>
+      </div>
+      <div class="faq__cta reveal">
+        <a :href="bookingHref" data-track="book_call" class="btn btn--gradient" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ conv.book }}
+        </a>
+      </div>
     </section>
 
     <!-- SISTEMAS EN PRODUCCIÓN -->
@@ -908,7 +1002,7 @@ onBeforeUnmount(() => {
             <span class="sys-card__role"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> {{ sy.role }}</span>
             <p class="sys-card__pitch">{{ sy.pitch }}</p>
 
-            <ul class="sys-card__metrics" aria-label="Métricas">
+            <ul class="sys-card__metrics" :aria-label="t.labels.metrics">
               <li v-for="m in sy.metrics" :key="m">{{ m }}</li>
             </ul>
 
@@ -919,7 +1013,7 @@ onBeforeUnmount(() => {
             </ul>
           </div>
 
-          <div class="sys-card__stack" aria-label="Stack">
+          <div class="sys-card__stack" :aria-label="t.labels.stack">
             <span v-for="st in sy.stack" :key="st" class="sys-card__tag">{{ st }}</span>
           </div>
         </article>
@@ -970,7 +1064,7 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
-      <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+      <div class="filters reveal" role="group" :aria-label="t.labels.projectFilters">
         <button
           v-for="c in categories" :key="c.id"
           class="filters__chip" :class="{ 'filters__chip--active': activeFilter === c.id }"
@@ -1020,7 +1114,7 @@ onBeforeUnmount(() => {
                 <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
               </a>
             </div>
-            <p class="project-card__description">{{ item.p.desc[lang] || t.projects.fallback }}</p>
+            <p class="project-card__description"><Rich :text="item.p.desc[lang] || t.projects.fallback" /></p>
             <p v-if="item.p.proof" class="project-card__proof">
               <i class="fa-solid fa-check" aria-hidden="true"></i>
               <span>{{ item.p.proof[lang] }}</span>
@@ -1035,6 +1129,93 @@ onBeforeUnmount(() => {
           </div>
         </article>
       </TransitionGroup>
+    </section>
+
+    <!-- ECOSISTEMA OPEN SOURCE -->
+    <section v-if="isHome" id="ecosystem" class="section" aria-labelledby="ecosystem-title">
+      <div class="section-header eco__head reveal">
+        <h2 id="ecosystem-title">{{ eco.title }}</h2>
+        <p class="section-subtitle">{{ eco.subtitle }}</p>
+        <p class="eco__lead">{{ eco.lead }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+
+      <ul class="eco__stats reveal" :aria-label="eco.statsLabel">
+        <li v-for="s in eco.stats" :key="s.label"><strong>{{ s.value }}</strong> {{ s.label }}</li>
+      </ul>
+
+      <figure class="eco__media reveal">
+        <div class="win-bar">
+          <span class="win-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-bar__file">ecosistema.{{ lang }}.mp4</span>
+          <span class="project-card__vis" data-vis="public"><i class="fa-solid fa-check" aria-hidden="true"></i> CI</span>
+        </div>
+        <video
+          :ref="registerCaseVideo" class="eco__video"
+          :key="`ecosistema-${lang}`" muted loop playsinline preload="none" :poster="`/cases/ecosistema.${lang}.jpg`"
+          :aria-label="eco.videoAlt" width="1280" height="720"
+        >
+          <source :src="`/cases/ecosistema.${lang}.mp4`" type="video/mp4" />
+        </video>
+        <figcaption class="eco__caption">{{ eco.videoCaption }}</figcaption>
+      </figure>
+
+      <div class="projects__grid eco__grid">
+        <article
+          v-for="(card, i) in ecoCards" :key="card.item.repo"
+          class="project-card project-card--clickable eco-card reveal"
+          :style="{ '--reveal-delay': `${(i % 2) * 80}ms` }"
+          data-testid="eco-card"
+          role="button" tabindex="0"
+          :aria-label="`${eco.detail}: ${card.item.name}`"
+          @mousemove="onCardMove"
+          @click="openEcoDetail(card.item.repo)"
+          @keydown.enter.prevent="openEcoDetail(card.item.repo)"
+          @keydown.space.prevent="openEcoDetail(card.item.repo)"
+        >
+          <div class="win-bar">
+            <span class="win-bar__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-bar__file">ecosystem/{{ String(i + 1).padStart(2, '0') }}-{{ card.item.repo }}.md</span>
+            <span class="project-card__vis" data-vis="public"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> CI</span>
+          </div>
+          <div class="project-card__content">
+            <div class="project-card__header">
+              <h3>{{ card.item.name }}</h3>
+              <span class="eco-card__index" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+            </div>
+            <p class="eco-card__tagline">{{ card.item.tagline[lang] }}</p>
+            <p class="project-card__description"><Rich :text="card.item.summary[lang]" /></p>
+            <ul class="eco-card__highlights">
+              <li v-for="hl in card.item.highlights" :key="hl.es"><Rich :text="hl[lang]" /></li>
+            </ul>
+            <ul class="eco-card__tags" :aria-label="`${t.labels.stack}: ${card.item.name}`">
+              <li v-for="st in card.item.stack" :key="st">{{ st }}</li>
+            </ul>
+            <p class="project-card__proof">
+              <i class="fa-solid fa-flask" aria-hidden="true"></i>
+              <span>{{ eco.testsLabel }}: {{ card.item.tests }}</span>
+            </p>
+            <div class="project-card__footer">
+              <span class="project-card__more">{{ eco.detail }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              <span class="eco-card__links">
+                <a class="eco-card__link" :href="githubUrl(card.item.repo)" target="_blank" rel="noopener noreferrer"
+                   :aria-label="`${eco.code}: ${card.item.name}`" @click.stop>
+                  {{ eco.code }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <a class="eco-card__link" :href="ciUrl(card.item.repo)" target="_blank" rel="noopener noreferrer"
+                   :aria-label="`${eco.ci}: ${card.item.name}`" @click.stop>
+                  {{ eco.ci }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="eco__note reveal">
+        {{ eco.note }}
+        <a class="eco__all" :href="reposListUrl" target="_blank" rel="noopener noreferrer">{{ eco.all }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </p>
     </section>
 
     <!-- EDUCATION & CERTIFICATIONS -->
@@ -1057,6 +1238,7 @@ onBeforeUnmount(() => {
                 <span class="edu-list__main">{{ d.title }}</span>
                 <span class="edu-list__sub">{{ d.school }}</span>
                 <span class="edu-list__meta">{{ d.period }}</span>
+                <span v-if="d.note" class="edu-list__note">{{ d.note }}</span>
               </li>
             </ul>
             <h3 class="edu-card__title edu-card__title--lang"><i class="fa-solid fa-language" aria-hidden="true"></i> {{ t.education.langTitle }}</h3>
@@ -1089,7 +1271,7 @@ onBeforeUnmount(() => {
         <div class="header-decoration" aria-hidden="true"></div>
       </div>
 
-      <div class="marquee reveal" aria-label="Tecnologías">
+      <div class="marquee reveal" :aria-label="t.labels.tech">
         <div class="marquee__track">
           <span v-for="(item, idx) in [...marqueeTop, ...marqueeTop]" :key="idx" class="marquee__chip">
             <i :class="item.icon" aria-hidden="true"></i> {{ item.name }}
@@ -1102,6 +1284,26 @@ onBeforeUnmount(() => {
             <i :class="item.icon" aria-hidden="true"></i> {{ item.name }}
           </span>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ (perfil): misma fuente que el FAQPage JSON-LD -->
+    <section v-if="isHome" id="faq" class="section" aria-labelledby="faq-title">
+      <div class="section-header reveal">
+        <h2 id="faq-title">{{ t.faq.title }}</h2>
+        <p class="section-subtitle">{{ t.faq.subtitle }}</p>
+        <div class="header-decoration" aria-hidden="true"></div>
+      </div>
+      <div class="faq__list">
+        <article v-for="qa in faqItems" :key="qa[0]" class="faq__item reveal">
+          <h3 class="faq__q">{{ qa[0] }}</h3>
+          <p class="faq__a">{{ qa[1] }}</p>
+        </article>
+      </div>
+      <div class="faq__cta reveal">
+        <a :href="bookingHref" data-track="book_call" class="btn btn--gradient" target="_blank" rel="noopener noreferrer">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ conv.book }}
+        </a>
       </div>
     </section>
 
@@ -1230,7 +1432,10 @@ onBeforeUnmount(() => {
 
     <footer class="footer">
       <p>© {{ new Date().getFullYear() }} · {{ t.footer }}</p>
-      <p><a :href="isHome ? servicesHref : homeHref">{{ isHome ? t.nav.freelance : t.nav.home }}</a></p>
+      <p>
+        <a :href="isHome ? servicesHref : homeHref" :data-track="isHome ? 'services_click' : 'home_click'">{{ isHome ? t.nav.freelance : t.nav.home }}</a>
+        · <a :href="catalogHref" data-track="catalog_demo_click">{{ t.nav.catalog }}</a>
+      </p>
     </footer>
 
     <!-- VISOR DE CV -->
@@ -1308,7 +1513,7 @@ onBeforeUnmount(() => {
 
               <section class="detail-block">
                 <h4>{{ t.detail.whatThis }}</h4>
-                <p>{{ activeDetail.whatThis[lang] }}</p>
+                <p><Rich :text="activeDetail.whatThis[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.stack" class="detail-block">
@@ -1327,19 +1532,19 @@ onBeforeUnmount(() => {
 
               <section v-if="activeDetail.howItFits" class="detail-block">
                 <h4>{{ t.detail.howItFits }}</h4>
-                <p>{{ activeDetail.howItFits[lang] }}</p>
+                <p><Rich :text="activeDetail.howItFits[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.practice" class="detail-block">
                 <h4>{{ t.detail.practice }}</h4>
-                <p>{{ activeDetail.practice[lang] }}</p>
+                <p><Rich :text="activeDetail.practice[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.components && activeDetail.components.length" class="detail-block">
                 <h4>{{ t.detail.components }}</h4>
                 <ul class="detail-list">
                   <li v-for="c in activeDetail.components" :key="c.name">
-                    <code>{{ c.name }}</code> — {{ c.desc[lang] }}
+                    <code>{{ c.name }}</code> — <Rich :text="c.desc[lang]" />
                   </li>
                 </ul>
               </section>
@@ -1358,7 +1563,7 @@ onBeforeUnmount(() => {
 
               <section class="detail-block detail-block--oneliner">
                 <h4>{{ t.detail.oneLiner }}</h4>
-                <p>{{ activeDetail.oneLiner[lang] }}</p>
+                <p><Rich :text="activeDetail.oneLiner[lang]" /></p>
               </section>
 
               <section v-if="activeDetail.ask && activeDetail.ask.length" class="detail-block">
@@ -1572,6 +1777,54 @@ onBeforeUnmount(() => {
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(ellipse 58% 52% at 50% 46%, rgba(var(--bg-rgb), 0.72), transparent 72%);
+}
+
+/* Franja de automatización: al principio de la portada para que se vea antes del titular */
+.hero__automation {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.14), rgba(var(--raised-rgb), 0.7));
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.hero__automation:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.hero__automation-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__automation-text {
+  font-weight: 600;
+}
+
+.hero__automation-cta {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .hero__badge {
@@ -2589,177 +2842,6 @@ onBeforeUnmount(() => {
   .cv-overlay { padding: 0; }
   .cv-panel { width: 100%; height: 100dvh; border-radius: 0; }
   .cv-panel__btn-label { display: none; }
-}
-
-/* ===== FLAGSHIP CASE STUDY ===== */
-.flagship {
-  position: relative;
-  background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-2), var(--glow-web);
-}
-
-/* Borde cónico animado permanente (sutil) */
-.flagship::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--card-radius);
-  padding: 1.5px;
-  background: var(--grad-border);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: border-spin 6s linear infinite;
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-/* Spotlight que sigue el cursor */
-.flagship::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.09), transparent 60%);
-  opacity: 0;
-  transition: opacity var(--duration-base) ease;
-  pointer-events: none;
-  z-index: 0;
-}
-.flagship:hover::before { opacity: 1; }
-
-.flagship__live {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.flagship__body {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-6);
-}
-
-.flagship__role {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--amber-400);
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid rgba(var(--copper-rgb), 0.3);
-  border-radius: var(--radius-full);
-  background: rgba(var(--copper-rgb), 0.08);
-}
-
-.flagship__pitch {
-  margin-top: var(--space-4);
-  color: var(--color-text);
-  font-size: var(--text-md);
-  line-height: 1.7;
-  max-width: 48ch;
-}
-
-.flagship__actions {
-  margin-top: var(--space-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.flagship__metrics {
-  margin-top: var(--space-8);
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-4);
-}
-.flagship__metrics li { display: flex; flex-direction: column; gap: 2px; }
-.flagship__metric-val {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: 800;
-  line-height: 1;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.flagship__metric-label { font-size: var(--text-xs); color: var(--color-text-muted); }
-
-.flagship__features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-3);
-  align-content: start;
-}
-.flagship__feature {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  padding: var(--space-4);
-  background: var(--chip-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: border-color var(--duration-base) ease, transform var(--duration-base) var(--ease-smooth);
-}
-.flagship__feature:hover { border-color: var(--color-border-strong); transform: translateY(-3px); }
-.flagship__feature-ic {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-md);
-  color: var(--color-accent);
-  background: rgba(var(--accent-rgb), 0.1);
-  border: 1px solid var(--color-border-strong);
-  font-size: 1rem;
-}
-.flagship__feature-txt h3 { font-size: var(--text-base); color: var(--color-text); margin: 0 0 2px; }
-.flagship__feature-txt p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0; }
-
-.flagship__stack {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6) var(--space-6);
-  border-top: 1px solid var(--color-border);
-}
-.flagship__tag {
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  padding: var(--space-1) var(--space-3);
-  background: rgba(var(--raised-rgb), 0.6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-}
-
-@media (min-width: 900px) {
-  .flagship__body { grid-template-columns: 1.05fr 1fr; align-items: start; }
-}
-@media (max-width: 460px) {
-  .flagship__metrics { grid-template-columns: 1fr 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flagship::after { animation: none; }
 }
 
 /* ===== PROJECT CARD: visibilidad + hint de detalle ===== */
@@ -4026,4 +4108,97 @@ onBeforeUnmount(() => {
   .svc__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
   .svc-card { padding: var(--space-6) var(--space-5, 1.25rem); }
 }
+/* ===== ECOSISTEMA OPEN SOURCE ===== */
+.eco__head { margin-bottom: var(--space-8); }
+.eco__lead { max-width: 78ch; margin: 0 auto; color: var(--color-text-muted); font-size: var(--text-base); line-height: 1.75; }
+.eco__stats {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-8);
+  font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ivory-600);
+}
+.eco__stats li { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.eco__stats strong {
+  font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700;
+  color: var(--color-accent); letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.eco__media {
+  margin: 0 0 var(--space-8); border: var(--card-border); border-radius: var(--card-radius);
+  overflow: hidden; background: var(--blue-900); box-shadow: var(--shadow-2);
+}
+.eco__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--blue-900); }
+.eco__caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--ivory-600); }
+.eco__grid { margin-top: 0; }
+.eco-card { cursor: pointer; }
+.project-card[data-cat='oss']:hover { box-shadow: var(--shadow-3), var(--glow-web); }
+.eco-card .project-card__content { gap: var(--space-3); }
+.eco-card__index { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-accent); opacity: 0.75; }
+.eco-card__tagline { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-accent); }
+.eco-card__highlights { display: grid; gap: var(--space-2); font-size: var(--text-base); color: var(--color-text-muted); }
+.eco-card__highlights li { position: relative; padding-left: var(--space-4); }
+.eco-card__highlights li::before { content: '›'; position: absolute; left: 0; color: var(--color-accent); }
+.eco-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.eco-card__tags li {
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ivory-600);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  padding: 2px var(--space-2); background: rgba(var(--raised-rgb), 0.4);
+}
+.eco-card .project-card__footer { flex-wrap: wrap; gap: var(--space-2); }
+.eco-card__links { display: inline-flex; gap: var(--space-4); font-size: var(--text-sm); }
+.eco-card__link {
+  display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px;
+  color: var(--color-text-muted); text-decoration: none; transition: color var(--duration-fast) ease;
+}
+.eco-card__link:hover { color: var(--color-accent); }
+.eco__note { margin-top: var(--space-8); text-align: center; font-size: var(--text-sm); color: var(--ivory-600); }
+.eco__all { color: var(--color-accent); text-decoration: none; margin-left: var(--space-2); white-space: nowrap; }
+.eco__all:hover { text-decoration: underline; }
+.code {
+  font-family: var(--font-mono); font-size: 0.92em; color: var(--color-text);
+  background: rgba(var(--accent-rgb), 0.08); border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); padding: 0 4px;
+}
+/* ===== Índice de casos y numeración ===== */
+.case-index {
+  display: flex; flex-wrap: wrap; gap: var(--space-2);
+  margin: calc(-1 * var(--space-8)) 0 var(--space-8);
+}
+.case-index__item {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px;
+  padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted);
+  text-decoration: none; transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+.case-index__item:hover, .case-index__item:focus-visible {
+  color: var(--color-accent); border-color: var(--color-border-strong); background: rgba(var(--accent-rgb), 0.06);
+}
+.case-index__num { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.case__index {
+  font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em;
+  color: var(--color-accent); font-variant-numeric: tabular-nums;
+}
+.case__index span { color: var(--ivory-600); }
+
+/* ===== ABOUT / FAQ / CASE CAPTIONS ===== */
+.hero__note a { color: var(--color-accent); }
+.hero__h1 .hero__role { display: block; }
+.about__body { max-width: 820px; margin: 0 auto; display: grid; gap: var(--space-4); }
+.about__p { font-family: var(--font-display); font-size: clamp(1rem, 1.25vw, 1.1rem); line-height: 1.7; color: var(--color-text-muted); }
+.about__cta { margin-top: var(--space-2); }
+.faq__list { max-width: 820px; margin: 0 auto; }
+.faq__item { padding: var(--space-5) 0; border-bottom: 1px solid var(--color-border); }
+.faq__q { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.3; margin-bottom: var(--space-2); color: var(--color-text); }
+.faq__a { max-width: 62ch; font-size: var(--text-base); line-height: 1.65; color: var(--color-text-muted); }
+.faq__cta { display: flex; justify-content: center; margin-top: var(--space-8); }
+.case__caption { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--ivory-600); line-height: 1.5; }
+.edu-list__note { font-size: var(--text-sm); color: var(--color-accent); }
+.promo-catalog {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4);
+  max-width: 1120px; margin: var(--space-8) auto 0; padding: var(--space-6);
+  border: 1px solid var(--color-border-strong); border-radius: var(--card-radius);
+  background: var(--card-bg); box-shadow: var(--glow-web);
+}
+.promo-catalog__text { display: grid; gap: var(--space-1); max-width: 68ch; }
+.promo-catalog__eyebrow { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); }
+.promo-catalog h3 { font-family: var(--font-display); font-size: var(--text-lg); }
+.promo-catalog p { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.6; }
 </style>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=720" />
+<title>ecosistema en</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .stage{padding:44px 64px;gap:16px}
+  .term{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#BDB4A4}
+  .term .dots{display:flex;gap:7px}
+  .term .dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .term .ttl{letter-spacing:.04em}
+  .cols{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;margin:8px 0 2px;
+    font-family:monospace;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:#BDB4A4}
+  .row{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;align-items:center;
+    padding:16px 0;border-top:1px solid rgba(250,249,247,.12)}
+  .row:last-child{border-bottom:1px solid rgba(250,249,247,.12)}
+  .idx{font-family:monospace;font-size:22px;color:#CDA860}
+  .repo{font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .t{font-family:monospace;font-size:21px;color:#BDB4A4}
+  .tick{justify-self:end;width:30px;height:30px}
+  .tick circle{fill:none;stroke:rgba(205,168,96,.35);stroke-width:2}
+  .tick path{fill:none;stroke:#CDA860;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .total{display:flex;align-items:center;gap:16px;margin-top:20px;font-size:26px;font-weight:600;color:#E8D5A8}
+  .total .bar{flex:1;height:2px;background:rgba(250,249,247,.12);overflow:hidden}
+  .total .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#967337,#E2C47F);transform-origin:left;transform:scaleX(0)}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="720" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<div class="term" id="term"><span class="dots"><i></i><i></i><i></i></span><span class="ttl">ci · 7 repositories · 7 pipelines</span></div>
+<div class="cols"><span></span><span>repository</span><span>tests</span><span>CI</span></div>
+<div id="rows"><div class="row"><span class="idx">01</span><span class="repo">KipuGrid</span><span class="t">32 Go · 25 web</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">02</span><span class="repo">FolioPress</span><span class="t">75 Go · 45 web</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">03</span><span class="repo">BridgeMind</span><span class="t">107 Python · 10 widget</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">04</span><span class="repo">SyncShell</span><span class="t">43 Rust · 15 Go · 17 UI</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">05</span><span class="repo">PinLens</span><span class="t">47 Go · 20 web</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">06</span><span class="repo">MeshPulse</span><span class="t">34 Rust · 18 web</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div><div class="row"><span class="idx">07</span><span class="repo">CloakReel</span><span class="t">61 Rust · 26 web</span><svg class="tick" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13"/><path d="M8.5 15.5 13 20 21.5 10.5"/></svg></div></div>
+<div class="total" id="total"><span>575 tests · 7/7 pipelines passing</span><span class="bar"><i id="fill"></i></span></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from(".cols",{opacity:0,duration:.4},.45);
+tl.from(".row",{opacity:0,x:-26,duration:.5,ease:"power2.out",stagger:.5},.6);
+tl.from(".tick",{scale:0,transformOrigin:"50% 50%",duration:.42,ease:"back.out(2)",stagger:.5},.85);
+tl.fromTo("#fill",{scaleX:0},{scaleX:1,duration:5.4,ease:"power1.inOut"},.7);
+tl.from("#total",{opacity:0,y:14,duration:.5},5.4);
+tl.to("#rows",{opacity:0,duration:.35},7.55);
+tl.to(".total",{opacity:0,duration:.35},7.55);
+
+window.__timelines["main"] = tl;
+</script></body></html>

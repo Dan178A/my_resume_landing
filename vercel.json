@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "danielsilvarojas.dev" }],
+      "destination": "https://www.danielsilvarojas.dev/:path*",
+      "statusCode": 301
+    }
+  ]
 }

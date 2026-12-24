@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nortal Sticky Notes</title>
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#1f1d1a; --muted:#6b665d;
+    --y:#fff3a8; --b:#cfe8ff; --g:#d6f5c9; --p:#ffd9e4; --o:#ffe1bf; --v:#e6dcff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1b1a18; --ink:#1f1d1a; --muted:#b8b2a7;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+  header{padding:20px 16px 8px;max-width:1300px;margin:auto}
+  header h1{margin:0;font-size:22px;color:var(--muted)}
+  header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding:16px;max-width:1300px;margin:auto}
+  .note{padding:14px 16px 16px;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.15);transform:rotate(var(--r,0deg));break-inside:avoid}
+  .note h2{margin:0 0 2px;font-size:15px;line-height:1.25}
+  .note .es{font-size:11px;color:#5a554c;margin-bottom:8px}
+  .note ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+  .note li b{font-weight:700}
+  .note .say{margin-top:8px;font-size:13px;font-style:italic;border-top:1px dashed rgba(0,0,0,.25);padding-top:6px}
+  .fill{background:rgba(255,255,255,.6);border-bottom:2px solid #c0392b;min-height:1.4em;padding:2px 4px;outline:none}
+  .y{background:var(--y)} .b{background:var(--b)} .g{background:var(--g)} .p{background:var(--p)} .o{background:var(--o)} .v{background:var(--v)}
+  .note:nth-child(3n){--r:.6deg} .note:nth-child(3n+1){--r:-.5deg} .note:nth-child(4n){--r:.3deg}
+  @media print{
+    body{background:#fff} header p{display:none}
+    .grid{grid-template-columns:repeat(3,1fr);gap:10px;padding:0}
+    .note{transform:none;box-shadow:none;border:1px solid #999;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nortal · Senior Python Engineer · lun 16 nov · 1:00 pm</h1>
+  <p>Palabras clave, no guion. Mira la nota, di la idea con tus palabras. Los campos con línea roja son editables (se guardan en este navegador). Ctrl+P para imprimir.</p>
+</header>
+<main class="grid">
+
+  <div class="note y">
+    <h2>🎤 Tell me about yourself</h2>
+    <div class="es">60–90 s · presente → logros → por qué aquí</div>
+    <ul>
+      <li><b>Backend engineer · 5 yrs Python</b> in production</li>
+      <li>Canada-based team · Ea2technology</li>
+      <li><b>Started</b>: dashboards · 3D point clouds (1M+ points)</li>
+      <li><b>Moved into</b> backend &amp; architecture</li>
+      <li>Monolith → <b>microservices on AWS</b></li>
+      <li>WebSockets: <b>~300 ms → &lt;10 ms</b></li>
+      <li>FastAPI · Postgres · Docker · JWT/OAuth2</li>
+    </ul>
+    <div class="say">"So this role is a really good match for me…"</div>
+  </div>
+
+  <div class="note g">
+    <h2>💡 Why Nortal? / Why now?</h2>
+    <div class="es">siempre en positivo</div>
+    <ul>
+      <li>25 yrs · <b>digital government</b> (Estonia)</li>
+      <li>Acquired <b>Nearsure</b> 2025 → growing in LATAM</li>
+      <li><b>US clients</b> · bigger projects</li>
+      <li>Stack = <b>exactly mine</b>: Python · APIs · AWS</li>
+      <li>Want to <b>grow</b> &amp; work on many projects</li>
+    </ul>
+  </div>
+
+  <div class="note b">
+    <h2>☁️ AWS migration (STAR)</h2>
+    <div class="es">Situación · Tarea · Acción · Resultado</div>
+    <ul>
+      <li><b>S</b>: legacy monolith, hard to scale/deploy</li>
+      <li><b>T</b>: I led the split into services</li>
+      <li><b>A</b>: EC2 · RDS · S3 · Lambda · CodePipeline</li>
+      <li><b>R</b>: faster deploys · scale by service</li>
+    </ul>
+    <div class="say">"I led…" — say <b>I</b>, not <b>we</b></div>
+  </div>
+
+  <div class="note b">
+    <h2>🧰 AWS services = use</h2>
+    <ul>
+      <li><b>EC2</b> → app servers</li>
+      <li><b>RDS</b> → Postgres / MySQL</li>
+      <li><b>S3</b> → files, data, backups</li>
+      <li><b>Lambda</b> → event-driven tasks</li>
+      <li><b>CodePipeline</b> → CI/CD (Commit · Build · Deploy · Artifact)</li>
+    </ul>
+    <div class="say">Solo los que usaste de verdad</div>
+  </div>
+
+  <div class="note o">
+    <h2>🔌 An API I built</h2>
+    <ul>
+      <li><b>FastAPI</b> sync orchestrator · <b>offline-first</b></li>
+      <li>Problem: devices without internet → sync later</li>
+      <li>Endpoints · validation (Pydantic) · Postgres</li>
+      <li>Also: REST · gRPC · WebSocket · NestJS · Express</li>
+    </ul>
+  </div>
+
+  <div class="note p">
+    <h2>🔐 Auth</h2>
+    <ul>
+      <li><b>Authentication</b> = who you are</li>
+      <li><b>Authorization</b> = what you can do</li>
+      <li><b>JWT</b>: login · expiration · refresh token</li>
+      <li><b>OAuth2</b>: scopes / roles</li>
+      <li><b>Postgres RLS</b>: each client sees only its data</li>
+    </ul>
+  </div>
+
+  <div class="note o">
+    <h2>📦 Containers / serverless</h2>
+    <ul>
+      <li><b>Docker</b> for every service</li>
+      <li>CI/CD: GitHub Actions · GitLab CI · CodePipeline</li>
+      <li><b>Lambda</b> · Vercel functions</li>
+    </ul>
+    <div class="say">"Containers for long-running services, Lambda for event-driven tasks."</div>
+  </div>
+
+  <div class="note g">
+    <h2>🧪 Testing &amp; SQL</h2>
+    <ul>
+      <li><b>pytest</b> · unittest · fixtures · mocks</li>
+      <li>Tests run in <b>CI before deploy</b></li>
+      <li>Postgres · MySQL · MariaDB</li>
+      <li>Schema design · <b>indexes</b> · query optimization</li>
+    </ul>
+  </div>
+
+  <div class="note y">
+    <h2>🏆 Hardest problem</h2>
+    <div class="es">elige UNO: WebSocket</div>
+    <ul>
+      <li><b>S</b>: real-time data was slow (polling)</li>
+      <li><b>A</b>: redesigned with <b>WebSockets</b></li>
+      <li><b>R</b>: <b>200–500 ms → 1–10 ms</b></li>
+      <li><b>R</b>: up to <b>95% less bandwidth</b></li>
+    </ul>
+  </div>
+
+  <div class="note v">
+    <h2>👥 Team &amp; remote</h2>
+    <ul>
+      <li>~<b>14 people</b> · Canada · 5 yrs remote</li>
+      <li>Owned <b>build &amp; release</b> (~2,000 commits)</li>
+      <li>Daily · Jira/Trello · code reviews</li>
+      <li>Clear writing · flag blockers early · document</li>
+    </ul>
+  </div>
+
+  <div class="note v">
+    <h2>⚖️ Disagreement · ❌ Mistake</h2>
+    <div class="es">técnico, nunca personal · qué cambiaste después</div>
+    <ul>
+      <li>Disagreement: <span class="fill" contenteditable data-k="dis"></span></li>
+      <li>→ solved with <b>data / a test</b></li>
+      <li>Mistake: <span class="fill" contenteditable data-k="mis"></span></li>
+      <li>→ <b>What I changed</b>: <span class="fill" contenteditable data-k="mis2"></span></li>
+    </ul>
+  </div>
+
+  <div class="note p">
+    <h2>🚪 Why did you leave?</h2>
+    <div class="es">20–30 s · positivo · mirar adelante</div>
+    <ul>
+      <li>"I <b>decided to resign</b> in September after <b>5 years</b>"</li>
+      <li>"<b>Proud</b> of what I built there"</li>
+      <li>Wanted <b>new challenges</b> · bigger company · cloud</li>
+      <li>Left on <b>good terms</b> · proper handover</li>
+      <li>Since then: <b>Mercado Libre integration</b> in production</li>
+    </ul>
+    <div class="say">"…and this role is very close to what I'm looking for."</div>
+  </div>
+
+  <div class="note p">
+    <h2>🎯 Interviewing candidates</h2>
+    <ul>
+      <li><b>Practical problem</b>, close to real work</li>
+      <li>How they <b>think</b> · test · explain</li>
+      <li><b>Same clear criteria</b> for everyone</li>
+    </ul>
+  </div>
+
+  <div class="note y">
+    <h2>📋 Logistics</h2>
+    <ul>
+      <li>Degree: <span class="fill" contenteditable data-k="deg">B.Sc. Computer Science · LUZ · 2025</span></li>
+      <li>Start: <span class="fill" contenteditable data-k="start"></span></li>
+      <li>Salary: <span class="fill" contenteditable data-k="sal">USD 2,500 / month</span></li>
+      <li>English: <b>B2 professional</b> · 5 yrs daily</li>
+      <li>Other processes: "Nortal is one of my top options"</li>
+    </ul>
+  </div>
+
+  <div class="note g">
+    <h2>🛟 Lifesavers (ganar tiempo)</h2>
+    <ul>
+      <li>"Good question, let me think for a second."</li>
+      <li>"So, basically…"</li>
+      <li>"Let me give you a concrete example."</li>
+      <li>"Could you repeat the last part, please?"</li>
+      <li>"What I mean is…"</li>
+    </ul>
+  </div>
+
+  <div class="note b">
+    <h2>❓ My questions for Daniela</h2>
+    <ul>
+      <li>Which <b>client / industry</b>? Team size, time zone?</li>
+      <li><b>Next steps</b>? Technical interview / take-home?</li>
+      <li>Technical Interviewer Program: hours/week?</li>
+      <li>Contractor or <b>EOR</b>?</li>
+      <li>Success in the <b>first 90 days</b>?</li>
+    </ul>
+  </div>
+
+</main>
+<script>
+  document.querySelectorAll('.fill').forEach(el=>{
+    const k='nortal-'+el.dataset.k;
+    try{const v=localStorage.getItem(k); if(v!==null) el.textContent=v;}catch(e){}
+    el.addEventListener('input',()=>{try{localStorage.setItem(k,el.textContent)}catch(e){}});
+  });
+</script>
+</body>
+</html>

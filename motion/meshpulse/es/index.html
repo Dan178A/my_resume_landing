@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=800" />
+<title>meshpulse es</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .mesh{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:4px}
+  .mesh svg{width:440px;height:300px}
+  .edge{stroke:#CDA860;stroke-width:2.5;fill:none}
+  .dup{fill:rgba(211,106,118,.7)}
+  .clean{fill:#CDA860}
+  .arw{font-family:monospace;font-size:30px;color:#8E8576}
+  .meta{display:flex;align-items:baseline;gap:14px;justify-content:center;margin-top:6px}
+  .meta b{font-size:52px;color:#E8D5A8;font-variant-numeric:tabular-nums}
+  .meta span{font-family:monospace;font-size:21px;color:#BDB4A4}
+  .chips{display:flex;gap:12px;justify-content:center;margin-top:14px}
+  .chips .chip{font-size:21px}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<h2 id="h">La malla se limpia sola</h2><p class="sub">24 vértices → 8 tras el weld</p>
+<div class="mesh">
+  <svg viewBox="0 0 460 330" aria-hidden="true">
+    <g id="left">
+      <polyline class="edge" points="60,110 240,60 240,190 60,240 60,110"/>
+      <polyline class="edge" points="240,60 420,110 420,240 240,290 240,190"/>
+      <polyline class="edge" points="420,110 240,60"/><polyline class="edge" points="420,240 240,190"/>
+      <circle class="dup" cx="60" cy="110" r="6"/><circle class="dup" cx="64" cy="114" r="6"/><circle class="dup" cx="240" cy="60" r="6"/>
+      <circle class="dup" cx="244" cy="64" r="6"/><circle class="dup" cx="240" cy="190" r="6"/><circle class="dup" cx="236" cy="186" r="6"/>
+      <circle class="dup" cx="60" cy="240" r="6"/><circle class="dup" cx="420" cy="110" r="6"/><circle class="dup" cx="416" cy="114" r="6"/>
+    </g>
+  </svg>
+  <span class="arw" id="arw">→</span>
+  <svg viewBox="0 0 460 330" aria-hidden="true">
+    <g id="right">
+      <polyline class="edge" points="60,110 240,60 240,190 60,240 60,110"/>
+      <polyline class="edge" points="240,60 420,110 420,240 240,290 240,190"/>
+      <polyline class="edge" points="420,110 240,60"/><polyline class="edge" points="420,240 240,190"/>
+      <circle class="clean" cx="60" cy="110" r="5"/><circle class="clean" cx="240" cy="60" r="5"/><circle class="clean" cx="240" cy="190" r="5"/>
+      <circle class="clean" cx="60" cy="240" r="5"/><circle class="clean" cx="420" cy="110" r="5"/><circle class="clean" cx="420" cy="240" r="5"/>
+      <circle class="clean" cx="240" cy="290" r="5"/>
+    </g>
+  </svg>
+</div>
+<div class="meta"><b id="count">24</b><span>vértices</span></div>
+<div class="chips"><span class="chip">WASM</span><span class="chip">BufferGeometry</span><span class="chip">STL · OBJ</span></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#left",{opacity:0,duration:.5},.55);
+tl.from("#arw",{opacity:0,x:-12,duration:.35},1.4);
+tl.from("#right",{opacity:0,duration:.5},1.7);
+tl.from(".dup",{opacity:0,duration:.25,stagger:.06},1.9);
+tl.to(".dup",{opacity:0,duration:.5,stagger:.05},2.9);
+const C={v:24};
+tl.to(C,{v:8,duration:1.1,ease:"power1.inOut",onUpdate:()=>{document.getElementById("count").textContent=Math.round(C.v);}},2.8);
+tl.from(".chips .chip",{opacity:0,y:10,duration:.35,stagger:.16},3.9);
+
+window.__timelines["main"] = tl;
+</script></body></html>

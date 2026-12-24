@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>Online Catalog — Upwork Project Video</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #0c0b09;
+        --ink: #faf9f7;
+        --muted: #bdb4a4;
+        --dim: #9b9386;
+        --gold: #cda860;
+        --gold-soft: #e2c47f;
+        --line: rgba(205, 168, 96, 0.35);
+        --panel: #16130d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 82% -12%, #2c2112 0%, #0c0b09 58%);
+      }
+
+      /* Background layers */
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(205, 168, 96, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(205, 168, 96, 0.07) 1px, transparent 1px);
+        background-size: 64px 64px;
+        background-position: 0px 0px;
+      }
+      .bg-glow {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        right: -180px;
+        top: -220px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(205, 168, 96, 0.16), transparent 65%);
+        filter: blur(8px);
+      }
+      .progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 3px;
+        background: rgba(205, 168, 96, 0.12);
+        z-index: 30;
+      }
+      .progress-bar {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, #967337, var(--gold-soft));
+        transform-origin: 0 50%;
+      }
+
+      /* Persistent top bar */
+      .topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 56px;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+      }
+      .brand { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); }
+      .brand span { color: var(--gold); }
+      .topbar-tag {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--dim);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      /* Scene shell */
+      .scene {
+        position: absolute;
+        inset: 0;
+        padding: 86px 64px 52px;
+        box-sizing: border-box;
+      }
+      .row { display: flex; align-items: center; gap: 48px; width: 100%; height: 100%; }
+      .col { display: flex; flex-direction: column; }
+      .eyebrow {
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: 68px;
+        line-height: 1.04;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        max-width: 920px;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 36px;
+        line-height: 1.12;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 18px;
+      }
+      .lead {
+        font-size: 22px;
+        line-height: 1.5;
+        color: var(--muted);
+        max-width: 720px;
+        margin-bottom: 28px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip {
+        display: inline-block;
+        padding: 9px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(22, 19, 13, 0.86);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .note {
+        margin-top: 24px;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        color: var(--dim);
+        letter-spacing: 0.03em;
+      }
+
+      /* Scene 1 */
+      .s1-inner { display: flex; flex-direction: column; justify-content: center; width: 100%; height: 100%; }
+      .s1-eyebrow { display: flex; align-items: center; gap: 9px; }
+      .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+      /* Scene 2 */
+      .s2-left { width: 560px; flex: none; }
+      .pain-list { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+      .pain {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 20px;
+        line-height: 1.35;
+        color: var(--muted);
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(205, 168, 96, 0.12);
+      }
+      .pain-mark { color: #d36a76; font-weight: 700; font-size: 22px; line-height: 1.15; }
+      .s2-card {
+        flex: 1;
+        padding: 26px 30px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(145deg, #1b160f, #100e0a);
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+      }
+      .s2-card h3 { font-size: 23px; color: var(--gold-soft); margin-bottom: 16px; font-weight: 700; }
+      .good-list { display: flex; flex-direction: column; gap: 12px; }
+      .good { display: flex; gap: 12px; font-size: 18px; line-height: 1.35; color: var(--ink); }
+      .good-mark { color: var(--gold); font-weight: 700; }
+
+      /* Points */
+      .points { display: flex; flex-direction: column; gap: 12px; }
+      .point { display: flex; gap: 12px; font-size: 18px; line-height: 1.38; color: var(--muted); }
+      .point-mark { color: var(--gold); font-weight: 700; }
+      .s3-left { width: 408px; flex: none; }
+      .s4-right { width: 420px; flex: none; }
+      .s5-left { width: 408px; flex: none; }
+      .s6-left { width: 600px; flex: none; }
+
+      /* Browser frame */
+      .browser {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0f0d09;
+        box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      }
+      .browser-bar {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        background: #1b160f;
+        border-bottom: 1px solid rgba(205, 168, 96, 0.18);
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      .b-dots { display: inline-flex; gap: 6px; margin-right: 6px; }
+      .b-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+      .b-dots i:nth-child(1) { background: #8a1f2b; }
+      .b-dots i:nth-child(2) { background: #967337; }
+      .b-dots i:nth-child(3) { background: #cda860; }
+      .img-wrap { display: block; width: 100%; overflow: hidden; background: #0f0d09; }
+      .img-wrap img { display: block; width: 100%; height: auto; transform-origin: 50% 42%; }
+
+      /* Phone */
+      .phone-col { display: flex; justify-content: center; align-items: center; flex: 1; height: 100%; }
+      .phone {
+        width: 252px;
+        height: 541px;
+        padding: 9px;
+        border-radius: 34px;
+        border: 1px solid var(--line);
+        background: #0a0907;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+      }
+      .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 26px; }
+
+      /* Scene 7 */
+      .s7-inner { display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; width: 100%; height: 100%; }
+      .s7-inner h2 { font-size: 44px; margin-bottom: 10px; }
+      .s7-sub { font-size: 20px; color: var(--muted); margin-bottom: 26px; }
+      .plans { display: flex; gap: 18px; margin-bottom: 26px; }
+      .plan {
+        width: 300px;
+        padding: 18px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(22, 19, 13, 0.86);
+        text-align: left;
+      }
+      .plan-name {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .plan-price { font-size: 27px; font-weight: 700; color: var(--ink); }
+      .plan-meta { font-size: 14px; color: var(--muted); margin-top: 3px; }
+      .cta {
+        display: inline-block;
+        padding: 13px 26px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #e2c47f, #cda860 45%, #967337);
+        color: #0c0b09;
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+      .s7-foot { font-size: 16px; color: var(--ink); margin-bottom: 5px; }
+      .s7-links { font-family: ui-monospace, monospace; font-size: 13px; color: var(--dim); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="50"
+      data-width="1280"
+      data-height="720"
+    >
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="bg-glow" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <span class="brand">Daniel Silva<span>.</span></span>
+        <span class="topbar-tag">Online catalog · Upwork project</span>
+      </header>
+
+      <!-- S1: HERO -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="6" data-track-index="0">
+        <div class="s1-inner">
+          <p class="eyebrow s1-eyebrow"><span class="dot" aria-hidden="true"></span>Online catalog demo · built by Daniel Silva</p>
+          <h1 class="s1-title">Your online catalog, ready to sell.</h1>
+          <p class="lead s1-sub">A fast, bilingual storefront with cart, WhatsApp orders and an admin panel you update yourself — no marketplace fees.</p>
+          <div class="chips">
+            <span class="chip s1-chip">Catalog &amp; search</span>
+            <span class="chip s1-chip">Cart</span>
+            <span class="chip s1-chip">WhatsApp orders</span>
+            <span class="chip s1-chip">Admin panel</span>
+            <span class="chip s1-chip">SEO + GEO/AEO</span>
+          </div>
+          <p class="note s1-note">From $300 · delivery in 5–14 days · Senior Backend Engineer, 5+ years in production</p>
+        </div>
+      </section>
+
+      <!-- S2: PROBLEM / SOLUTION -->
+      <section id="s2" class="clip scene" data-start="6" data-duration="6" data-track-index="1">
+        <div class="row">
+          <div class="col s2-left">
+            <p class="eyebrow s2-eyebrow">The problem</p>
+            <h2 class="s2-title">Selling through photos and spreadsheets?</h2>
+            <div class="pain-list">
+              <div class="pain s2-pain"><span class="pain-mark" aria-hidden="true">×</span><span>Catalogs buried in WhatsApp chats</span></div>
+              <div class="pain s2-pain"><span class="pain-mark" aria-hidden="true">×</span><span>Prices and stock out of date</span></div>
+              <div class="pain s2-pain"><span class="pain-mark" aria-hidden="true">×</span><span>Orders lost between messages</span></div>
+            </div>
+          </div>
+          <div class="s2-card">
+            <h3>A catalog that works for you</h3>
+            <div class="good-list">
+              <div class="good s2-good"><span class="good-mark" aria-hidden="true">✓</span><span>Searchable products &amp; categories</span></div>
+              <div class="good s2-good"><span class="good-mark" aria-hidden="true">✓</span><span>Cart + one-tap WhatsApp order</span></div>
+              <div class="good s2-good"><span class="good-mark" aria-hidden="true">✓</span><span>Edit prices, stock and products yourself</span></div>
+              <div class="good s2-good"><span class="good-mark" aria-hidden="true">✓</span><span>Responsive on phone and desktop</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3: STOREFRONT -->
+      <section id="s3" class="clip scene" data-start="12" data-duration="10" data-track-index="2">
+        <div class="row">
+          <div class="col s3-left">
+            <p class="eyebrow s3-eyebrow">Storefront</p>
+            <h2 class="s3-title">Customers browse. You get the order.</h2>
+            <div class="points">
+              <div class="point s3-point"><span class="point-mark" aria-hidden="true">→</span><span>Search, categories and product specs</span></div>
+              <div class="point s3-point"><span class="point-mark" aria-hidden="true">→</span><span>Live prices and stock on every card</span></div>
+              <div class="point s3-point"><span class="point-mark" aria-hidden="true">→</span><span>Add to cart, or straight to WhatsApp</span></div>
+            </div>
+          </div>
+          <div class="browser s3-browser">
+            <div class="browser-bar">
+              <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Online catalog · Storefront</span>
+            </div>
+            <div class="img-wrap" data-layout-allow-overflow><img class="s3-img" src="assets/storefront.png" alt="Online catalog storefront with search, categories and product cards" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S4: CART + WHATSAPP -->
+      <section id="s4" class="clip scene" data-start="22" data-duration="8" data-track-index="3">
+        <div class="row">
+          <div class="browser s4-browser">
+            <div class="browser-bar">
+              <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Online catalog · Cart</span>
+            </div>
+            <div class="img-wrap" data-layout-allow-overflow><img class="s4-img" src="assets/cart.png" alt="Shopping cart drawer with product, quantity and WhatsApp order button" /></div>
+          </div>
+          <div class="col s4-right">
+            <p class="eyebrow s4-eyebrow">Cart + WhatsApp</p>
+            <h2 class="s4-title">Orders arrive on WhatsApp, ready to send.</h2>
+            <div class="points">
+              <div class="point s4-point"><span class="point-mark" aria-hidden="true">→</span><span>Cart with quantities, totals and stock limits</span></div>
+              <div class="point s4-point"><span class="point-mark" aria-hidden="true">→</span><span>Confirm the order or send it in one tap</span></div>
+              <div class="point s4-point"><span class="point-mark" aria-hidden="true">→</span><span>Nothing gets lost in direct messages</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5: ADMIN -->
+      <section id="s5" class="clip scene" data-start="30" data-duration="8" data-track-index="4">
+        <div class="row">
+          <div class="col s5-left">
+            <p class="eyebrow s5-eyebrow">Admin panel</p>
+            <h2 class="s5-title">Update products, prices and stock yourself.</h2>
+            <div class="points">
+              <div class="point s5-point"><span class="point-mark" aria-hidden="true">→</span><span>Edit price and stock inline</span></div>
+              <div class="point s5-point"><span class="point-mark" aria-hidden="true">→</span><span>Hide, add or remove products in seconds</span></div>
+              <div class="point s5-point"><span class="point-mark" aria-hidden="true">→</span><span>Demo orders listed in the same panel</span></div>
+            </div>
+          </div>
+          <div class="browser s5-browser">
+            <div class="browser-bar">
+              <span class="b-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Online catalog · Admin panel</span>
+            </div>
+            <div class="img-wrap" data-layout-allow-overflow><img class="s5-img" src="assets/admin.png" alt="Admin panel table with products, price, stock and visibility controls" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S6: MOBILE + SEO -->
+      <section id="s6" class="clip scene" data-start="38" data-duration="6" data-track-index="5">
+        <div class="row">
+          <div class="col s6-left">
+            <p class="eyebrow s6-eyebrow">Any screen · two languages</p>
+            <h2 class="s6-title">Phone-first. Bilingual. SEO-ready.</h2>
+            <div class="points">
+              <div class="point s6-point"><span class="point-mark" aria-hidden="true">→</span><span>Responsive storefront that feels native on mobile</span></div>
+              <div class="point s6-point"><span class="point-mark" aria-hidden="true">→</span><span>English and Spanish versions with proper URLs</span></div>
+              <div class="point s6-point"><span class="point-mark" aria-hidden="true">→</span><span>Structured data and sitemap so search and AI assistants find you</span></div>
+            </div>
+          </div>
+          <div class="phone-col">
+            <div class="phone s6-phone">
+              <img src="assets/mobile.png" alt="Mobile online catalog with search, categories and product card" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S7: PRICING + CTA -->
+      <section id="s7" class="clip scene" data-start="44" data-duration="6" data-track-index="6">
+        <div class="s7-inner">
+          <p class="eyebrow s7-eyebrow">Let's build yours</p>
+          <h2 class="s7-title">Launch your online catalog this week.</h2>
+          <p class="s7-sub">Choose a package, send your products, and I take care of the rest.</p>
+          <div class="plans">
+            <div class="plan s7-plan">
+              <p class="plan-name">Starter</p>
+              <p class="plan-price">$300</p>
+              <p class="plan-meta">One-page catalog · 5 days</p>
+            </div>
+            <div class="plan s7-plan">
+              <p class="plan-name">Standard</p>
+              <p class="plan-price">$600</p>
+              <p class="plan-meta">Cart + admin panel · 7 days</p>
+            </div>
+            <div class="plan s7-plan">
+              <p class="plan-name">Advanced</p>
+              <p class="plan-price">$1,200</p>
+              <p class="plan-meta">Custom design + SEO/GEO · 14 days</p>
+            </div>
+          </div>
+          <p class="cta s7-cta">Order now on Upwork →</p>
+          <p class="s7-foot">Daniel Silva · Senior Backend Engineer · 5+ years in production</p>
+          <p class="s7-links">danielsilvarojas.dev · github.com/Dan178A</p>
+        </div>
+      </section>
+
+      <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+
+      function up(sel, t, opts) {
+        tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: E, ...(opts || {}) }, t);
+      }
+
+      // Continuous background motion + progress bar
+      tl.fromTo(".bg-grid", { backgroundPosition: "0px 0px" }, { backgroundPosition: "-384px -384px", duration: 50, ease: "none" }, 0);
+      tl.fromTo(".bg-glow", { x: -60, y: 30 }, { x: 60, y: -30, duration: 50, ease: "sine.inOut" }, 0);
+      tl.fromTo(".progress-bar", { scaleX: 0 }, { scaleX: 1, duration: 50, ease: "none" }, 0);
+
+      // S1 — Hero
+      up(".s1-eyebrow", 0.15);
+      up(".s1-title", 0.32, { duration: 0.7 });
+      up(".s1-sub", 0.78);
+      tl.fromTo(".s1-chip", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.09, ease: "power2.out" }, 1.25);
+      up(".s1-note", 1.85);
+
+      // S2 — Problem / solution
+      up(".s2-eyebrow", 6.15);
+      up(".s2-title", 6.3);
+      tl.fromTo(".s2-pain", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.16, ease: E }, 6.8);
+      tl.fromTo(".s2-card", { opacity: 0, x: 40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: E }, 6.9);
+      tl.fromTo(".s2-good", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, ease: "power2.out" }, 7.4);
+
+      // S3 — Storefront
+      up(".s3-eyebrow", 12.15);
+      up(".s3-title", 12.3);
+      tl.fromTo(".s3-point", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.14, ease: E }, 12.75);
+      tl.fromTo(".s3-browser", { opacity: 0, y: 44, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: E }, 12.2);
+      tl.fromTo(".s3-img", { scale: 1 }, { scale: 1.05, duration: 9.2, ease: "none" }, 12.3);
+
+      // S4 — Cart + WhatsApp
+      up(".s4-eyebrow", 22.15);
+      up(".s4-title", 22.3);
+      tl.fromTo(".s4-point", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.14, ease: E }, 22.75);
+      tl.fromTo(".s4-browser", { opacity: 0, x: -40, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 0.75, ease: E }, 22.2);
+      tl.fromTo(".s4-img", { scale: 1 }, { scale: 1.04, duration: 7.4, ease: "none" }, 22.3);
+
+      // S5 — Admin panel
+      up(".s5-eyebrow", 30.15);
+      up(".s5-title", 30.3);
+      tl.fromTo(".s5-point", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.14, ease: E }, 30.75);
+      tl.fromTo(".s5-browser", { opacity: 0, x: 40, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 0.75, ease: E }, 30.2);
+      tl.fromTo(".s5-img", { scale: 1 }, { scale: 1.04, duration: 7.4, ease: "none" }, 30.3);
+
+      // S6 — Mobile + SEO
+      up(".s6-eyebrow", 38.15);
+      up(".s6-title", 38.3);
+      tl.fromTo(".s6-point", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.14, ease: E }, 38.75);
+      tl.fromTo(".s6-phone", { opacity: 0, y: 50, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: E }, 38.2);
+
+      // S7 — Pricing + CTA
+      up(".s7-eyebrow", 44.15);
+      up(".s7-title", 44.3);
+      up(".s7-sub", 44.7);
+      tl.fromTo(".s7-plan", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: E }, 44.85);
+      up(".s7-cta", 45.35);
+      up(".s7-foot", 45.6);
+      up(".s7-links", 45.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

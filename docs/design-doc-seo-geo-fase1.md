@@ -148,17 +148,17 @@ capturas + README estilizado), sitio bilingüe con URL `/en` real, separar el "s
 ## 8. Addendum — riesgo de confidencialidad en Camara_OCR_Python (fuera de plan, corregido)
 
 Daniel detectó que la entrada `Camara_OCR_Python` en `projectDetails.ts` nombraba a un cliente
-(VIAAC) y describía en detalle la arquitectura de su sistema de inspección (nombres de clases
-internas, protocolo/puerto de integración por UDP, estructura exacta de las hojas del Excel de
-datos) — expuesto tanto en el código fuente del repo público `my_resume_landing` como, en texto
-plano, dentro del bundle de JavaScript que se sirve a cualquier visitante.
+y describía en detalle la arquitectura de su sistema de inspección (nombres de clases internas,
+protocolo/puerto de integración por UDP, estructura exacta de las hojas del Excel de datos) —
+expuesto tanto en el código fuente del repo público `my_resume_landing` como, en texto plano,
+dentro del bundle de JavaScript que se sirve a cualquier visitante.
 
 Se reescribió la entrada para quedarse en un nivel general: qué hace la herramienta y qué problema
 resuelve, sin nombrar al cliente ni describir la integración/protocolo/esquema de datos internos. Se
 fijó `visibility: 'private'` explícito (antes dependía solo de la detección automática). Verificado
 con `grep` sobre el `dist/` final (HTML + JS ya compilados): 0 apariciones de los términos sensibles
-(`OcrListener`, `DrumDataManager`, `InspectionFileManager`, nombres de hojas del Excel, puerto UDP).
-Las 2 menciones de "VIAAC" que quedan en el sitio son el nombre del cliente en la sección de
+(nombres de clases internas, estructura de hojas de Excel, puerto UDP).
+Las 2 menciones del nombre del cliente que quedan en el sitio son el empleador en la sección de
 experiencia laboral (currículum), no relacionadas con este hallazgo — es información normal de un CV,
 no interna de ningún sistema.
 

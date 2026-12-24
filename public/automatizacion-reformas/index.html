@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatización e IA para reformas 360 — Demo n8n + Ollama (Mistral Large 4) | Daniel Silva</title>
+<meta name="description" content="Demo interactiva: cómo convertir un mensaje de cliente de reformas (interiorismo, obra, decoración) en un lead estructurado, una horquilla de presupuesto y una respuesta lista con n8n + Ollama (Mistral Large 4) + APIs.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.danielsilvarojas.dev/automatizacion-reformas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0B09;
+    --bg-raised: #16130D;
+    --bg-deep: #110F0B;
+    --text: #FAF9F7;
+    --muted: #BDB4A4;
+    --accent: #CDA860;
+    --accent-strong: #E2C47F;
+    --copper: #C08A5B;
+    --wine: #D36A76;
+    --border: rgba(205, 168, 96, .16);
+    --border-strong: rgba(205, 168, 96, .42);
+    --glass: rgba(22, 19, 13, .72);
+    --ok: #8FCB9B;
+    --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
+    --container: min(1180px, 92vw);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 82% -8%, rgba(205, 168, 96, .14), transparent 62%),
+      radial-gradient(700px 480px at 6% 24%, rgba(211, 106, 118, .07), transparent 65%),
+      radial-gradient(600px 400px at 50% 110%, rgba(205, 168, 96, .06), transparent 70%);
+    z-index: 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: var(--container); margin: 0 auto; position: relative; z-index: 1; }
+
+  /* Nav */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
+  .brand__mark {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+    background: rgba(205, 168, 96, .08);
+  }
+  .nav__links { display: flex; align-items: center; gap: 22px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+  .nav__links a { text-decoration: none; transition: color .2s; }
+  .nav__links a:hover { color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 44px; padding: 11px 20px; border-radius: 6px; border: 1px solid var(--border-strong);
+    font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: .01em;
+    text-decoration: none; cursor: pointer; transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+    background: transparent; color: var(--text);
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .btn--primary { background: linear-gradient(135deg, #E2C47F, #CDA860 55%, #A98645); color: #14110a; border-color: transparent; }
+  .btn--primary:hover { color: #14110a; filter: brightness(1.06); }
+  .btn--sm { min-height: 38px; padding: 8px 14px; font-size: 12px; }
+  .btn[disabled] { opacity: .65; cursor: progress; }
+
+  /* Hero */
+  .hero { padding: 70px 0 58px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px;
+    background: rgba(205, 168, 96, .06);
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  h1 { font-size: clamp(2.15rem, 5.2vw, 3.65rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 20px; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero__lead { color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); max-width: 58ch; margin: 0 0 26px; }
+  .hero__lead b { color: var(--text); font-weight: 600; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .stack-pills span {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px;
+    background: rgba(22, 19, 13, .55);
+  }
+  .stack-pills b { color: var(--accent); font-weight: 600; }
+  .hero__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .stat strong { display: block; font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--accent); line-height: 1.1; letter-spacing: -.02em; }
+  .stat span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); line-height: 1.45; display: block; margin-top: 3px; }
+
+  /* Hero orbit */
+  .orbit {
+    position: relative; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, rgba(205,168,96,.12), rgba(22,19,13,.75) 55%, rgba(12,11,9,.9));
+    box-shadow: 0 30px 70px rgba(0,0,0,.5);
+  }
+  .orbit svg { display: block; width: 100%; height: auto; }
+  .orbit__caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 11px 15px; border-top: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11px; color: var(--muted); background: rgba(12,11,9,.55);
+  }
+  .orbit__caption b { color: var(--accent); font-weight: 500; }
+  .ring { transform-origin: 260px 215px; animation: spin 46s linear infinite; }
+  .ring--rev { animation-direction: reverse; animation-duration: 64s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pulse-core { animation: corePulse 3.2s ease-in-out infinite; transform-origin: 260px 215px; }
+  @keyframes corePulse { 0%,100% { opacity: .55; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.03); } }
+  .orbit-node { animation: floatNode 5.5s ease-in-out infinite; }
+  .orbit-node--b { animation-delay: -1.6s; }
+  .orbit-node--c { animation-delay: -2.8s; }
+  .orbit-node--d { animation-delay: -3.9s; }
+  @keyframes floatNode { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+  /* Sections */
+  section { padding: 62px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-head { margin-bottom: 28px; max-width: 76ch; }
+  .kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h2 { font-size: clamp(1.6rem, 3.3vw, 2.35rem); line-height: 1.14; letter-spacing: -.025em; margin: 0 0 12px; }
+  .section-head p { color: var(--muted); margin: 0; }
+  .section-head p b { color: var(--text); font-weight: 600; }
+
+  /* Panels */
+  .panel { background: var(--glass); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .panel__head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 12px 16px; background: rgba(28, 24, 17, .8); border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  }
+  .panel__head b { color: var(--text); font-weight: 600; }
+  .panel__body { padding: 18px; }
+  .model-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent);
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 10px;
+    background: rgba(205, 168, 96, .08);
+  }
+  .model-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* Flow canvas */
+  .canvas-panel { margin-bottom: 22px; }
+  .canvas-scroll { overflow-x: auto; padding: 8px 10px 4px; scrollbar-width: thin; }
+  #flow-svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .flow-line { fill: none; stroke: rgba(205, 168, 96, .22); stroke-width: 1.6; transition: stroke .3s ease; }
+  .flow-line.is-active { stroke: var(--accent); stroke-dasharray: 9 9; animation: dashFlow .55s linear infinite; filter: url(#glow); }
+  .flow-line.is-done { stroke: rgba(143, 203, 155, .55); }
+  @keyframes dashFlow { to { stroke-dashoffset: -18; } }
+  .fnode { cursor: pointer; }
+  .fnode__box { fill: #14110c; stroke: rgba(205, 168, 96, .18); stroke-width: 1.4; transition: stroke .25s ease, fill .25s ease; }
+  .fnode:hover .fnode__box { stroke: rgba(205, 168, 96, .5); }
+  .fnode:focus-visible { outline: none; }
+  .fnode:focus-visible .fnode__box { stroke: #FFF3D6; stroke-width: 2.2; }
+  .fnode--ai .fnode__box { fill: #1A150C; stroke: rgba(205, 168, 96, .42); }
+  .fnode.is-active .fnode__box { stroke: var(--accent); fill: #211B0F; filter: url(#glow); }
+  .fnode.is-done .fnode__box { stroke: rgba(143, 203, 155, .5); }
+  .fnode.is-picked .fnode__box { stroke: #FFF3D6; stroke-width: 1.8; }
+  .fnode__tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; fill: var(--accent); }
+  .fnode__title { font-family: var(--font-display); font-size: 17px; font-weight: 600; fill: var(--text); }
+  .fnode__sub { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); }
+  .fnode__time { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
+  .fnode.is-active .fnode__time { fill: var(--accent); }
+  .fnode.is-done .fnode__time { fill: var(--ok); }
+  .fnode__dot { fill: #3a3224; transition: fill .25s ease; }
+  .fnode.is-active .fnode__dot { fill: var(--accent); animation: nodePulse .8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .fnode.is-done .fnode__dot { fill: var(--ok); }
+  @keyframes nodePulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .fnode__check { opacity: 0; transition: opacity .2s ease; }
+  .fnode.is-done .fnode__check { opacity: 1; }
+  .canvas-foot {
+    display: grid; grid-template-columns: 1.3fr .7fr; gap: 14px;
+    padding: 0 18px 18px;
+  }
+  .node-detail {
+    padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px;
+    background: rgba(12, 11, 9, .6); font-family: var(--font-mono); font-size: 12px; color: var(--muted); line-height: 1.7;
+  }
+  .node-detail b { color: var(--accent); }
+  .run-readout {
+    padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px;
+    background: rgba(12, 11, 9, .6); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); line-height: 1.9;
+  }
+  .run-readout b { color: var(--text); font-weight: 500; }
+  .run-readout .ok { color: var(--ok); }
+
+  /* Demo grid */
+  .demo-grid { display: grid; grid-template-columns: .86fr 1.14fr; gap: 22px; align-items: start; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+    background: rgba(205, 168, 96, .06); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 11px; min-height: 34px; cursor: pointer; transition: all .18s;
+  }
+  .chip:hover { color: var(--accent-strong); border-color: var(--border-strong); }
+  textarea {
+    width: 100%; min-height: 156px; resize: vertical;
+    background: rgba(12, 11, 9, .72); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+    font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65; outline: none;
+  }
+  textarea:focus { border-color: var(--border-strong); box-shadow: 0 0 0 3px rgba(205, 168, 96, .12); }
+  .demo-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .hint { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .note {
+    margin-top: 16px; padding: 12px 14px; border-left: 2px solid var(--accent);
+    background: rgba(205, 168, 96, .05); color: var(--muted);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.65;
+  }
+  .note b { color: var(--accent); }
+
+  /* Result */
+  .result-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab {
+    font-family: var(--font-mono); font-size: 11.5px; padding: 8px 12px; min-height: 36px; border-radius: 6px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .tab.is-active { color: var(--accent); border-color: var(--border-strong); background: rgba(205, 168, 96, .08); }
+  .result { display: none; }
+  .result.is-active { display: block; animation: fadeUp .3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  pre.json {
+    margin: 0; padding: 14px; overflow-x: auto; background: rgba(12, 11, 9, .78);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: #E8DFCB;
+  }
+  .k { color: var(--accent); } .s { color: #C7E2B5; } .n { color: #E3B7A0; }
+  .quote-box {
+    background: rgba(12, 11, 9, .78); border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px; font-size: 14.5px; line-height: 1.7; white-space: pre-wrap;
+  }
+  .estimate { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .metric { border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: rgba(12, 11, 9, .6); }
+  .metric span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
+  .metric strong { font-size: 1.45rem; color: var(--accent); letter-spacing: -.02em; }
+  .metric small { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+  .actions-list { display: grid; gap: 8px; }
+  .action {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px;
+    font-family: var(--font-mono); font-size: 12px; background: rgba(12, 11, 9, .5);
+  }
+  .action b { color: var(--text); font-weight: 500; }
+  .action em { font-style: normal; color: var(--ok); font-size: 10.5px; }
+
+  /* Architecture */
+  .arch {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; align-items: center;
+  }
+  .arch__col { display: grid; gap: 10px; }
+  .arch__label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .arch-card {
+    border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px;
+    background: rgba(16, 14, 10, .75); transition: border-color .2s, transform .2s;
+  }
+  .arch-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+  .arch-card b { display: block; font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+  .arch-card span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); line-height: 1.55; }
+  .arch-card--core {
+    border-color: var(--border-strong);
+    background: linear-gradient(160deg, rgba(205, 168, 96, .13), rgba(22, 19, 13, .9) 60%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  }
+  .arch-card--core b { font-size: 16px; color: var(--accent-strong); }
+  .arch-core__inner { display: grid; gap: 8px; margin-top: 10px; }
+  .arch-core__inner div {
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 7px; padding: 9px 10px; background: rgba(12, 11, 9, .55);
+  }
+  .arch-core__inner div b { display: inline; color: var(--text); font-weight: 500; }
+  .arch-arrow { display: none; }
+  .arch__mid { display: grid; gap: 10px; }
+  .arch-link {
+    text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--accent); letter-spacing: .1em;
+  }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: var(--glass); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .card__icon { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.06rem; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+  /* Phases */
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .phase { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: rgba(12, 11, 9, .45); }
+  .phase__tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+  .phase h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .phase p { margin: 0; color: var(--muted); font-size: 14px; }
+  .guardrails { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; }
+  .pill b { color: var(--accent); font-weight: 500; }
+
+  /* Workflow download */
+  .download-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+
+  /* CTA + footer */
+  .cta {
+    display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center;
+    padding: 34px; border: 1px solid var(--border-strong); border-radius: 14px;
+    background: linear-gradient(135deg, rgba(205, 168, 96, .11), rgba(22, 19, 13, .8) 62%);
+  }
+  .cta h2 { margin-bottom: 10px; }
+  .cta p { color: var(--muted); margin: 0 0 20px; max-width: 58ch; }
+  .cta .btn { margin: 0 8px 8px 0; }
+  .cta__meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); line-height: 1.9; }
+  .cta__meta b { color: var(--text); font-weight: 500; }
+  footer {
+    border-top: 1px solid var(--border); padding: 26px 0 40px;
+    display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 50px; }
+    .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .demo-grid { grid-template-columns: 1fr; }
+    .canvas-foot { grid-template-columns: 1fr; }
+    .arch { grid-template-columns: 1fr; }
+    .arch-arrow { display: block; text-align: center; color: var(--accent); font-family: var(--font-mono); font-size: 14px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .phases { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 26px; }
+  }
+  @media (max-width: 640px) {
+    .nav__links { display: none; }
+    .hero { padding: 40px 0 38px; }
+    section { padding: 46px 0; }
+    .cards { grid-template-columns: 1fr; }
+    .estimate { grid-template-columns: 1fr; }
+    .panel__body { padding: 14px; }
+    .canvas-foot { padding: 0 14px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .flow-line.is-active { stroke-dasharray: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="https://www.danielsilvarojas.dev/es">
+      <span class="brand__mark">DS</span>
+      <span>Daniel Silva</span>
+    </a>
+    <div class="nav__links">
+      <a href="#demo">Demo</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#workflow">Workflow n8n</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn btn--sm" href="/CV_Daniel_Silva_Automatizacion_IA_ES.pdf" download>Descargar CV ↓</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Propuesta de automatización · Reformas 360 · 2026</span>
+      <h1>De un mensaje de WhatsApp a un <em>presupuesto listo</em>, sin copiar y pegar.</h1>
+      <p class="hero__lead">
+        Prototipo funcional para una empresa de reformas integrales: recibe consultas de interiorismo, obra o decoración, las entiende con <b>Ollama (Mistral Large 4)</b>, calcula una horquilla orientativa, crea la tarea del comercial y deja la respuesta al cliente lista para revisar. Orquestado con <b>n8n</b>, APIs y CRM.
+      </p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#demo">Probar la demo ↓</a>
+        <a class="btn" href="/automatizacion-reformas/reformas360-workflow.json" download>Descargar workflow n8n</a>
+        <a class="btn" href="/CV_Daniel_Silva_Automatizacion_IA_ES.pdf" download>Descargar CV (PDF)</a>
+      </div>
+      <div class="stack-pills" aria-label="Stack de la solución">
+        <span>Orquestador <b>n8n</b></span>
+        <span>Modelo <b>Ollama · mistral-large-4:cloud</b></span>
+        <span>Integraciones <b>CRM · Odoo · Mercado Libre</b></span>
+        <span>Salida <b>JSON validado</b></span>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><strong>6 pasos</strong><span>de mensaje a acción</span></div>
+        <div class="stat"><strong>1 webhook</strong><span>WhatsApp · email · formulario</span></div>
+        <div class="stat"><strong>0 copia/pegar</strong><span>datos normalizados</span></div>
+        <div class="stat"><strong>Humano</strong><span>decide antes de enviar</span></div>
+      </div>
+    </div>
+
+    <div class="orbit">
+      <svg viewBox="0 0 520 430" role="img" aria-label="Diagrama orbital: canales de entrada conectados a n8n, que usa Ollama con Mistral Large 4 y envía resultados al CRM, Odoo, Mercado Libre y al cliente.">
+        <defs>
+          <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3a2f1a"/>
+            <stop offset="100%" stop-color="#16130D"/>
+          </radialGradient>
+          <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- rings -->
+        <g class="ring">
+          <circle cx="260" cy="215" r="170" fill="none" stroke="rgba(205,168,96,.16)" stroke-width="1" stroke-dasharray="4 10"/>
+        </g>
+        <g class="ring ring--rev">
+          <circle cx="260" cy="215" r="120" fill="none" stroke="rgba(205,168,96,.22)" stroke-width="1" stroke-dasharray="2 8"/>
+        </g>
+
+        <!-- spokes -->
+        <g stroke="rgba(205,168,96,.2)" stroke-width="1">
+          <line x1="260" y1="215" x2="92" y2="78"/>
+          <line x1="260" y1="215" x2="430" y2="78"/>
+          <line x1="260" y1="215" x2="462" y2="215"/>
+          <line x1="260" y1="215" x2="430" y2="352"/>
+          <line x1="260" y1="215" x2="92" y2="352"/>
+          <line x1="260" y1="215" x2="58" y2="215"/>
+        </g>
+
+        <!-- center -->
+        <g class="pulse-core">
+          <circle cx="260" cy="215" r="86" fill="rgba(205,168,96,.14)" filter="url(#softGlow)"/>
+        </g>
+        <circle cx="260" cy="215" r="70" fill="url(#coreGrad)" stroke="#CDA860" stroke-width="1.6"/>
+        <text x="260" y="196" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#CDA860" letter-spacing="1.4">ORQUESTADOR</text>
+        <text x="260" y="222" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="24" font-weight="700" fill="#FAF9F7">n8n</text>
+        <text x="260" y="243" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#BDB4A4">Ollama · Mistral Large 4</text>
+
+        <!-- satellites -->
+        <g class="orbit-node">
+          <circle cx="92" cy="78" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="92" y="75" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">WEBHOOK</text>
+          <text x="92" y="89" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#FAF9F7">WhatsApp</text>
+        </g>
+        <g class="orbit-node orbit-node--b">
+          <circle cx="430" cy="78" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="430" y="75" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">CANAL</text>
+          <text x="430" y="89" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#FAF9F7">Email · Web</text>
+        </g>
+        <g class="orbit-node orbit-node--c">
+          <circle cx="462" cy="215" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="462" y="212" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">DATOS</text>
+          <text x="462" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#FAF9F7">CRM · Odoo</text>
+        </g>
+        <g class="orbit-node orbit-node--d">
+          <circle cx="430" cy="352" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="430" y="349" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">SYNC</text>
+          <text x="430" y="363" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#FAF9F7">MercadoLibre</text>
+        </g>
+        <g class="orbit-node">
+          <circle cx="92" cy="352" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="92" y="349" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">RESPUESTA</text>
+          <text x="92" y="363" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#FAF9F7">Borrador</text>
+        </g>
+        <g class="orbit-node orbit-node--b">
+          <circle cx="58" cy="215" r="30" fill="#16130D" stroke="rgba(205,168,96,.4)"/>
+          <text x="58" y="212" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#CDA860">MODELO</text>
+          <text x="58" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#FAF9F7">Ollama</text>
+        </g>
+      </svg>
+      <div class="orbit__caption">
+        <span><b>Provider:</b> Ollama</span>
+        <span><b>Model:</b> mistral-large-4:cloud</span>
+        <span><b>Pattern:</b> webhook → IA → acción</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="demo">
+    <div class="section-head">
+      <p class="kicker">01 · Demo interactiva</p>
+      <h2>Mira cómo viaja la consulta por el sistema</h2>
+      <p>Escribe (o elige) un mensaje como los que llegan cada día y ejecuta el flujo. El diagrama se ilumina nodo a nodo, los conectores muestran el movimiento del dato y, al terminar, verás la extracción estructurada, la horquilla orientativa, la respuesta propuesta y las acciones disparadas.</p>
+    </div>
+
+    <div class="panel canvas-panel">
+      <div class="panel__head">
+        <b>Flow canvas · reformas360-lead</b>
+        <span class="model-chip"><i></i> Ollama · mistral-large-4:cloud</span>
+        <span id="pipe-status">Listo para ejecutar</span>
+      </div>
+      <div class="canvas-scroll">
+        <svg id="flow-svg" viewBox="0 0 1120 450" role="group" aria-label="Diagrama animado del pipeline de automatización">
+          <defs>
+            <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#CDA860"/>
+            </marker>
+          </defs>
+
+          <!-- connectors -->
+          <g>
+            <path id="line-0" class="flow-line" d="M 280 104 H 436" marker-end="url(#arrow)"/>
+            <path id="line-1" class="flow-line" d="M 680 104 H 836" marker-end="url(#arrow)"/>
+            <path id="line-2" class="flow-line" d="M 960 160 V 264" marker-end="url(#arrow)"/>
+            <path id="line-3" class="flow-line" d="M 840 324 H 684" marker-end="url(#arrow)"/>
+            <path id="line-4" class="flow-line" d="M 440 324 H 284" marker-end="url(#arrow)"/>
+          </g>
+
+          <!-- node 0 -->
+          <g class="fnode" data-node="0" tabindex="0" role="button" aria-label="Paso 1: Webhook, recibir consulta">
+            <rect class="fnode__box" x="40" y="48" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="60" y="76">01 · WEBHOOK</text>
+            <text class="fnode__title" x="60" y="102">Recibir consulta</text>
+            <text class="fnode__sub" x="60" y="122">WhatsApp · email · web</text>
+            <text class="fnode__time" x="60" y="142">12 ms</text>
+            <circle class="fnode__dot" cx="256" cy="70" r="6"/>
+            <path class="fnode__check" d="M 252 70 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- node 1 -->
+          <g class="fnode" data-node="1" tabindex="0" role="button" aria-label="Paso 2: Normalizar datos">
+            <rect class="fnode__box" x="440" y="48" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="460" y="76">02 · EDIT FIELDS</text>
+            <text class="fnode__title" x="460" y="102">Normalizar</text>
+            <text class="fnode__sub" x="460" y="122">message · canal · email</text>
+            <text class="fnode__time" x="460" y="142">8 ms</text>
+            <circle class="fnode__dot" cx="656" cy="70" r="6"/>
+            <path class="fnode__check" d="M 652 70 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- node 2 (AI) -->
+          <g class="fnode fnode--ai" data-node="2" tabindex="0" role="button" aria-label="Paso 3: Ollama con Mistral Large 4 extrae los datos">
+            <rect class="fnode__box" x="840" y="48" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="860" y="76">03 · OLLAMA</text>
+            <text class="fnode__title" x="860" y="102">Extraer intención</text>
+            <text class="fnode__sub" x="860" y="122">Mistral Large 4 · JSON schema</text>
+            <text class="fnode__time" x="860" y="142">~1.2 s</text>
+            <circle class="fnode__dot" cx="1056" cy="70" r="6"/>
+            <path class="fnode__check" d="M 1052 70 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- node 3 -->
+          <g class="fnode" data-node="3" tabindex="0" role="button" aria-label="Paso 4: Calcular horquilla y prioridad">
+            <rect class="fnode__box" x="840" y="268" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="860" y="296">04 · CODE · REGLAS</text>
+            <text class="fnode__title" x="860" y="322">Horquilla + prioridad</text>
+            <text class="fnode__sub" x="860" y="342">Tarifas por servicio y urgencia</text>
+            <text class="fnode__time" x="860" y="362">3 ms</text>
+            <circle class="fnode__dot" cx="1056" cy="290" r="6"/>
+            <path class="fnode__check" d="M 1052 290 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- node 4 -->
+          <g class="fnode" data-node="4" tabindex="0" role="button" aria-label="Paso 5: Guardar lead en CRM u Odoo">
+            <rect class="fnode__box" x="440" y="268" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="460" y="296">05 · CRM · ODOO · API</text>
+            <text class="fnode__title" x="460" y="322">Guardar lead</text>
+            <text class="fnode__sub" x="460" y="342">Google Sheets · Odoo · webhook</text>
+            <text class="fnode__time" x="460" y="362">45 ms</text>
+            <circle class="fnode__dot" cx="656" cy="290" r="6"/>
+            <path class="fnode__check" d="M 652 290 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- node 5 -->
+          <g class="fnode" data-node="5" tabindex="0" role="button" aria-label="Paso 6: Respuesta al cliente y aviso al comercial">
+            <rect class="fnode__box" x="40" y="268" width="240" height="112" rx="14"/>
+            <text class="fnode__tag" x="60" y="296">06 · GMAIL · ACCIONES</text>
+            <text class="fnode__title" x="60" y="322">Respuesta + avisos</text>
+            <text class="fnode__sub" x="60" y="342">Borrador · comercial · seguimiento</text>
+            <text class="fnode__time" x="60" y="362">60 ms</text>
+            <circle class="fnode__dot" cx="256" cy="290" r="6"/>
+            <path class="fnode__check" d="M 252 290 l 3 3 l 6 -7" fill="none" stroke="#0C0B09" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="canvas-foot">
+        <div class="node-detail" id="node-detail">
+          <b>Pulsa un nodo</b> para ver qué hace por dentro, o ejecuta el flujo para verlo trabajar en tiempo real.
+        </div>
+        <div class="run-readout" id="run-readout" aria-live="polite">
+          <b>Estado:</b> <span id="ro-state">en espera</span><br>
+          <b>Proveedor:</b> <span id="ro-provider">Ollama</span><br>
+          <b>Modelo:</b> <span id="ro-model">mistral-large-4:cloud</span><br>
+          <b>Latencia:</b> <span id="ro-latency">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-grid">
+      <div class="panel">
+        <div class="panel__head"><b>Entrada del cliente</b><span>WhatsApp · email · formulario</span></div>
+        <div class="panel__body">
+          <div class="chips" id="chips">
+            <button class="chip" type="button" data-sample="bano">Baño · Madrid</button>
+            <button class="chip" type="button" data-sample="cocina">Cocina · Valencia</button>
+            <button class="chip" type="button" data-sample="integral">Integral · Barcelona</button>
+            <button class="chip" type="button" data-sample="deco">Decoración · Sevilla</button>
+          </div>
+          <label for="msg" class="hint" style="display:block;margin-bottom:8px">Mensaje recibido</label>
+          <textarea id="msg" spellcheck="false">Hola, me llamo Marta. Queremos reformar un baño de 6 m² en Madrid, estilo moderno, con presupuesto de unos 8.000 €. Lo antes posible, idealmente este mes. ¿Podéis pasarme una idea del coste?</textarea>
+          <div class="demo-actions">
+            <button class="btn btn--primary" id="run" type="button">Ejecutar flujo ▸</button>
+            <span class="hint">Se ejecuta en tu navegador · sin enviar datos</span>
+          </div>
+          <div class="note">
+            <b>Nota transparente:</b> esta demo usa reglas locales en JavaScript para que puedas probarla sin API key. En el workflow n8n, el nodo 3 llama de verdad a <b>Ollama</b> con el modelo <b>mistral-large-4:cloud</b> (Mistral Large 4) y salida JSON validada por esquema; el resto (webhook, cálculo, CRM, email) es el mismo flujo.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><b>Salida del sistema</b><span>Lead estructurado + acciones</span></div>
+        <div class="panel__body">
+          <div class="result-tabs" role="tablist" aria-label="Salida del flujo">
+            <button class="tab is-active" type="button" role="tab" id="tab-data" aria-selected="true" aria-controls="panel-data" data-tab="data">Datos estructurados</button>
+            <button class="tab" type="button" role="tab" id="tab-reply" aria-selected="false" aria-controls="panel-reply" data-tab="reply">Respuesta y presupuesto</button>
+            <button class="tab" type="button" role="tab" id="tab-actions" aria-selected="false" aria-controls="panel-actions" data-tab="actions">Acciones</button>
+          </div>
+          <div class="result is-active" role="tabpanel" id="panel-data" aria-labelledby="tab-data" data-result="data">
+            <pre class="json" id="out-json">// Pulsa «Ejecutar flujo» para ver la salida</pre>
+          </div>
+          <div class="result" role="tabpanel" id="panel-reply" aria-labelledby="tab-reply" data-result="reply">
+            <div class="estimate" id="out-estimate">
+              <div class="metric"><span>Horquilla orientativa</span><strong id="out-range">—</strong><small id="out-range-note">Sujeta a visita técnica</small></div>
+              <div class="metric"><span>Prioridad / siguiente paso</span><strong id="out-priority" style="font-size:1.05rem;line-height:1.35">—</strong><small id="out-next">—</small></div>
+            </div>
+            <div class="quote-box" id="out-reply">—</div>
+          </div>
+          <div class="result" role="tabpanel" id="panel-actions" aria-labelledby="tab-actions" data-result="actions">
+            <div class="actions-list" id="out-actions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arquitectura">
+    <div class="section-head">
+      <p class="kicker">02 · Arquitectura del sistema</p>
+      <h2>Cómo está montado por dentro</h2>
+      <p>Un orquestador (<b>n8n</b>), un modelo gestionado por ti (<b>Ollama con Mistral Large 4</b>) y conectores estándar a las herramientas que ya usa una empresa de reformas. El mismo patrón escala a <b>CRM, Odoo y Mercado Libre</b>.</p>
+    </div>
+
+    <div class="arch">
+      <div class="arch__col">
+        <div class="arch__label">Entradas</div>
+        <div class="arch-card"><b>WhatsApp</b><span>Consulta directa del cliente → webhook</span></div>
+        <div class="arch-card"><b>Email</b><span>Buzón comercial → reenvío al webhook</span></div>
+        <div class="arch-card"><b>Web / formularios</b><span>Landing, portales y campañas</span></div>
+      </div>
+
+      <div class="arch__mid">
+        <div class="arch-link">── POST /webhook/reformas360-lead ──▸</div>
+        <div class="arch-card arch-card--core">
+          <b>n8n · Orquestador</b>
+          <span>Recibe, normaliza, enruta y registra cada paso. Reintentos, idempotencia y logs.</span>
+          <div class="arch-core__inner">
+            <div><b>Ollama · mistral-large-4:cloud</b> — extracción JSON con esquema estricto</div>
+            <div><b>Reglas de negocio</b> — tarifas, prioridad y horquilla orientativa</div>
+            <div><b>Human-in-the-loop</b> — la respuesta al cliente queda en borrador</div>
+          </div>
+        </div>
+        <div class="arch-link">── acciones ──▸</div>
+      </div>
+
+      <div class="arch__col">
+        <div class="arch__label">Salidas e integraciones</div>
+        <div class="arch-card"><b>CRM · Google Sheets · Odoo</b><span>Lead creado/actualizado por <code>lead_id</code></span></div>
+        <div class="arch-card"><b>Respuesta al cliente</b><span>Gmail/WhatsApp lista para revisar y enviar</span></div>
+        <div class="arch-card"><b>Aviso al comercial</b><span>Prioridad, resumen y siguiente paso</span></div>
+        <div class="arch-card"><b>Mercado Libre / Odoo</b><span>Sync de stock, pedidos y precios vía API</span></div>
+      </div>
+    </div>
+
+    <div class="guardrails">
+      <span class="pill"><b>Modelo:</b> Ollama · mistral-large-4:cloud</span>
+      <span class="pill"><b>Salida:</b> JSON schema validado</span>
+      <span class="pill"><b>Idempotencia:</b> sin leads duplicados</span>
+      <span class="pill"><b>Reintentos + backoff</b></span>
+      <span class="pill"><b>Auditoría</b> de cada decisión</span>
+      <span class="pill"><b>Coste medible</b> por lead</span>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="section-head">
+      <p class="kicker">03 · Workflow n8n</p>
+      <h2>El workflow real, listo para importar</h2>
+      <p>Nodos estándar de n8n, sin código propietario. El modelo es <b>Ollama</b> con <b>mistral-large-4:cloud</b>, llamando a <code>http://localhost:11434/api/chat</code> (si n8n corre en Docker u otro host, cambia solo la URL del nodo; no necesita variables de entorno ni API key con la sesión local de Ollama). Importa el JSON, conecta tus cuentas de Google y pruébalo con un POST al webhook.</p>
+    </div>
+    <div class="download-row">
+      <a class="btn btn--primary" href="/automatizacion-reformas/reformas360-workflow.json" download>Descargar reformas360-workflow.json</a>
+      <a class="btn" href="/CV_Daniel_Silva_Automatizacion_IA_ES.pdf" download>CV en PDF</a>
+    </div>
+  </section>
+
+  <section id="aplicacion">
+    <div class="section-head">
+      <p class="kicker">04 · Dónde encaja en reformas 360</p>
+      <h2>Un patrón, cuatro procesos de negocio</h2>
+      <p>El mismo esquema —entrada → IA que entiende y estructura → APIs que enriquecen → acciones en tus herramientas— sirve para toda la operación de interiorismo, obra y decoración.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card__icon">01 / Captación</div>
+        <h3>Leads que no se pierden</h3>
+        <p>Consultas de WhatsApp, email, web y portales entran al mismo flujo, se etiquetan y reciben respuesta en minutos, incluso fuera de horario.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">02 / Presupuestos</div>
+        <h3>Previsión antes de la visita</h3>
+        <p>Ollama (Mistral Large 4) extrae servicio, m², provincia, urgencia y estilo; las APIs calculan desplazamiento y tarifas orientativas, y el comercial llega a la visita con contexto.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">03 / Obra</div>
+        <h3>Partes e incidencias ordenados</h3>
+        <p>Mensajes de operarios o proveedores se convierten en tareas, fotos etiquetadas y avisos al jefe de obra; menos llamadas y menos trabajo manual.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">04 / Postventa</div>
+        <h3>Seguimiento y reputación</h3>
+        <p>Recordatorios automáticos de revisión, encuestas de satisfacción y solicitud de reseña en Google tras cada obra, con revisión humana antes de enviar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="implementacion">
+    <div class="section-head">
+      <p class="kicker">05 · Cómo lo llevaría a producción</p>
+      <h2>De demo a sistema fiable en 4 semanas</h2>
+      <p>Lo que ves aquí es la capa de orquestación. El valor está en conectarla con vuestros datos reales sin romper la operación.</p>
+    </div>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase__tag">Semana 1</div>
+        <h3>Mapa de procesos y datos</h3>
+        <p>Sesiones con comercial, jefe de obra y administración para listar entradas, tarifas, estados y responsables. Definimos qué se automatiza y qué decide siempre una persona.</p>
+      </div>
+      <div class="phase">
+        <div class="phase__tag">Semanas 2–3</div>
+        <h3>MVP en n8n + Ollama</h3>
+        <p>Webhook único, extracción con Mistral Large 4 validada por esquema, cálculo de horquilla, CRM/Odoo y notificaciones. Se prueba con consultas reales anonimizadas y se mide precisión.</p>
+      </div>
+      <div class="phase">
+        <div class="phase__tag">Semana 4+</div>
+        <h3>Endurecer y ampliar</h3>
+        <p>Reintentos, idempotencia, registro de auditoría, control de costes y alertas. Después, ampliación a partes de obra, postventa o sincronización con Mercado Libre usando el mismo patrón.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="cta">
+      <div>
+        <p class="kicker">Hablemos</p>
+        <h2>¿Lo vemos con una consulta real de tu empresa?</h2>
+        <p>En 30 minutos revisamos un caso real de principio a fin y lo dejo ejecutado en directo. Sin compromiso.</p>
+        <a class="btn btn--primary" href="mailto:dsrglrm@gmail.com?subject=Automatizaci%C3%B3n%20e%20IA%20-%20Reformas%20360">Escribir un correo</a>
+        <a class="btn" href="https://wa.me/584142317561?text=Hola%20Daniel%2C%20vi%20la%20demo%20de%20automatizaci%C3%B3n%20para%20reformas" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="/CV_Daniel_Silva_Automatizacion_IA_ES.pdf" download>Descargar CV</a>
+      </div>
+      <div class="cta__meta">
+        <b>Daniel Alejandro Silva Rojas</b><br>
+        Ingeniero de Automatización e IA<br>
+        Caracas, Venezuela · UTC−4 · 100 % remoto<br>
+        dsrglrm@gmail.com · +58 414-231-7561<br>
+        <a href="https://www.danielsilvarojas.dev/es" style="color:var(--accent)">danielsilvarojas.dev</a><br>
+        <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas/" style="color:var(--accent)">LinkedIn</a> · <a href="https://github.com/Dan178A" style="color:var(--accent)">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Daniel Silva · Demo local sin backend · n8n + Ollama (mistral-large-4:cloud) + APIs</span>
+    <span><a href="https://www.danielsilvarojas.dev/es">danielsilvarojas.dev</a> · <a href="/CV_Daniel_Silva_Automatizacion_IA_ES.pdf" download>CV PDF</a></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var PROVIDER = "ollama";
+  var PROVIDER_LABEL = "Ollama";
+  var MODEL = "mistral-large-4:cloud";
+  var samples = {
+    bano: "Hola, me llamo Marta. Queremos reformar un baño de 6 m² en Madrid, estilo moderno, con presupuesto de unos 8.000 €. Lo antes posible, idealmente este mes. ¿Podéis pasarme una idea del coste?",
+    cocina: "Buenas tardes, soy Carlos. Necesitamos cambiar la cocina de casa, unos 12 metros cuadrados, en Valencia. Nos gusta el estilo nórdico y tenemos pensado gastar unos 15.000 euros. Sin prisa, para el próximo mes.",
+    integral: "Hola, somos Ana y Luis. Queremos una reforma integral de un piso de 90 m² en Barcelona: cocina, baños, suelos y pintura. Presupuesto en torno a 95.000 €. Es urgente porque entramos a vivir en dos meses. ¿Podemos agendar una visita?",
+    deco: "Hola, me llamo Lucía. Busco interiorismo y decoración para un salón de 25 m² en Sevilla, estilo mediterráneo, con unos 4.000 euros. No tengo prisa, me gustaría ver opciones."
+  };
+
+  var provinces = ["Madrid", "Barcelona", "Valencia", "Sevilla", "Málaga", "Bilbao", "Zaragoza", "Alicante", "Murcia", "Palma", "Las Palmas", "Granada", "Valladolid", "Vigo", "A Coruña", "Cádiz", "Córdoba", "Santander", "San Sebastián", "Toledo", "Guadalajara", "Almería", "Tarragona", "Girona", "Pamplona", "Salamanca", "Oviedo", "Badajoz", "Lugo", "Ourense"];
+  var rates = {
+    "baño": { label: "Reforma de baño", low: 900, high: 1500, min: 2500 },
+    "cocina": { label: "Reforma de cocina", low: 850, high: 1400, min: 4000 },
+    "integral": { label: "Reforma integral", low: 600, high: 1050, min: 12000 },
+    "decoración": { label: "Interiorismo y decoración", low: 120, high: 280, min: 1500 },
+    "pintura": { label: "Pintura", low: 14, high: 28, min: 600 },
+    "suelo": { label: "Suelos", low: 35, high: 70, min: 900 },
+    "otro": { label: "Reforma general", low: 450, high: 850, min: 2000 }
+  };
+
+  function eur(n) {
+    return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  }
+
+  function parseNumber(str) {
+    if (!str) return null;
+    var s = String(str).trim();
+    if (/^\d{1,3}(\.\d{3})+([,.]\d+)?$/.test(s)) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (/^\d{1,3}(,\d{3})+([.]\d+)?$/.test(s)) {
+      s = s.replace(/,/g, "");
+    } else {
+      s = s.replace(",", ".");
+    }
+    var n = parseFloat(s);
+    return isNaN(n) ? null : n;
+  }
+
+  function fold(str) {
+    return String(str).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function analyze(text) {
+    var t = text.toLowerCase();
+    var name = null;
+    var mName = t.match(/(?:me llamo|soy)\s+([a-záéíóúüñ]+(?:\s+(?!(?:y|e|que|de|del|para|necesito|quiero|me|mi|un|una|el|la)\b)[a-záéíóúüñ]+)?)/);
+    if (mName) name = mName[1].split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+
+    var service = "otro";
+    if (/\b(baño|bano|aseo)\b/.test(t) && /\b(cocina)\b/.test(t)) service = "integral";
+    else if (/\b(integral|integrales|piso completo|casa completa|reforma completa)\b/.test(t)) service = "integral";
+    else if (/\b(baño|bano|aseo)\b/.test(t)) service = "baño";
+    else if (/\b(cocina)\b/.test(t)) service = "cocina";
+    else if (/\b(decoraci[oó]n|interiorismo|amueblar|decorar)\b/.test(t)) service = "decoración";
+    else if (/\b(pintura|pintar)\b/.test(t)) service = "pintura";
+    else if (/\b(suelo|suelos|parqu[eé]|tarima|laminado)\b/.test(t)) service = "suelo";
+
+    var m2 = null;
+    var mM2 = t.match(/(\d+(?:[.,]\d+)?)\s*(?:m2|m²|metros?\s*cuadrados|metros\b)/);
+    if (mM2) m2 = parseNumber(mM2[1]);
+
+    var province = null;
+    var tFold = fold(t);
+    for (var i = 0; i < provinces.length; i++) {
+      if (tFold.indexOf(fold(provinces[i])) !== -1) { province = provinces[i]; break; }
+    }
+
+    var budget = null;
+    var mBudget = text.match(/(?:presupuesto[^.]{0,24}?|unos|torno a|sobre|hasta|m[aá]ximo)\s*(\d[\d.,]*)\s*(?:€|euros?|eur)/i);
+    if (!mBudget) mBudget = text.match(/(\d[\d.,]*)\s*(?:€|euros?|eur)/i);
+    if (mBudget) budget = parseNumber(mBudget[1]);
+
+    var urgency = "media";
+    if (/\b(urgente|urgencia|lo antes posible|cuanto antes|esta semana|inmediato|ya mismo)\b/.test(t)) urgency = "alta";
+    else if (/\b(sin prisa|no tengo prisa|cuando pod[aá]is|m[aá]s adelante)\b/.test(t)) urgency = "baja";
+    if (/\b(pr[oó]ximo mes|este mes|en dos meses|dentro de)\b/.test(t) && urgency !== "alta") urgency = "media";
+
+    var styles = ["moderno", "moderna", "minimalista", "nórdico", "nordico", "rústico", "rustico", "clásico", "clasico", "industrial", "mediterráneo", "mediterraneo", "elegante", "lujo"];
+    var style = null;
+    for (var j = 0; j < styles.length; j++) {
+      if (t.indexOf(styles[j]) !== -1) { style = styles[j].replace(/^./, function (c) { return c.toUpperCase(); }); break; }
+    }
+
+    var rate = rates[service];
+    var low = null, high = null;
+    if (m2) {
+      low = Math.max(rate.min, Math.round((m2 * rate.low) / 50) * 50);
+      high = Math.max(low + 300, Math.round((m2 * rate.high) / 50) * 50);
+    }
+    var missing = [];
+    if (!m2) missing.push("superficie_m2");
+    if (!province) missing.push("provincia");
+    if (!budget) missing.push("presupuesto_cliente_eur");
+
+    var fields = [service !== "otro", m2, province, budget, urgency, style];
+    var found = fields.filter(Boolean).length;
+    var confidence = Math.min(0.97, 0.55 + found * 0.07);
+
+    var priority = "media";
+    if (urgency === "alta" || (budget && budget >= 20000) || service === "integral") priority = "alta";
+    if (missing.length >= 2 && urgency !== "alta") priority = "baja";
+
+    var next;
+    if (priority === "alta") next = "Agendar visita técnica en 24–48 h";
+    else if (priority === "media") next = "Llamada de cualificación y visita técnica";
+    else next = "Pedir datos faltantes (m² y provincia)";
+
+    /* ID determinista: un reintento del mismo mensaje reutiliza el lead_id (idempotencia). */
+    var seed = text.trim().toLowerCase() + "|" + (province || "");
+    var hash = 2166136261;
+    for (var k = 0; k < seed.length; k++) { hash ^= seed.charCodeAt(k); hash = Math.imul(hash, 16777619); }
+    var id = "LYN-" + new Date().getFullYear() + "-" + String((hash >>> 0) % 90000 + 10000);
+
+    return {
+      lead_id: id,
+      proveedor: PROVIDER,
+      modelo: MODEL,
+      nombre: name,
+      servicio: service,
+      servicio_label: rate.label,
+      superficie_m2: m2,
+      provincia: province,
+      presupuesto_cliente_eur: budget,
+      urgencia: urgency,
+      estilo: style,
+      presupuesto_estimado: low ? { minimo_eur: low, maximo_eur: high } : null,
+      prioridad: priority,
+      siguiente_paso: next,
+      datos_faltantes: missing,
+      confianza: Number(confidence.toFixed(2)),
+      resumen: "Consulta de " + rate.label.toLowerCase() + (m2 ? " de " + m2 + " m²" : "") + (province ? " en " + province : "") + "."
+    };
+  }
+
+  function colorize(obj) {
+    var json = JSON.stringify(obj, null, 2);
+    return json.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(
+      /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+      function (match) {
+        var cls = "n";
+        if (/^"/.test(match)) cls = /:$/.test(match) ? "k" : "s";
+        return '<span class="' + cls + '">' + match + "</span>";
+      }
+    );
+  }
+
+  function buildReply(lead) {
+    var hi = lead.nombre ? "Hola " + lead.nombre.split(" ")[0] + "," : "Hola,";
+    var parts = [hi, ""];
+    parts.push("Gracias por escribirnos y contarnos tu proyecto: " + lead.servicio_label.toLowerCase() + (lead.superficie_m2 ? " de " + lead.superficie_m2 + " m²" : "") + (lead.provincia ? " en " + lead.provincia : "") + ".");
+    if (lead.presupuesto_estimado) {
+      parts.push("Como orientación inicial, sin haber visto el espacio, una horquilla habitual para este tipo de trabajo estaría entre " + eur(lead.presupuesto_estimado.minimo_eur) + " y " + eur(lead.presupuesto_estimado.maximo_eur) + ". Es una estimación aproximada: el presupuesto definitivo se ajusta tras la visita técnica, según estado de instalaciones, materiales y acabados.");
+    } else {
+      parts.push("Para darte una horquilla orientativa necesitamos conocer los metros cuadrados aproximados y la provincia donde está la vivienda.");
+    }
+    if (lead.presupuesto_cliente_eur && lead.presupuesto_estimado && lead.presupuesto_cliente_eur < lead.presupuesto_estimado.minimo_eur) {
+      parts.push("Vemos que manejáis un presupuesto de " + eur(lead.presupuesto_cliente_eur) + "; lo tendremos en cuenta para priorizar calidades y proponeros alternativas que encajen.");
+    }
+    if (lead.prioridad === "alta") {
+      parts.push("Por la urgencia que nos comentas, podemos organizar una visita técnica en los próximos días para medir y dejar el presupuesto cerrado.");
+    } else {
+      parts.push("Si te parece bien, coordinamos una breve llamada o una visita técnica sin compromiso para afinar el presupuesto.");
+    }
+    parts.push("", "Un saludo,", "Equipo de [tu empresa]");
+    return parts.join("\n");
+  }
+
+  function buildActions(lead) {
+    var rows = [
+      { k: "CRM · Google Sheets / Odoo", v: "Lead " + lead.lead_id + " guardado · " + lead.servicio_label + (lead.provincia ? " · " + lead.provincia : "") },
+      { k: "Aviso al comercial", v: lead.prioridad === "alta" ? "Prioridad alta · aviso inmediato" : lead.prioridad === "media" ? "Prioridad media · bandeja del día" : "Prioridad baja · pedir datos" },
+      { k: "Respuesta al cliente", v: "Borrador listo para revisar y enviar" },
+      { k: "Seguimiento", v: lead.prioridad === "alta" ? "Recordatorio en 24 h si no hay respuesta" : "Recordatorio en 48 h si no hay respuesta" }
+    ];
+    return rows.map(function (r) {
+      return '<div class="action"><b>' + r.k + '</b><span class="hint">' + r.v + '</span><em>listo</em></div>';
+    }).join("");
+  }
+
+  function renderResult(lead) {
+    document.getElementById("out-json").innerHTML = colorize(lead);
+    document.getElementById("out-reply").textContent = buildReply(lead);
+    var rangeEl = document.getElementById("out-range");
+    var rangeNote = document.getElementById("out-range-note");
+    if (lead.presupuesto_estimado) {
+      rangeEl.textContent = eur(lead.presupuesto_estimado.minimo_eur) + " – " + eur(lead.presupuesto_estimado.maximo_eur);
+      rangeNote.textContent = "Orientativo · " + lead.servicio_label + (lead.superficie_m2 ? " · " + lead.superficie_m2 + " m²" : "") + " · sujeto a visita";
+    } else {
+      rangeEl.textContent = "Faltan datos";
+      rangeNote.textContent = "Necesitamos m² y provincia para calcular";
+    }
+    document.getElementById("out-priority").textContent = lead.prioridad.charAt(0).toUpperCase() + lead.prioridad.slice(1);
+    document.getElementById("out-next").textContent = lead.siguiente_paso;
+    document.getElementById("out-actions").innerHTML = buildActions(lead);
+  }
+
+  var running = false;
+  var DURATIONS = [140, 280, 1250, 320, 360, 420];
+
+  function setNode(i, state) {
+    var el = document.querySelector('.fnode[data-node="' + i + '"]');
+    if (!el) return;
+    el.classList.remove("is-active", "is-done");
+    if (state === "active") el.classList.add("is-active");
+    if (state === "done") el.classList.add("is-done");
+  }
+
+  function setLine(i, state) {
+    var el = document.getElementById("line-" + i);
+    if (!el) return;
+    el.classList.remove("is-active", "is-done");
+    if (state === "active") el.classList.add("is-active");
+    if (state === "done") el.classList.add("is-done");
+  }
+
+  function resetVisual() {
+    for (var n = 0; n < 6; n++) setNode(n, null);
+    for (var l = 0; l < 5; l++) setLine(l, null);
+    document.querySelectorAll(".fnode.is-picked").forEach(function (el) { el.classList.remove("is-picked"); });
+  }
+
+  function run() {
+    if (running) return;
+    var msg = document.getElementById("msg").value.trim();
+    var btn = document.getElementById("run");
+    var status = document.getElementById("pipe-status");
+    if (!msg) { alert("Escribe un mensaje para analizar."); return; }
+    running = true;
+    btn.disabled = true;
+    btn.textContent = "Ejecutando…";
+    status.textContent = "Ejecutando";
+    document.getElementById("ro-state").textContent = "iniciando…";
+    document.getElementById("ro-latency").textContent = "—";
+    resetVisual();
+
+    var lead = analyze(msg);
+    var startedAt = Date.now();
+    var t = 0;
+    for (var s = 0; s < 6; s++) {
+      (function (idx, at, dur) {
+        setTimeout(function () {
+          setNode(idx, "active");
+          if (idx > 0) setLine(idx - 1, "active");
+          document.getElementById("ro-state").textContent = "ejecutando paso " + (idx + 1) + "/6";
+        }, at);
+        setTimeout(function () {
+          setNode(idx, "done");
+          if (idx > 0) setLine(idx - 1, "done");
+        }, at + dur - 30);
+      })(s, t, DURATIONS[s]);
+      t += DURATIONS[s];
+    }
+
+    setTimeout(function () {
+      renderResult(lead);
+      var elapsed = ((Date.now() - startedAt) / 1000).toFixed(1).replace(".", ",");
+      status.textContent = "Completado";
+      document.getElementById("ro-state").innerHTML = '<span class="ok">completado</span>';
+      document.getElementById("ro-provider").textContent = PROVIDER_LABEL;
+      document.getElementById("ro-model").textContent = MODEL;
+      document.getElementById("ro-latency").textContent = elapsed + " s (simulado) · ~1,3 s en real";
+      btn.disabled = false;
+      btn.textContent = "Ejecutar flujo ▸";
+      running = false;
+    }, t + 60);
+  }
+
+  document.getElementById("run").addEventListener("click", run);
+
+  document.querySelectorAll("#chips .chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var key = chip.getAttribute("data-sample");
+      document.getElementById("msg").value = samples[key] || "";
+      run();
+    });
+  });
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (t) {
+        t.classList.remove("is-active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+      var name = tab.getAttribute("data-tab");
+      document.querySelectorAll(".result").forEach(function (r) {
+        r.classList.toggle("is-active", r.getAttribute("data-result") === name);
+      });
+    });
+  });
+
+  var nodeInfo = {
+    "0": "<b>01 · Webhook:</b> expone una URL POST que pueden llamar tu web, un formulario, WhatsApp Cloud API o tu CRM. Cuerpo esperado: <code>{\"message\": \"...\", \"canal\": \"whatsapp\", \"email\": \"...\"}</code>.",
+    "1": "<b>02 · Edit Fields:</b> normaliza el payload y añade metadatos (canal, fecha de recepción, email). Si el canal no trae email, se registra igualmente para completarlo después.",
+    "2": "<b>03 · Ollama · Mistral Large 4:</b> el nodo HTTP llama a <code>POST /api/chat</code> con <code>model: mistral-large-4:cloud</code>, <code>stream: false</code> y un <code>format</code> JSON schema estricto. Devuelve servicio, m², provincia, presupuesto, urgencia, estilo, resumen y datos faltantes. La URL y el modelo se editan directamente en el nodo (por defecto <code>http://localhost:11434/api/chat</code> y <code>mistral-large-4:cloud</code>).",
+    "3": "<b>04 · Code:</b> parsea <code>message.content</code>, valida tipos, aplica tarifas por servicio y reglas de prioridad (urgencia, presupuesto, reforma integral) y calcula la horquilla orientativa.",
+    "4": "<b>05 · CRM · Odoo:</b> inserta o actualiza una fila con el <code>lead_id</code> como clave para evitar duplicados si el webhook se reintenta. Se puede sustituir Google Sheets por Odoo (CRM/contactos) o por la API de vuestra app.",
+    "5": "<b>06 · Gmail · acciones:</b> avisa al comercial con asunto según prioridad y prepara la respuesta al cliente (visita técnica si es urgente; pedir datos si faltan). La respuesta queda como borrador para revisión humana."
+  };
+
+  function activateNode(node) {
+    document.querySelectorAll(".fnode").forEach(function (n) { n.classList.remove("is-picked"); });
+    node.classList.add("is-picked");
+    var key = node.getAttribute("data-node");
+    document.getElementById("node-detail").innerHTML = nodeInfo[key] || "";
+  }
+  document.querySelectorAll(".fnode").forEach(function (node) {
+    node.addEventListener("click", function () { activateNode(node); });
+    node.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activateNode(node); }
+    });
+  });
+
+  /* Render inicial del ejemplo para que la página muestre salida real desde el primer pintado. */
+  var initialText = document.getElementById("msg").value.trim();
+  if (initialText) {
+    renderResult(analyze(initialText));
+    document.getElementById("ro-state").textContent = "vista previa del ejemplo";
+    document.getElementById("ro-latency").textContent = "pulsa Ejecutar flujo";
+  }
+})();
+</script>
+</body>
+</html>
