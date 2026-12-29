@@ -14,6 +14,9 @@ const page = usePage()
 const isHome = computed(() => page.value === 'home')
 const homeHref = computed(() => pathForLang(lang.value, 'home'))
 const servicesHref = computed(() => pathForLang(lang.value, 'services'))
+/* Los CTA de "Servicios freelance" aterrizan directo en los paquetes y precios,
+   no en el hero de /services. */
+const servicesPricingHref = computed(() => `${servicesHref.value}#services`)
 const catalogHref = computed(() => pathForLang(lang.value, 'catalog'))
 /* Una sola fuente de FAQ para el bloque visible y el FAQPage JSON-LD. */
 const faqItems = computed(() => faqs[page.value][lang.value])
@@ -787,7 +790,7 @@ onBeforeUnmount(() => {
         <p class="hero__note">
           {{ isHome ? conv.hire : conv.free }}
           <template v-if="isHome">
-            <a :href="servicesHref" data-track="services_click">{{ conv.servicesLink }}</a>
+            <a :href="servicesPricingHref" data-track="services_click">{{ conv.servicesLink }}</a>
           </template>
         </p>
 
@@ -797,6 +800,51 @@ onBeforeUnmount(() => {
             <span class="hero__proof-label">{{ s.label }}</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- SERVICIOS (página /services: oferta y precios justo después del hero) -->
+    <section v-if="!isHome" id="services" class="section" aria-labelledby="services-title">
+      <div class="section-header reveal">
+        <h2 id="services-title">{{ t.services.title }}</h2>
+        <p class="section-subtitle">{{ t.services.subtitle }}</p>
+      </div>
+
+      <div class="svc__grid">
+        <article
+          v-for="(sv, i) in t.services.items" :key="sv.name"
+          class="svc-card reveal" :class="{ 'svc-card--featured': sv.featured }"
+          :style="{ '--reveal-delay': `${i * 80}ms` }"
+        >
+          <h3 class="svc-card__name">{{ sv.name }}</h3>
+          <p class="svc-card__price">
+            <span class="svc-card__from">{{ t.services.from }}</span>
+            <span class="svc-card__amount">{{ sv.price }}</span>
+          </p>
+          <span class="svc-card__meta">{{ sv.meta }}</span>
+          <p class="svc-card__desc">{{ sv.desc }}</p>
+          <ul class="svc-card__points">
+            <li v-for="pt in sv.points" :key="pt">
+              <i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ pt }}</span>
+            </li>
+          </ul>
+          <button type="button" class="btn svc-card__cta" :class="sv.featured ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
+            {{ t.services.cta }}
+          </button>
+        </article>
+      </div>
+
+      <p class="svc__rate reveal">{{ t.services.rate }}</p>
+
+      <div class="promo-catalog reveal">
+        <div class="promo-catalog__text">
+          <span class="promo-catalog__eyebrow">{{ t.catalogPromo.eyebrow }}</span>
+          <h3>{{ t.catalogPromo.title }}</h3>
+          <p>{{ t.catalogPromo.desc }}</p>
+        </div>
+        <a :href="catalogHref" class="btn btn--gradient" data-track="catalog_demo_click">
+          <i class="fa-solid fa-store" aria-hidden="true"></i> {{ t.catalogPromo.cta }}
+        </a>
       </div>
     </section>
 
@@ -831,7 +879,7 @@ onBeforeUnmount(() => {
       <div class="about__body reveal">
         <p v-for="(para, idx) in t.about.paragraphs" :key="idx" class="about__p">{{ para }}</p>
         <p class="about__cta">
-          <a :href="servicesHref" data-track="services_click" class="btn btn--outline">{{ conv.servicesLink }}</a>
+          <a :href="servicesPricingHref" data-track="services_click" class="btn btn--outline">{{ conv.servicesLink }}</a>
         </p>
       </div>
     </section>
@@ -911,51 +959,6 @@ onBeforeUnmount(() => {
           <figcaption :id="`case-${c.id}-caption`" class="case__caption">{{ c.media.caption[lang] }}</figcaption>
         </figure>
       </article>
-    </section>
-
-    <!-- SERVICIOS -->
-    <section v-if="!isHome" id="services" class="section" aria-labelledby="services-title">
-      <div class="section-header reveal">
-        <h2 id="services-title">{{ t.services.title }}</h2>
-        <p class="section-subtitle">{{ t.services.subtitle }}</p>
-      </div>
-
-      <div class="svc__grid">
-        <article
-          v-for="(sv, i) in t.services.items" :key="sv.name"
-          class="svc-card reveal" :class="{ 'svc-card--featured': sv.featured }"
-          :style="{ '--reveal-delay': `${i * 80}ms` }"
-        >
-          <h3 class="svc-card__name">{{ sv.name }}</h3>
-          <p class="svc-card__price">
-            <span class="svc-card__from">{{ t.services.from }}</span>
-            <span class="svc-card__amount">{{ sv.price }}</span>
-          </p>
-          <span class="svc-card__meta">{{ sv.meta }}</span>
-          <p class="svc-card__desc">{{ sv.desc }}</p>
-          <ul class="svc-card__points">
-            <li v-for="pt in sv.points" :key="pt">
-              <i class="fa-solid fa-check" aria-hidden="true"></i><span>{{ pt }}</span>
-            </li>
-          </ul>
-          <button type="button" class="btn svc-card__cta" :class="sv.featured ? 'btn--gradient' : 'btn--outline'" @click="requestProposal(sv.name)">
-            {{ t.services.cta }}
-          </button>
-        </article>
-      </div>
-
-      <p class="svc__rate reveal">{{ t.services.rate }}</p>
-
-      <div class="promo-catalog reveal">
-        <div class="promo-catalog__text">
-          <span class="promo-catalog__eyebrow">{{ t.catalogPromo.eyebrow }}</span>
-          <h3>{{ t.catalogPromo.title }}</h3>
-          <p>{{ t.catalogPromo.desc }}</p>
-        </div>
-        <a :href="catalogHref" class="btn btn--gradient" data-track="catalog_demo_click">
-          <i class="fa-solid fa-store" aria-hidden="true"></i> {{ t.catalogPromo.cta }}
-        </a>
-      </div>
     </section>
 
     <!-- FAQ (servicios): misma fuente que el FAQPage JSON-LD -->
@@ -1434,7 +1437,7 @@ onBeforeUnmount(() => {
     <footer class="footer">
       <p>© {{ new Date().getFullYear() }} · {{ t.footer }}</p>
       <p>
-        <a :href="isHome ? servicesHref : homeHref" :data-track="isHome ? 'services_click' : 'home_click'">{{ isHome ? t.nav.freelance : t.nav.home }}</a>
+        <a :href="isHome ? servicesPricingHref : homeHref" :data-track="isHome ? 'services_click' : 'home_click'">{{ isHome ? t.nav.freelance : t.nav.home }}</a>
         · <a :href="catalogHref" data-track="catalog_demo_click">{{ t.nav.catalog }}</a>
       </p>
     </footer>
