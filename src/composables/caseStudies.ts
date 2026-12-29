@@ -454,6 +454,46 @@ const allCaseStudies: CaseStudy[] = [
             caption: { es: 'Escáner Rust fail-closed: denylist Aho-Corasick, EXIF/ffprobe y códigos de salida 0/1/2.', en: 'Fail-closed Rust scanner: Aho-Corasick denylist, EXIF/ffprobe and exit codes 0/1/2.' },
         },
     },
+    {
+        id: 'voicepilot',
+        project: 'voicepilot',
+        cat: 'ai',
+        kind: { es: 'Open source · agente de voz', en: 'Open source · voice agent' },
+        title: { es: 'VoicePilot', en: 'VoicePilot' },
+        outcome: {
+            from: { es: 'solo decir hola', en: 'just saying hello' },
+            to: { es: 'llamada firmada', en: 'signed call' },
+            label: { es: 'webhook validado, seis tools, ventana TCPA y entrega HMAC-SHA256', en: 'validated webhook, six tools, TCPA window and HMAC-SHA256 delivery' },
+        },
+        problem: {
+            es: 'La mayoría de demos de agentes de voz se quedan en «el LLM dice hola»: no validan la firma de Twilio, no respetan la ventana horaria de llamadas ni entregan el resultado a un CRM. Agendar callbacks, transferir a una persona y reintentar la entrega es la parte difícil.',
+            en: 'Most voice-agent demos stop at "the LLM says hello": they do not validate Twilio signatures, do not honor the legal calling window and do not deliver the result to a CRM. Scheduling callbacks, transferring to a human and retrying delivery is the hard part.',
+        },
+        built: {
+            es: 'Un servicio FastAPI sobre Twilio ConversationRelay: webhooks con `X-Twilio-Signature` fail-closed, WebSocket `/ws/relay/{call_id}`, `AgentSession` con seis tools (calificar lead, formulario de admisión, callback, alerta, transferencia y búsqueda de llamante), ventana TCPA 08:00–21:00 local con opt-out, `CallOutcome` en JSON estricto y webhook `call.completed` firmado con HMAC-SHA256, idempotente y con 3 reintentos.',
+            en: 'A FastAPI service on Twilio ConversationRelay: fail-closed `X-Twilio-Signature` webhooks, WebSocket `/ws/relay/{call_id}`, an `AgentSession` with six tools (qualify lead, intake form, callback, alert, transfer and caller lookup), an 08:00–21:00 local TCPA window with opt-out, a strict-JSON `CallOutcome` and an HMAC-SHA256-signed, idempotent, 3-retry `call.completed` webhook.',
+        },
+        result: {
+            es: 'Doscientos nueve pruebas sin credenciales: `FakeLLM`, `FakeTwilioClient` y webhooks simulados reproducen una llamada completa, y CI las corre en SQLite y contra PostgreSQL 17 real. El simulador offline reproduce seis escenarios: calificar, formulario, callback, transferencia, consulta y buzón de voz.',
+            en: 'Two hundred and nine credential-free tests: `FakeLLM`, `FakeTwilioClient` and simulated webhooks replay a full call, and CI runs them on SQLite and against real PostgreSQL 17. The offline simulator covers six scenarios: qualify, form, callback, transfer, question and voicemail.',
+        },
+        facts: [
+            { es: 'Webhooks Twilio firmados, fail-closed', en: 'Signed Twilio webhooks, fail-closed' },
+            { es: 'Ventana TCPA 08:00–21:00 local, con DST y opt-out', en: 'TCPA window 08:00–21:00 local, DST-aware plus opt-out' },
+            { es: '209 pruebas offline; PostgreSQL 17 en CI', en: '209 offline tests; PostgreSQL 17 in CI' },
+        ],
+        stack: ['Python 3.12', 'FastAPI', 'Twilio ConversationRelay', 'PostgreSQL 17', 'SQLAlchemy async', 'Docker'],
+        links: [
+            { label: { es: 'Código en GitHub', en: 'Code on GitHub' }, href: 'https://github.com/Dan178A/voicepilot', icon: 'fa-brands fa-github' },
+            { label: { es: 'CI en verde', en: 'Passing CI' }, href: 'https://github.com/Dan178A/voicepilot/actions/workflows/ci.yml', icon: 'fa-solid fa-circle-check' },
+        ],
+        media: {
+            src: { es: '/cases/voicepilot.es.mp4', en: '/cases/voicepilot.en.mp4' },
+            poster: { es: '/cases/voicepilot.es.jpg', en: '/cases/voicepilot.en.jpg' },
+            alt: { es: 'Animación: una llamada entra por Twilio, atraviesa el agente con seis tools y sale como webhook firmado.', en: 'Animation: a call enters through Twilio, crosses the agent with six tools and leaves as a signed webhook.' },
+            caption: { es: 'Webhook firmado → ConversationRelay → agente con 6 tools → call.completed con HMAC-SHA256.', en: 'Signed webhook → ConversationRelay → 6-tool agent → HMAC-SHA256 call.completed.' },
+        },
+    },
 ]
 
 /* Solo los casos visibles; los marcados con `hidden: true` no se renderizan. */

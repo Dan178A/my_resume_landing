@@ -13,16 +13,16 @@ import {
 
 /* El ecosistema vive en una sola fuente de verdad (ecosystem.ts) y alimenta la
    sección, el catálogo y las fichas del modal. Estas pruebas fijan el contrato:
-   siete repositorios públicos, enlaces válidos, contenido bilingüe completo y
+   ocho repositorios públicos, enlaces válidos, contenido bilingüe completo y
    la sección montada con sus enlaces de acceso. */
 
 const REPO_URL = /^https:\/\/github\.com\/Dan178A\/[a-z0-9][a-z0-9-]*$/
 
 describe('ecosystem data', () => {
-    it('lists the seven open-source systems with unique repositories', () => {
-        expect(ecosystem).toHaveLength(7)
+    it('lists the eight open-source systems with unique repositories', () => {
+        expect(ecosystem).toHaveLength(8)
         const repos = ecosystem.map(e => e.repo)
-        expect(new Set(repos).size).toBe(7)
+        expect(new Set(repos).size).toBe(8)
         expect(repos).toEqual([
             'kipugrid',
             'foliopress',
@@ -31,6 +31,7 @@ describe('ecosystem data', () => {
             'pinlens',
             'meshpulse',
             'cloakreel',
+            'voicepilot',
         ])
     })
 
@@ -68,7 +69,7 @@ describe('ecosystem data', () => {
         }
     })
 
-    it('backs the "500+ tests" claim with the per-project counts', () => {
+    it('backs the "700+ tests" claim with the per-project counts', () => {
         const total = ecosystem.reduce((sum, e) => {
             const numbers = e.tests.match(/\d+/g)?.map(Number) ?? [];
             return sum + numbers.reduce((a, b) => a + b, 0)
@@ -85,20 +86,20 @@ describe('ecosystem data', () => {
             expect(copy.all.trim().length).toBeGreaterThan(0)
             expect(copy.footerLink.trim().length).toBeGreaterThan(0)
         }
-        expect(ecosystemCopy.es.stats.map(s => s.value)).toEqual(['7', '7', '500+', '0'])
+        expect(ecosystemCopy.es.stats.map(s => s.value)).toEqual(['8', '8', '700+', '0'])
     })
 })
 
 describe('ecosystem section', () => {
-    it('renders seven cards, each with code and CI access links', () => {
+    it('renders eight cards, each with code and CI access links', () => {
         const wrapper = mount(App, { global: { plugins: [createHead()] } })
 
         const section = wrapper.find('#ecosystem')
         expect(section.exists()).toBe(true)
-        expect(section.find('h2').text()).toMatch(/Seven systems, one standard|Siete sistemas, un mismo estándar/)
+        expect(section.find('h2').text()).toMatch(/Eight systems, one standard|Ocho sistemas, un mismo estándar/)
 
         const cards = wrapper.findAll('[data-testid="eco-card"]')
-        expect(cards).toHaveLength(7)
+        expect(cards).toHaveLength(8)
 
         for (const card of cards) {
             const links = card.findAll('a[href^="https://github.com/Dan178A/"]')

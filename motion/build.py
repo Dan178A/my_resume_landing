@@ -211,20 +211,20 @@ T.update({
         "en": dict(h="A network estimates the motion", c=["Distilled PWC-Net", "Affine path", "QP smoothing", "CUDA"]),
     },
     "ecosistema": {
-        "es": dict(bar="ci · 7 repositorios · 7 pipelines",
+        "es": dict(bar="ci · 8 repositorios · 8 pipelines",
                    cols=("repositorio", "pruebas", "CI"),
                    rows=[("01", "KipuGrid", "32 Go · 25 web"), ("02", "FolioPress", "75 Go · 45 web"),
                          ("03", "BridgeMind", "107 Python · 10 widget"), ("04", "SyncShell", "43 Rust · 15 Go · 17 UI"),
                          ("05", "PinLens", "47 Go · 20 web"), ("06", "MeshPulse", "34 Rust · 18 web"),
-                         ("07", "CloakReel", "61 Rust · 26 web")],
-                   total="575 pruebas · 7/7 pipelines en verde"),
-        "en": dict(bar="ci · 7 repositories · 7 pipelines",
+                         ("07", "CloakReel", "61 Rust · 26 web"), ("08", "VoicePilot", "209 Python")],
+                   total="784 pruebas · 8/8 pipelines en verde"),
+        "en": dict(bar="ci · 8 repositories · 8 pipelines",
                    cols=("repository", "tests", "CI"),
                    rows=[("01", "KipuGrid", "32 Go · 25 web"), ("02", "FolioPress", "75 Go · 45 web"),
                          ("03", "BridgeMind", "107 Python · 10 widget"), ("04", "SyncShell", "43 Rust · 15 Go · 17 UI"),
                          ("05", "PinLens", "47 Go · 20 web"), ("06", "MeshPulse", "34 Rust · 18 web"),
-                         ("07", "CloakReel", "61 Rust · 26 web")],
-                   total="575 tests · 7/7 pipelines passing"),
+                         ("07", "CloakReel", "61 Rust · 26 web"), ("08", "VoicePilot", "209 Python")],
+                   total="784 tests · 8/8 pipelines passing"),
     },
     "kipugrid": {
         "es": dict(h="Aislamiento en el motor", sub="Dos organizaciones, una sola puerta",
@@ -273,6 +273,26 @@ T.update({
         "en": dict(h="It never reports clean by default", sub="Fail-closed before publishing",
                    lines=("scan text · EXIF · ffprobe", "C***l", "empty denylist ⇒ error"),
                    codes=("0 clean", "1 finding", "2 error")),
+    },
+    "voicepilot": {
+        "es": dict(h="Cada llamada termina en un webhook firmado", sub="Twilio ConversationRelay · agente con 6 tools · ventana TCPA",
+                   steps=("X-Twilio-Signature", "WS /ws/relay", "AgentSession", "call.completed"),
+                   tools=("lookup_caller", "qualify_lead", "record_form_answer",
+                          "schedule_followup", "alert_team", "transfer_to_human"),
+                   lines=("POST /webhooks/twilio/voice → X-Twilio-Signature ✓",
+                          "agent loop · 6 tools · máx. 4 rondas",
+                          "outbound: TCPA 08:00–21:00 local · opt-out ✓",
+                          "POST call.completed → HMAC-SHA256 ✓"),
+                   badge="209 pruebas offline · CI con PostgreSQL 17"),
+        "en": dict(h="Every call ends in a signed webhook", sub="Twilio ConversationRelay · 6-tool agent · TCPA window",
+                   steps=("X-Twilio-Signature", "WS /ws/relay", "AgentSession", "call.completed"),
+                   tools=("lookup_caller", "qualify_lead", "record_form_answer",
+                          "schedule_followup", "alert_team", "transfer_to_human"),
+                   lines=("POST /webhooks/twilio/voice → X-Twilio-Signature ✓",
+                          "agent loop · 6 tools · max 4 rounds",
+                          "outbound: TCPA 08:00–21:00 local · opt-out ✓",
+                          "POST call.completed → HMAC-SHA256 ✓"),
+                   badge="209 offline tests · PostgreSQL 17 in CI"),
     },
 })
 
@@ -427,13 +447,13 @@ tl.to("#tr",{strokeDashoffset:0,duration:2,ease:"power2.inOut"},3);
 
 
 def ecosistema(t):
-    """Tablero de compilación: los siete repositorios y su CI, uno tras otro.
+    """Tablero de compilación: los ocho repositorios y su CI, uno tras otro.
 
     Sin titular propio: en la página la sección ya tiene su h2, y el video debe
     leerse como la terminal del build, no como una copia del encabezado."""
     css = """
-  .stage{padding:44px 64px;gap:16px}
-  .term{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(250,249,247,.12);
+  .stage{padding:40px 64px;gap:12px}
+  .term{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:1px solid rgba(250,249,247,.12);
     font-family:monospace;font-size:21px;color:#BDB4A4}
   .term .dots{display:flex;gap:7px}
   .term .dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
@@ -441,7 +461,7 @@ def ecosistema(t):
   .cols{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;margin:8px 0 2px;
     font-family:monospace;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:#BDB4A4}
   .row{display:grid;grid-template-columns:56px 1fr 340px 54px;gap:0 24px;align-items:center;
-    padding:16px 0;border-top:1px solid rgba(250,249,247,.12)}
+    padding:11px 0;border-top:1px solid rgba(250,249,247,.12)}
   .row:last-child{border-bottom:1px solid rgba(250,249,247,.12)}
   .idx{font-family:monospace;font-size:22px;color:#CDA860}
   .repo{font-size:26px;font-weight:600;letter-spacing:-.01em}
@@ -449,7 +469,7 @@ def ecosistema(t):
   .tick{justify-self:end;width:30px;height:30px}
   .tick circle{fill:none;stroke:rgba(205,168,96,.35);stroke-width:2}
   .tick path{fill:none;stroke:#CDA860;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  .total{display:flex;align-items:center;gap:16px;margin-top:20px;font-size:26px;font-weight:600;color:#E8D5A8}
+  .total{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:26px;font-weight:600;color:#E8D5A8}
   .total .bar{flex:1;height:2px;background:rgba(250,249,247,.12);overflow:hidden}
   .total .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#967337,#E2C47F);transform-origin:left;transform:scaleX(0)}
 """
@@ -760,11 +780,55 @@ tl.from(".codes span",{opacity:0,y:10,duration:.35,stagger:.18},3.6);
     return css, body, js
 
 
+def voicepilot(t):
+    css = """
+  .call{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+  .call .chip{font-size:22px}
+  .call i{font-style:normal;font-size:22px;color:#8E8576}
+  .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+  .tools span{font-family:monospace;font-size:18px;color:#BDB4A4;padding:8px 12px;border:1px solid rgba(250,249,247,.14);
+    border-radius:8px;background:rgba(22,19,13,.7)}
+  .win{margin-top:18px;border:1px solid rgba(250,249,247,.16);border-radius:12px;overflow:hidden;background:rgba(17,15,11,.94)}
+  .wbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#8E8576;background:rgba(28,24,17,.9)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .term{padding:16px 22px;font-family:monospace;font-size:21px;line-height:1.75;color:#BDB4A4}
+  .term div{opacity:0}.term div:last-child{color:#E8D5A8}
+  .badge{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(205,168,96,.5);
+    color:#E8D5A8;font-family:monospace;font-size:20px;background:rgba(205,168,96,.08)}
+"""
+    steps = "".join(
+        f'<span class="chip" id="s{i}">{st}</span>' + (f'<i id="a{i}">→</i>' if i < len(t['steps']) - 1 else '')
+        for i, st in enumerate(t['steps'])
+    )
+    tools = "".join(f'<span>{tool}</span>' for tool in t['tools'])
+    lines = "".join(f'<div>{line}</div>' for line in t['lines'])
+    body = f"""<h2 id="h">{t['h']}</h2><p class="sub">{t['sub']}</p>
+<div class="call" id="call">{steps}</div>
+<div class="tools" id="tools">{tools}</div>
+<div class="win" id="win">
+  <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>voicepilot · call.completed</div>
+  <div class="term" id="term">{lines}</div>
+</div>
+<div><span class="badge" id="badge">{t['badge']}</span></div>"""
+    js = """
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#call .chip",{opacity:0,scale:.85,duration:.35,stagger:.28,ease:"back.out(1.6)"},.7);
+tl.from("#call i",{opacity:0,duration:.2,stagger:.28},.85);
+tl.from("#tools span",{opacity:0,y:10,duration:.32,stagger:.12},1.8);
+tl.from("#win",{opacity:0,y:18,duration:.5},2.3);
+tl.to("#term div",{opacity:1,duration:.3,stagger:.55},2.7);
+tl.from("#badge",{opacity:0,y:10,duration:.4},4.9);
+"""
+    return css, body, js
+
+
 BUILDERS = {"dropaudio": dropaudio, "reel-studio": reel, "monitoring": monitoring, "stabilization": stabilization,
             "voice": voice, "rif": rif, "bolsa": bolsa, "mesh": mesh, "flownet": flownet,
             "ecosistema": ecosistema, "kipugrid": kipugrid, "foliopress": foliopress,
             "bridgemind": bridgemind, "syncshell": syncshell, "pinlens": pinlens,
-            "meshpulse": meshpulse, "cloakreel": cloakreel}
+            "meshpulse": meshpulse, "cloakreel": cloakreel, "voicepilot": voicepilot}
 
 
 # --- Hero: fondo de 12 s sin texto, en bucle continuo (el último cuadro empalma con el primero) ---

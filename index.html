@@ -62,7 +62,7 @@
           "givenName": "Daniel Alejandro",
           "familyName": "Silva Rojas",
           "jobTitle": "Senior Backend & Real-Time Systems Engineer",
-          "description": "Software and systems engineer with 5 years shipping production systems: real-time telemetry and low-latency WebSocket architectures, coordinated control of industrial IoT hardware, offline-first ecosystems with bidirectional cloud sync, industrial time-series analysis and applied AI. Founder and architect of DropAudio CCS, an e-commerce platform in production where the team runs daily sales and deliveries; author of seven open-source systems (Go, Rust, TypeScript, Python) with passing CI. Open to full-time remote roles; freelance services at /services.",
+          "description": "Software and systems engineer with 5 years shipping production systems: real-time telemetry and low-latency WebSocket architectures, coordinated control of industrial IoT hardware, offline-first ecosystems with bidirectional cloud sync, industrial time-series analysis and applied AI. Founder and architect of DropAudio CCS, an e-commerce platform in production where the team runs daily sales and deliveries; author of eight open-source systems (Go, Rust, TypeScript, Python) with passing CI. Open to full-time remote roles; freelance services at /services.",
           "url": "https://www.danielsilvarojas.dev/",
           "image": "https://www.danielsilvarojas.dev/1699966173589.jpg",
           "email": "mailto:dsrglrm@gmail.com",
@@ -95,7 +95,8 @@
             "Rust", "C++", "Python", "TypeScript", "PyQt", "Vue.js", "Nuxt.js", "FastAPI", "Node.js",
             "Polars", "SciPy", "OpenCV", "PyTorch", "Computer Vision", "OCR",
             "Supabase", "PostgreSQL", "MySQL", "AWS", "Docker", "CI/CD", "PyInstaller",
-            "RAG", "Generative AI", "E-commerce", "Technical SEO",
+            "RAG", "Generative AI", "Voice AI Agents", "Twilio ConversationRelay",
+            "HMAC-SHA256 webhooks", "TCPA compliance", "E-commerce", "Technical SEO",
             "PostgreSQL Row-Level Security", "Typst", "Tauri 2", "Qdrant", "WebAssembly", "Aho-Corasick"
           ],
           "makesOffer": [
@@ -352,6 +353,15 @@
           "description": "Fail-closed leak gate: a Rust CLI audits text, EXIF metadata and ffprobe video tags, masks every match in logs and JSON, and exits non-zero when the denylist is missing or empty. A private Nuxt 4 Studio manages deliverable state and the public Hub is generated as a static, audited export. 61 Rust and 26 web tests.",
           "programmingLanguage": "Rust, TypeScript",
           "codeRepository": "https://github.com/Dan178A/cloakreel",
+          "creator": { "@id": "https://www.danielsilvarojas.dev/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://www.danielsilvarojas.dev/#project-voicepilot",
+          "name": "VoicePilot",
+          "description": "Production-shaped AI voice intake agent on Twilio ConversationRelay and FastAPI: signature-validated Twilio webhooks, a tool-calling agent loop with six tools (lead qualification, intake form, TCPA-compliant callbacks, alerts, human transfer), an HMAC-SHA256-signed and idempotent call.completed webhook, and an offline CLI simulator. 209 tests run with zero credentials; PostgreSQL 17 runs in CI.",
+          "programmingLanguage": "Python",
+          "codeRepository": "https://github.com/Dan178A/voicepilot",
           "creator": { "@id": "https://www.danielsilvarojas.dev/#person" }
         }
       ]

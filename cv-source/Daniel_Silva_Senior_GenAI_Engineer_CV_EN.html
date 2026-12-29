@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daniel Silva - Senior GenAI Engineer (RAG · MCP · LLMs) - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.45in 0.58in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.3; color: #111; margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0 0 2px; }
+  .headline { color: #1f3a68; font-weight: bold; font-size: 11pt; margin: 0 0 4px; }
+  .contact p { margin: 0; font-size: 9.3pt; }
+  .contact .avail { margin-top: 2px; }
+  h2 { color: #1f3a68; font-size: 10.6pt; letter-spacing: .5px; text-transform: uppercase; margin: 9px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #1f3a68; }
+  p { margin: 0 0 3px; }
+  .job { margin-bottom: 5px; break-inside: avoid-page; }
+  .job-title { font-weight: bold; margin: 0; }
+  .job-meta { font-style: italic; margin: 0 0 2px; }
+  ul { margin: 0 0 3px; padding-left: 17px; }
+  li { margin: 0 0 1px; }
+  .skills p { margin: 0 0 1px; }
+</style>
+</head>
+<body>
+
+<h1>Daniel Alejandro Silva Rojas</h1>
+<p class="headline">Senior GenAI Engineer — RAG · MCP · LLM Agents | Python · FastAPI · TypeScript</p>
+<div class="contact">
+  <p>Caracas, Venezuela (UTC−4, overlaps US East) · Remote · +58 414-231-7561 · <a href="mailto:dsrglrm@gmail.com">dsrglrm@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas">linkedin.com/in/daniel-alejandro-silva-rojas</a> · GitHub: <a href="https://github.com/Dan178A">github.com/Dan178A</a></p>
+  <p>Portfolio: <a href="https://www.danielsilvarojas.dev">danielsilvarojas.dev</a></p>
+  <p class="avail">Available immediately for full-time remote roles. Open to direct B2B contracting as an independent professional (W-8BEN), invoiced monthly in USD.</p>
+</div>
+
+<h2>Summary</h2>
+<p>Senior software engineer with 5+ years building and operating production systems end to end, focused on GenAI and agentic AI. Hands-on experience with <b>RAG</b> (BridgeMind: FastAPI + Qdrant + PostgreSQL 17, page-level citations and 107 tests), <b>MCP</b> (integrated into internal tooling at my previous job), <b>A2A</b> coordination between agents through zcode, my own multi-agent orchestration tooling, and <b>LLMs</b> (real-time voice assistant with Gemini Live; local models with Ollama). Python is my main language for AI services (FastAPI, PyQt5, orchestrators). I work AI-first: Claude Code for planning, refactoring and tests, and local agents in Ollama for parallel implementation. Strong on clean code, SOLID, unit and integration testing, CI/CD, Docker and relational/vector databases.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>GenAI &amp; Agentic AI:</b> RAG, MCP (Model Context Protocol), A2A agent coordination, LLM agents, prompt engineering, embeddings &amp; vector search (Qdrant), tool calling through whitelisted RPC, Gemini Live API, Ollama, AI-assisted development (Claude Code, sub-agent orchestration), OCR (PaddleOCR)</p>
+  <p><b>Languages:</b> Python, TypeScript / JavaScript, Rust, C++, SQL</p>
+  <p><b>Backend:</b> FastAPI, Node.js, NestJS, Express, REST APIs, gRPC, WebSockets, Socket.IO, microservices, event-driven architecture</p>
+  <p><b>Data:</b> PostgreSQL (schema design, indexing, query optimization, Row-Level Security, pg_cron), Qdrant (vector DB), MySQL, MariaDB, Redis, MongoDB, Supabase</p>
+  <p><b>Cloud &amp; DevOps:</b> AWS (EC2, S3, RDS, Lambda, CodePipeline), Google Cloud, Docker, CI/CD (GitHub Actions, GitLab CI), Linux, Vercel</p>
+  <p><b>Engineering practices:</b> clean code, SOLID, design patterns, pytest (unit and integration), ruff, pyright, code review, Git</p>
+  <p><b>Frontend:</b> React, Vue 3, Nuxt 3, Tailwind CSS</p>
+</div>
+
+<h2>Experience</h2>
+<div class="job">
+  <p class="job-title">Lead Performance &amp; Systems Engineer — Ea2technology (Canada, remote)</p>
+  <p class="job-meta">Jul 2021 – Sep 2026</p>
+  <ul>
+    <li>Integrated MCP (Model Context Protocol) into internal tooling so LLM-assisted workflows could call internal services through standard tool interfaces.</li>
+    <li>Built the Python orchestrator of an offline-first desktop ecosystem (Python, FastAPI, Node/TypeScript services, MariaDB, S3): explicit timeouts, connection circuit breaker, per-endpoint retries and bidirectional cloud↔local reconciliation.</li>
+    <li>Built a desktop app for coordinated control of networked industrial IoT hardware (Python, PyQt5, Socket.IO), designed to run unattended on unreliable networks; in field use for 5 years.</li>
+    <li>Integrated an AI audio transcription and synthesis pipeline into an industrial platform; optimized the compute-critical components in Rust and C++.</li>
+    <li>Architected a full-duplex WebSocket layer that replaced HTTP polling for real-time dashboards: latency from 200–500 ms to 1–10 ms and up to 95% less bandwidth.</li>
+    <li>Led the migration of legacy monoliths to cloud-native microservices on AWS, defining service boundaries, deployment flow and architectural trade-offs.</li>
+    <li>Created and maintained the main industrial web platform (Nuxt/Vue, Express/TypeScript, Sequelize/MySQL, AWS): ~2,000 commits; integration point and build/release owner for a ~14-person team.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">Senior Software Engineer (Contract) — Vessel Inspection and Assessment Corp (VIAAC)</p>
+  <p class="job-meta">Remote, maritime / oil &amp; gas | Jan 2023 – Jul 2025</p>
+  <ul>
+    <li>Built and containerized backend services with NestJS and Docker; set up CI/CD with GitLab CI, GitHub Actions and AWS CodePipeline.</li>
+    <li>Audited 4 production stacks and fixed 3 memory leaks and concurrency bottlenecks in point-cloud processing (up to 1.2M points): a sequential job dropped from 12–14 hours to 5 hours and data-navigation response from ~1 s to 15–20 ms.</li>
+    <li>Engineered TCP socket and WebSocket services with custom file-transfer protocols for high-frequency environments.</li>
+    <li>Developed video stabilization engines (Python, NumPy, SciPy, OpenCV) with 65–80% jitter reduction at 60 fps.</li>
+    <li>Presented audit findings and remediation standards to the client's engineering team.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">IT Support Specialist — RenéDessés de Venezuela</p>
+  <p class="job-meta">Caracas, Venezuela | Jan 2021 – Sep 2021</p>
+  <ul>
+    <li>Sole systems administrator for an 80-person company: Cisco network, MySQL Server, Apache/Linux servers and user support.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="job">
+  <p class="job-title">BridgeMind — GenAI copilot with RAG and verifiable citations — FastAPI · Qdrant · PostgreSQL 17 · React 19</p>
+  <p class="job-meta">Open source: <a href="https://github.com/Dan178A/BridgeMind">github.com/Dan178A/BridgeMind</a></p>
+  <ul>
+    <li>Document Q&amp;A over Qdrant: pages are chunked and indexed with org_id, document_id and page metadata; document queries retrieve the relevant fragments (always filtered by organization) and answer with exact document and page citations.</li>
+    <li>Deterministic intent router (direct | clarify | rag | rpc_query) with no model or network call, separating document RAG from structured queries; the model never writes SQL — structured access goes only through whitelisted RPC functions with strict Pydantic validation.</li>
+    <li>Multi-tenant isolation: PostgreSQL 17 Row-Level Security forced on the app role, per-transaction session context from an HS256 signed token, identity never taken from the request body.</li>
+    <li>107 unit and integration tests (RLS and RAG isolation between organizations, rejected injection, concurrency, PDF extraction); ruff, pyright and GitHub Actions CI against real PostgreSQL 17 and Qdrant.</li>
+    <li>Model-agnostic design: the demo uses deterministic feature-hashing embeddings and extractive synthesis (no API keys or network); semantic embeddings and an LLM are drop-in replacements.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">RealtimeVoiceAssistant — real-time voice agent — Rust (Tokio) · Python · Gemini Live</p>
+  <p>Conversational voice assistant with streaming transcription and speech synthesis over WebSockets; latency-critical audio components in Rust for sub-100 ms responses.</p>
+</div>
+<div class="job">
+  <p class="job-title">AgentDesk — desktop AI workbench — Tauri 2 · React · Ollama</p>
+  <p>Desktop AI client over local LLMs: skills via slash commands, visible reasoning and multi-agent orchestration, with preview panel and attachments.</p>
+</div>
+<div class="job">
+  <p class="job-title">zcode — multi-agent orchestration tooling — A2A coordination</p>
+  <p>My own tooling for coordinating agents between themselves (A2A), with session plans and sub-agent orchestration, used daily for AI-assisted development.</p>
+</div>
+<div class="job">
+  <p class="job-title">DropAudio CCS — production e-commerce platform (dropaudioccs.com) — Nuxt 3 · PostgreSQL · Supabase</p>
+  <ul>
+    <li>Built and run the live store end to end: PostgreSQL schema with Row-Level Security, indexes and optimized queries, multi-currency checkout, Mercado Libre automation (OAuth 2.0 → webhook → PostgreSQL queue → worker), pg_cron + Web Push; 275 verified customer reviews.</li>
+  </ul>
+</div>
+<div class="job">
+  <p class="job-title">extract_rif — FastAPI · PaddleOCR · Docker</p>
+  <p>HTTP microservice that extracts structured data from tax documents (PDF or image) with a dual-engine OCR pipeline.</p>
+</div>
+
+<h2>Education</h2>
+<p><b>B.Sc. in Computer Science</b> — Universidad del Zulia (LUZ-IUTA), Venezuela | Apr 2025</p>
+<p><b>Associate Degree (TSU) in Information Technology</b> — Universidad del Zulia (LUZ-IUTA) | 2018 – 2021</p>
+<p><b>Introduction to Generative AI</b> — Duke University (Coursera, 2025)</p>
+
+<h2>Languages</h2>
+<p>Spanish (native) · English (B2, upper-intermediate — five years working daily with a Canada-based team)</p>
+
+</body>
+</html>

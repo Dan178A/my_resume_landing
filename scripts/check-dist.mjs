@@ -111,7 +111,7 @@ for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'GPTBot']) if (!robots.incl
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail('robots.txt: Sitemap line missing')
 
 const llms = read('llms.txt')
-if (!llms.includes('Last updated: 2026-12-18')) fail('llms.txt: Last updated missing')
+if (!llms.includes('Last updated: 2026-12-29')) fail('llms.txt: Last updated missing')
 if (!llms.includes('275 verified reviews as of December 2026')) fail('llms.txt: dated reviews missing')
 if (!llms.includes('DropAudio Reel Studio')) fail('llms.txt: Reel Studio missing')
 if (!llms.includes('es/catalogo-online')) fail('llms.txt: online catalog demo missing')
@@ -119,14 +119,14 @@ if (/built and run end to end/i.test(llms)) fail('llms.txt: outdated DropAudio o
 
 const sitemap = read('sitemap.xml')
 for (const loc of ['/', '/es', '/services', '/es/services', '/online-catalog', '/es/catalogo-online']) {
-  const re = new RegExp(`<loc>${SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${loc.replace(/\//g, '\\/')}</loc>\\s*<lastmod>2026-12-18</lastmod>`)
-  if (!re.test(sitemap)) fail(`sitemap.xml: ${loc} lastmod != 2026-12-18`)
+  const re = new RegExp(`<loc>${SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${loc.replace(/\//g, '\\/')}</loc>\\s*<lastmod>2026-12-29</lastmod>`)
+  if (!re.test(sitemap)) fail(`sitemap.xml: ${loc} lastmod != 2026-12-29`)
 }
 if (!existsSync(join(dist, 'demo-catalog', 'placeholder.svg'))) fail('dist/demo-catalog assets missing')
 if (!/<loc>https:\/\/www\.danielsilvarojas\.dev\/dropaudioccs-portafolio<\/loc>\s*<lastmod>2026-12-11<\/lastmod>/.test(sitemap)) fail('sitemap.xml: untouched dropaudioccs-portafolio lastmod changed')
 
 const humans = read('humans.txt')
-if (!humans.includes('Last update: 2026-12-18')) fail('humans.txt: date not updated')
+if (!humans.includes('Last update: 2026-12-29')) fail('humans.txt: date not updated')
 
 try {
   const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'))

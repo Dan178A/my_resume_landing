@@ -1,4 +1,4 @@
-/* Ecosistema open source: siete sistemas con el mismo estándar de producción.
+/* Ecosistema open source: ocho sistemas con el mismo estándar de producción.
    Una sola fuente de verdad: la sección "ecosistema", el catálogo de proyectos
    y las fichas técnicas del modal leen de aquí.
 
@@ -32,21 +32,21 @@ export const githubUrl = (repo: string): string => `${GH}/${repo}`
 export const ciUrl = (repo: string): string => `${githubUrl(repo)}/actions/workflows/ci.yml`
 export const reposListUrl = `${GH}?tab=repositories&q=&type=public&sort=updated`
 
-/* Total de pruebas declaradas en las siete tarjetas: 32+25, 75+45, 107+10,
-   43+15+17, 47+20, 34+18 y 61+26 = 575. La sección lo redondea a "500+"; el
+/* Total de pruebas declaradas en las ocho tarjetas: 32+25, 75+45, 107+10,
+   43+15+17, 47+20, 34+18, 61+26 y 209 = 784. La sección lo redondea a "700+"; el
    detalle por repositorio está en cada tarjeta. Un test fija esta suma. */
-export const ecosystemTestTotal = 575
+export const ecosystemTestTotal = 784
 
 export const ecosystemCopy = {
     es: {
-        title: 'Siete sistemas, un mismo estándar.',
+        title: 'Ocho sistemas, un mismo estándar.',
         subtitle: 'open source, de punta a punta',
         lead: 'Un ecosistema construido como si cada pieza fuera a producción: aislamiento de datos en el motor, compiladores deterministas, actualizadores que nunca dejan el sistema a medias. Cada repositorio tiene su pipeline y sus pruebas reales; no son demos.',
         statsLabel: 'El ecosistema en cifras',
         stats: [
-            { value: '7', label: 'repositorios públicos' },
-            { value: '7', label: 'pipelines en verde' },
-            { value: '500+', label: 'pruebas automatizadas' },
+            { value: '8', label: 'repositorios públicos' },
+            { value: '8', label: 'pipelines en verde' },
+            { value: '700+', label: 'pruebas automatizadas' },
             { value: '0', label: 'credenciales en el código' },
         ],
         green: 'CI en verde',
@@ -54,21 +54,21 @@ export const ecosystemCopy = {
         code: 'Código',
         ci: 'CI',
         detail: 'Ficha técnica',
-        all: 'Ver los siete en GitHub',
+        all: 'Ver los ocho en GitHub',
         footerLink: 'Ecosistema open source',
-        videoAlt: 'Animación: los siete repositorios compilan uno tras otro y sus pipelines de integración terminan en verde',
-        videoCaption: 'Siete suites de pruebas reales, ejecutándose en CI en cada push.',
+        videoAlt: 'Animación: los ocho repositorios compilan uno tras otro y sus pipelines de integración terminan en verde',
+        videoCaption: 'Ocho suites de pruebas reales, ejecutándose en CI en cada push.',
         note: 'Código público, CI en verde y pruebas contra motores reales (PostgreSQL, Qdrant, Typst, ffprobe y WebAssembly). Ninguna credencial vive en el repositorio: cada entorno define las suyas a partir de `.env.example`.',
     },
     en: {
-        title: 'Seven systems, one standard.',
+        title: 'Eight systems, one standard.',
         subtitle: 'open source, end to end',
         lead: 'An ecosystem built as if every piece were headed to production: data isolation pushed into the database engine, deterministic compilers, updaters that never leave a system half-updated. Every repository ships its own pipeline and real tests — these are not demos.',
         statsLabel: 'The ecosystem in numbers',
         stats: [
-            { value: '7', label: 'public repositories' },
-            { value: '7', label: 'pipelines passing' },
-            { value: '500+', label: 'automated tests' },
+            { value: '8', label: 'public repositories' },
+            { value: '8', label: 'pipelines passing' },
+            { value: '700+', label: 'automated tests' },
             { value: '0', label: 'credentials in the code' },
         ],
         green: 'CI passing',
@@ -76,10 +76,10 @@ export const ecosystemCopy = {
         code: 'Code',
         ci: 'CI',
         detail: 'Technical sheet',
-        all: 'See all seven on GitHub',
+        all: 'See all eight on GitHub',
         footerLink: 'Open-source ecosystem',
-        videoAlt: 'Animation: the seven repositories compile one after another and their CI pipelines finish green',
-        videoCaption: 'Seven real test suites running in CI on every push.',
+        videoAlt: 'Animation: the eight repositories compile one after another and their CI pipelines finish green',
+        videoCaption: 'Eight real test suites running in CI on every push.',
         note: 'Public code, passing CI and tests against real engines (PostgreSQL, Qdrant, Typst, ffprobe and WebAssembly). No credential lives in a repository: each environment defines its own from `.env.example`.',
     },
 } as const
@@ -551,6 +551,76 @@ pnpm generate && pnpm verify:hub           # Hub estático auditado`,
             ask: [
                 '¿Por qué el escáner falla si la denylist está vacía en lugar de asumir que no hay nada que buscar?',
                 '¿Cómo evita que el log de CI repita el término sensible?',
+            ],
+        },
+    },
+    {
+        repo: 'voicepilot',
+        name: 'VoicePilot',
+        icon: 'fa-solid fa-phone-volume',
+        tagline: { es: 'Cada llamada termina en un webhook firmado', en: 'Every call ends in a signed webhook' },
+        summary: {
+            es: 'Agente de voz de IA para admisión de home care sobre Twilio ConversationRelay: un loop de tool-calling con seis herramientas califica al paciente, llena el formulario, agenda callbacks solo en la ventana TCPA y entrega al CRM un resultado estructurado por un webhook firmado con HMAC-SHA256.',
+            en: 'An AI voice intake agent for a home-care agency on Twilio ConversationRelay: a tool-calling loop with six tools qualifies the caller, fills the intake form, schedules callbacks only inside the TCPA window and delivers a structured outcome to the CRM through an HMAC-SHA256-signed webhook.',
+        },
+        stack: ['Python 3.12', 'FastAPI', 'Twilio ConversationRelay', 'PostgreSQL 17', 'SQLAlchemy async', 'GitHub Actions'],
+        highlights: [
+            { es: 'Webhooks de Twilio validados con `X-Twilio-Signature` (fail-closed) y entrega `call.completed` firmada con HMAC-SHA256, idempotente y con 3 reintentos.', en: 'Twilio webhooks validated with `X-Twilio-Signature` (fail-closed), and `call.completed` delivery signed with HMAC-SHA256, idempotent and retried up to 3 times.' },
+            { es: 'TCPA por diseño: callbacks solo entre 8:00 y 21:00 locales (consciente de DST), opt-out respetado al agendar y al marcar, y teléfonos normalizados a E.164.', en: 'TCPA by design: callbacks only between 8:00 and 21:00 local time (DST-aware), opt-outs honored when scheduling and dialing, and phones normalized to E.164.' },
+            { es: '209 pruebas sin credenciales: `FakeLLM`, `FakeTwilioClient` y webhooks simulados reproducen llamadas completas; CI suma un job contra PostgreSQL 17 real.', en: '209 credential-free tests: `FakeLLM`, `FakeTwilioClient` and simulated webhooks replay full calls; CI adds a job against real PostgreSQL 17.' },
+        ],
+        proof: { es: '209 pruebas offline; CI contra PostgreSQL 17 real', en: '209 offline tests; CI against real PostgreSQL 17' },
+        tests: '209 Python',
+        detail: {
+            visibility: 'public',
+            whatThis: {
+                es: 'Agente de voz de admisión para una agencia de cuidado en casa: contesta cada llamada como «Maya» sobre Twilio ConversationRelay, califica al paciente con un loop de tool-calling, llena un formulario de admisión JSON o PDF y devuelve al CRM un resultado estructurado con resumen y transcripción. Lo que se implementa de verdad es la parte de producción: webhooks firmados, ventana horaria TCPA, opt-out, idempotencia y reintentos.',
+                en: 'An AI voice intake agent for a home-care agency: it answers every call as "Maya" on Twilio ConversationRelay, qualifies the caller through a tool-calling loop, fills a JSON or PDF intake form and hands the CRM a structured outcome with summary and transcript. What is actually implemented is the production part: signed webhooks, TCPA calling window, opt-out, idempotency and retries.',
+            },
+            stack: {
+                language: 'Python 3.11+',
+                runtime: 'FastAPI + SQLAlchemy async · Twilio ConversationRelay (WSS)',
+                libs: ['PostgreSQL 17 (asyncpg)', 'SQLite (aiosqlite, dev/tests)', 'Pydantic v2', 'pypdf', 'pytest', 'ruff + pyright', 'GitHub Actions'],
+            },
+            tree: `voicepilot/relay.py           AgentSession: loop de tool-calling y protocolo ConversationRelay
+voicepilot/tools.py           6 tools: lookup_caller, qualify_lead, record_form_answer,
+                              schedule_followup, alert_team, transfer_to_human
+voicepilot/followups.py       ventana TCPA 08–21 local, opt-out y llamadas salientes
+voicepilot/postcall.py        CallOutcome (JSON estricto + respaldo determinista)
+voicepilot/webhooks.py        call.completed firmado con HMAC-SHA256, idempotente, 3 reintentos
+voicepilot/twilio_webhooks.py validación de X-Twilio-Signature y TwiML
+voicepilot/simulate.py        simulador CLI offline (6 escenarios)
+tests/                        209 pruebas offline + job PostgreSQL 17 en CI`,
+            howItFits: {
+                es: 'Twilio se queda con el teléfono, el reconocimiento de voz, las voces y el barge-in; el servidor solo intercambia JSON por WebSocket (`setup · prompt · interrupt · dtmf · end`). Toda la lógica de negocio —tools, puntuación de leads, ventana TCPA, persistencia y webhooks— es Python puro y se prueba sin telefonía. El LLM es un adaptador (`LLM_BASE_URL` + `LLM_MODEL`) o `FakeLLM` con `LLM_USE_FAKE=true`.',
+                en: 'Twilio owns the phone, speech recognition, voices and barge-in; the server only exchanges JSON over WebSocket (`setup · prompt · interrupt · dtmf · end`). All business logic — tools, lead scoring, TCPA window, persistence and webhooks — is pure Python and fully testable without telephony. The LLM is an adapter (`LLM_BASE_URL` + `LLM_MODEL`) or `FakeLLM` with `LLM_USE_FAKE=true`.',
+            },
+            practice: {
+                es: 'La llamada se finaliza una sola vez con un claim atómico; el webhook `call.completed` lleva `X-VoicePilot-Signature` = HMAC-SHA256 del cuerpo, se reintenta hasta 3 veces con backoff (solo en errores de red, 5xx y 429) y los teléfonos se enmascaran en API, dashboard y CLI. Un simulador CLI reproduce una llamada completa sin credenciales, y CI corre lint, formato, pyright y pytest en SQLite y en un servicio PostgreSQL 17.',
+                en: 'A call is finalized exactly once through an atomic claim; the `call.completed` webhook carries `X-VoicePilot-Signature` = HMAC-SHA256 of the body, is retried up to 3 times with backoff (only on network errors, 5xx and 429), and phones are masked in the API, dashboard and CLI. A CLI simulator replays a full call with zero credentials, and CI runs lint, format, pyright and pytest on SQLite and against a PostgreSQL 17 service.',
+            },
+            components: [
+                { name: 'voicepilot/relay.py', desc: { es: 'AgentSession tool loop (máx. 4 rondas) y mensajes `setup · prompt · interrupt · dtmf · end`.', en: 'AgentSession tool loop (max 4 rounds) and `setup · prompt · interrupt · dtmf · end` messages.' } },
+                { name: 'voicepilot/followups.py', desc: { es: 'Ventana 8:00–21:00 en la zona del destinatario (con DST) y lista de opt-out.', en: 'Window 8:00–21:00 in the recipient timezone (DST-aware) and the opt-out list.' } },
+                { name: 'voicepilot/webhooks.py', desc: { es: 'Entrega idempotente, firma HMAC-SHA256 y reintentos con backoff.', en: 'Idempotent delivery, HMAC-SHA256 signature and retries with backoff.' } },
+                { name: 'voicepilot/simulate.py', desc: { es: 'Replay de llamadas guionadas por el agente real, sin credenciales.', en: 'Replay of scripted calls through the real agent, with no credentials.' } },
+            ],
+            run: `uv sync
+uv run python -m voicepilot.simulate --scenario qualify
+uv run uvicorn voicepilot.main:app --port 8185   # dashboard en http://localhost:8185/
+# con PostgreSQL 17:
+docker compose up --build`,
+            requirements: [
+                { es: 'Python 3.11+ y uv; Docker opcional para PostgreSQL 17 y Twilio solo para llamadas reales.', en: 'Python 3.11+ and uv; Docker optional for PostgreSQL 17 and Twilio only for real calls.' },
+                { es: 'Sin credenciales: `FakeLLM`, `FakeTwilioClient` y webhooks simulados permiten correr la suite y el simulador completos.', en: 'No credentials needed: `FakeLLM`, `FakeTwilioClient` and simulated webhooks let the full suite and simulator run offline.' },
+            ],
+            oneLiner: {
+                es: 'Agente de voz de IA que contesta, califica y agenda llamadas sobre Twilio ConversationRelay, con webhooks firmados, ventana TCPA e idempotencia.',
+                en: 'An AI voice agent that answers, qualifies and schedules calls on Twilio ConversationRelay, with signed webhooks, TCPA window and idempotency.',
+            },
+            ask: [
+                '¿Cómo se valida que un webhook viene de Twilio?',
+                '¿Cómo se respeta la ventana de llamadas TCPA en otra zona horaria?',
             ],
         },
     },

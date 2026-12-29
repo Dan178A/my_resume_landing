@@ -222,8 +222,8 @@ const cvProfiles = computed(() => ([
 /* Casos de estudio: el video solo se reproduce mientras está en pantalla, y con
    movimiento reducido queda el póster. */
 const caseLabels = {
-    es: { title: 'Casos de estudio', subtitle: 'Once sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica', index: 'Índice de casos' },
-    en: { title: 'Case studies', subtitle: 'Eleven systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet', index: 'Case index' },
+    es: { title: 'Casos de estudio', subtitle: 'Doce sistemas, contados como problema, solución y resultado.', problem: 'El problema', built: 'Lo que construí', result: 'El resultado', detail: 'Ver ficha técnica', index: 'Índice de casos' },
+    en: { title: 'Case studies', subtitle: 'Twelve systems, told as problem, solution and result.', problem: 'The problem', built: 'What I built', result: 'The result', detail: 'See technical sheet', index: 'Case index' },
 }
 const caseT = computed(() => caseLabels[lang.value])
 const caseVideos = new Set<HTMLVideoElement>()
@@ -255,6 +255,7 @@ const cardVideoSlug: Record<string, string> = {
     pinlens: 'pinlens',
     meshpulse: 'meshpulse',
     cloakreel: 'cloakreel',
+    voicepilot: 'voicepilot',
 }
 
 const cardMedia = (name: string): { src: Bilingual; poster: Bilingual } | undefined => {
@@ -299,7 +300,7 @@ const onCardVideoLeave = (e: MouseEvent) => {
 }
 
 /* Proyectos curados: metadata local bilingüe, enriquecida con la API de GitHub */
-/* Los siete sistemas open source entran al catálogo con categoría propia; la
+/* Los ocho sistemas open source entran al catálogo con categoría propia; la
    sección "ecosistema" y las fichas del modal leen de la misma fuente. */
 const ossProjects: Project[] = ecosystem.map(e => ({
     name: e.repo,
@@ -446,7 +447,7 @@ const knownPublicRepos = new Set([
     'RealtimeVoiceAssistant',
     'extract_rif',
 ])
-/* Los siete repositorios del ecosistema son públicos: sin esto la grilla los
+/* Los ocho repositorios del ecosistema son públicos: sin esto la grilla los
    mostraría como "Privado" durante el prerender, antes de resolver el fetch. */
 for (const ecoItem of ecosystem) knownPublicRepos.add(ecoItem.repo)
 

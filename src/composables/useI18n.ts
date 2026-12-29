@@ -293,7 +293,7 @@ const messages = {
             },
             ai: {
                 title: 'Tiempo Real & IA Aplicada',
-                desc: 'Asistentes de voz conversacionales (Rust + Python), transcripción y síntesis en streaming, WebSockets full-duplex y detección de eventos sobre datos de sensores.',
+                desc: 'Agentes de voz de IA sobre Twilio ConversationRelay (Python), asistentes de voz conversacionales (Rust + Python), transcripción y síntesis en streaming, WebSockets full-duplex y detección de eventos sobre datos de sensores.',
             },
             web: {
                 title: 'Backend, Tiempo Real & Plataformas',
@@ -305,7 +305,7 @@ const messages = {
             },
             oss: {
                 title: 'Open Source',
-                desc: 'Siete sistemas públicos con CI en verde: aislamiento multi-tenant, compiladores deterministas, offline-first, evidencia georreferenciada y seguridad de metadatos.',
+                desc: 'Ocho sistemas públicos con CI en verde: aislamiento multi-tenant, compiladores deterministas, offline-first, evidencia georreferenciada, seguridad de metadatos y agentes de voz sobre Twilio ConversationRelay.',
             },
         },
         projects: {
@@ -612,7 +612,7 @@ const messages = {
             },
             ai: {
                 title: 'Real-Time & Applied AI',
-                desc: 'Conversational voice assistants (Rust + Python), streaming transcription and synthesis, full-duplex WebSockets and event detection over sensor data.',
+                desc: 'AI voice agents on Twilio ConversationRelay (Python), conversational voice assistants (Rust + Python), streaming transcription and synthesis, full-duplex WebSockets and event detection over sensor data.',
             },
             web: {
                 title: 'Backend, Real-Time & Platforms',
@@ -624,7 +624,7 @@ const messages = {
             },
             oss: {
                 title: 'Open Source',
-                desc: 'Seven public systems with passing CI: multi-tenant isolation, deterministic compilers, offline-first, georeferenced evidence and metadata security.',
+                desc: 'Eight public systems with passing CI: multi-tenant isolation, deterministic compilers, offline-first, georeferenced evidence, metadata security and voice agents on Twilio ConversationRelay.',
             },
         },
         projects: {

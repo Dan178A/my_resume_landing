@@ -84,8 +84,8 @@ describe('SEO / GEO / AEO invariants', () => {
     expect((src.match(/featured: true/g) ?? []).length).toBe(2)
   })
 
-  it('ships technical video captions distinct from alt text in all 11 cases', () => {
-    expect(caseStudies).toHaveLength(11)
+  it('ships technical video captions distinct from alt text in all 12 cases', () => {
+    expect(caseStudies).toHaveLength(12)
     for (const c of caseStudies) {
       expect(c.media.caption.en.trim().length).toBeGreaterThan(20)
       expect(c.media.caption.es.trim().length).toBeGreaterThan(20)
@@ -111,7 +111,7 @@ describe('SEO / GEO / AEO invariants', () => {
     for (const bot of ['OAI-SearchBot', 'PerplexityBot', 'GPTBot']) expect(robots).toContain(bot)
     expect(robots).toContain('Sitemap: https://www.danielsilvarojas.dev/sitemap.xml')
     const llms = readSource('../../public/llms.txt')
-    expect(llms).toContain('Last updated: 2026-12-18')
+    expect(llms).toContain('Last updated: 2026-12-29')
     expect(llms).toContain('275 verified reviews as of December 2026')
     expect(llms).toContain('DropAudio Reel Studio')
     expect(llms).toContain('es/catalogo-online')

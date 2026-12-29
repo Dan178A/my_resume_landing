@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Daniel Silva — Portafolio, GitHub y proyectos — Grupo LYN</title>
+<style>
+  @page { size: Letter; margin: 0.5in 0.58in; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 9.6pt; line-height: 1.34; color: #111; margin: 0; }
+  a { color: #1f3a68; text-decoration: none; }
+  h1 { font-size: 20pt; margin: 0 0 2px; }
+  .headline { color: #1f3a68; font-weight: bold; font-size: 11pt; margin: 0 0 4px; }
+  .contact p { margin: 0; font-size: 9.2pt; }
+  h2 { color: #1f3a68; font-size: 10.6pt; letter-spacing: .5px; text-transform: uppercase; margin: 10px 0 4px; padding-bottom: 2px; border-bottom: 1.5px solid #1f3a68; }
+  p { margin: 0 0 3px; }
+  ul { margin: 0 0 3px; padding-left: 16px; }
+  li { margin: 0 0 1px; }
+  .links p { margin: 0 0 2px; }
+  .links b { color: #1f3a68; }
+  .proj { margin-bottom: 7px; break-inside: avoid-page; }
+  .proj-title { font-weight: bold; margin: 0; font-size: 9.9pt; }
+  .proj-meta { font-style: italic; margin: 0 0 2px; color: #333; font-size: 9pt; }
+  .tag { display: inline-block; font-size: 8pt; color: #1f3a68; border: 1px solid #b9c6da; border-radius: 3px; padding: 0 4px; margin-right: 3px; background: #f3f6fb; }
+  .note { margin-top: 8px; font-size: 8.6pt; color: #333; border-top: 1px solid #c9d3e0; padding-top: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Daniel Alejandro Silva Rojas</h1>
+<p class="headline">Ingeniero de Automatización e IA — n8n · APIs · Gemini · TypeScript/Node · Python · Rust</p>
+<div class="contact">
+  <p>Caracas, Venezuela (UTC−4) · 100 % remoto · +58 414-231-7561 · <a href="mailto:dsrglrm@gmail.com">dsrglrm@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/daniel-alejandro-silva-rojas">linkedin.com/in/daniel-alejandro-silva-rojas</a> · GitHub: <a href="https://github.com/Dan178A">github.com/Dan178A</a></p>
+  <p>Portfolio: <a href="https://www.danielsilvarojas.dev">danielsilvarojas.dev</a> · Demo reformas 360 (n8n + Ollama): <a href="https://www.danielsilvarojas.dev/automatizacion-reformas">danielsilvarojas.dev/automatizacion-reformas</a></p>
+</div>
+
+<h2>Enlaces principales</h2>
+<div class="links">
+  <p><b>GitHub</b> — <a href="https://github.com/Dan178A">github.com/Dan178A</a>: 8 repositorios públicos con CI y pruebas contra motores reales (PostgreSQL, Qdrant, Typst, WebAssembly).</p>
+  <p><b>Portafolio</b> — <a href="https://www.danielsilvarojas.dev">danielsilvarojas.dev</a>: proyectos, casos y servicios.</p>
+  <p><b>Demo interactiva para reformas 360</b> — <a href="https://www.danielsilvarojas.dev/automatizacion-reformas">danielsilvarojas.dev/automatizacion-reformas</a>: copiloto de leads con n8n + Ollama (Mistral Large 4); el workflow n8n es importable y está publicado en la página.</p>
+  <p><b>Tienda en producción</b> — <a href="https://dropaudioccs.com">dropaudioccs.com</a>: automatizaciones de stock, pedidos y postventa (ver más abajo).</p>
+</div>
+
+<h2>Proyectos relacionados con la vacante</h2>
+
+<div class="proj">
+  <p class="proj-title">Reformas 360 — Copiloto de leads con n8n + Ollama (Mistral Large 4) · Prototipo, 2026</p>
+  <p class="proj-meta">n8n · Ollama (mistral-large-4:cloud) · Webhook · JSON Schema · Google Sheets (CRM) · Gmail</p>
+  <p>Workflow n8n que recibe consultas de reformas por webhook, normaliza el payload y extrae datos estructurados con Ollama validados por esquema (servicio, m², provincia, presupuesto, urgencia, estilo y datos faltantes). Calcula una horquilla orientativa por m², asigna prioridad y siguiente paso, hace upsert en el CRM (Google Sheets/Odoo), avisa al comercial por Gmail y crea un borrador de respuesta al cliente para revisión humana antes de enviar.</p>
+  <p><span class="tag">demo pública</span><span class="tag">workflow importable</span> <a href="https://www.danielsilvarojas.dev/automatizacion-reformas">danielsilvarojas.dev/automatizacion-reformas</a></p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">RealtimeVoiceAssistant — Asistente de voz en tiempo real</p>
+  <p class="proj-meta">Rust (Tokio) · Python · Google Gemini 2.5 Flash · WebSocket</p>
+  <p>Asistente de voz conversacional con streaming de transcripción y síntesis; los componentes de audio críticos están en Rust para conseguir respuestas por debajo de 100 ms.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">extract_rif — Extracción de datos de documentos fiscales</p>
+  <p class="proj-meta">FastAPI · PaddleOCR · Docker</p>
+  <p>Microservicio HTTP que recibe un PDF o una imagen, ejecuta un pipeline OCR de doble motor y devuelve datos estructurados en JSON, listo para alimentar un CRM o un ERP.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">BridgeMind — Copiloto documental con RAG y SQL seguro</p>
+  <p class="proj-meta">Python 3.12 · FastAPI · PostgreSQL 17 · Qdrant · React 19 · <a href="https://github.com/Dan178A/bridgemind">github.com/Dan178A/bridgemind</a></p>
+  <p>El modelo elige una intención y un despachador valida los parámetros contra una whitelist de funciones RPC: el modelo nunca escribe SQL. Las respuestas documentales salen de Qdrant con documento y página citados. Identidad inyectada desde el token con SET LOCAL; 107 pruebas contra PostgreSQL 17 y Qdrant reales (RLS entre organizaciones, concurrencia y citas verificables).</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">FolioPress — Editor de informes técnicos paginados</p>
+  <p class="proj-meta">Go · Typst · Next.js 15 · OOXML (.docx) · <a href="https://github.com/Dan178A/foliopress">github.com/Dan178A/foliopress</a></p>
+  <p>El documento en JSON se compila a Typst y de ahí a PDF con maquetación física determinista; el mismo árbol de bloques produce DOCX. Generación de reportes reproducible en el servidor, separada de la redacción.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">AgentDesk — Escritorio tipo Claude Desktop sobre Ollama</p>
+  <p class="proj-meta">Tauri 2 (Rust) · React 18 · TypeScript · Tailwind · zustand · <a href="https://github.com/Dan178A/agentdesk">github.com/Dan178A/agentdesk</a></p>
+  <p>Chat con streaming y panel de pensamiento visible, skills cargadas con «/», multiagentes (broadcast paralelo y orquestador que divide la meta en subtareas y sintetiza), medidor de contexto con tokens reales y proyectos persistentes.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">SyncShell — Runtime offline-first con outbox idempotente</p>
+  <p class="proj-meta">Tauri 2 (Rust) · SQLite WAL · Go (sync server) · Vue 3 · <a href="https://github.com/Dan178A/syncshell">github.com/Dan178A/syncshell</a></p>
+  <p>Outbox idempotente, cola FIFO con progreso monótono, cursores de sincronización y conflictos 409; actualizador que verifica SHA-256 antes de extraer, bloquea zip-slip y revierte si falla el healthcheck.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">KipuGrid — Workspace multi-tenant con aislamiento en el motor</p>
+  <p class="proj-meta">Go 1.23 · PostgreSQL 17 (RLS forzado) · Nuxt 4 · <a href="https://github.com/Dan178A/kipugrid">github.com/Dan178A/kipugrid</a></p>
+  <p>FORCE ROW LEVEL SECURITY en todas las tablas, rol de aplicación sin privilegios, WithTenantTx con SET LOCAL por transacción, filtros compilados contra whitelist y 32 pruebas en Go.</p>
+</div>
+
+<div class="proj">
+  <p class="proj-title">Otros repositorios públicos</p>
+  <p class="proj-meta">PinLens · MeshPulse · CloakReel</p>
+  <ul>
+    <li><b>PinLens</b> — <a href="https://github.com/Dan178A/pinlens">github.com/Dan178A/pinlens</a>: evidencia fotográfica georreferenciada; watcher, worker pool con EXIF y miniaturas en Go, hub WebSocket y canvas con pines en coordenadas normalizadas.</li>
+    <li><b>MeshPulse</b> — <a href="https://github.com/Dan178A/meshpulse">github.com/Dan178A/meshpulse</a>: estudio 3D en el navegador con motor de geometría en Rust/WASM y Three.js.</li>
+    <li><b>CloakReel</b> — <a href="https://github.com/Dan178A/cloakreel">github.com/Dan178A/cloakreel</a>: escáner CLI en Rust que audita texto, EXIF y metadatos de video antes de publicar; falla cerrado si la denylist no existe.</li>
+  </ul>
+</div>
+
+<h2>Experiencia de automatización en producción</h2>
+<div class="proj">
+  <p class="proj-title">DropAudio CCS — Tienda en producción (dropaudioccs.com) · Fundador y arquitecto de producto</p>
+  <p class="proj-meta">Nuxt 3 · Node.js (Nitro) · PostgreSQL · Supabase · Vercel</p>
+  <ul>
+    <li><b>Automatización Mercado Libre:</b> OAuth 2.0 → webhook → cola de eventos en PostgreSQL → worker → API; sincronización bidireccional de stock, rollback ante venta fallida y precios recalculados 3 veces al día.</li>
+    <li><b>Pedidos y postventa:</b> checkout multimoneda con tasas en vivo, aviso por correo (Resend), enlace a WhatsApp y recordatorios de entrega con pg_cron → Edge Function → Web Push.</li>
+    <li>Tienda con 275 reseñas verificadas (dic. 2026), catálogo de respaldo y fallback a WhatsApp si Supabase cae.</li>
+  </ul>
+</div>
+
+<p class="note">Todo el código de los repositorios listados es público. El código de clientes bajo acuerdo de confidencialidad no se incluye. Más detalle de experiencia y formación en el CV adjunto (CV_Daniel_Silva_Automatizacion_IA_ES.pdf).</p>
+
+</body>
+</html>

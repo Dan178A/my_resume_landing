@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=1280, height=800" />
+<title>voicepilot en</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  body { margin:0; background:#0C0B09; color:#FAF9F7; font-family:'Segoe UI',system-ui,sans-serif; }
+  #root { position:relative; width:100%; height:100%; overflow:hidden;
+    background:radial-gradient(circle at 85% -10%, #3a2b12 0%, #0C0B09 55%); }
+  .grid { position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(205,168,96,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(205,168,96,.07) 1px,transparent 1px);
+    background-size:64px 64px; }
+  .clip { position:absolute; inset:0; }
+  .stage { position:absolute; inset:0; padding:56px 72px; display:flex; flex-direction:column; gap:26px; }
+  h2 { margin:0; font-size:46px; font-weight:700; letter-spacing:-0.02em; }
+  .sub { font-size:25px; color:#BDB4A4; margin-top:-8px; }
+  .gold { color:#CDA860; } .wine { color:#D36A76; } .muted { color:#BDB4A4; }
+  .chip { border:1px solid rgba(205,168,96,.4); background:rgba(22,19,13,.92); border-radius:12px;
+    padding:14px 22px; font-size:26px; font-weight:600; }
+  .mono { font-family:monospace; }
+  
+  .call{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+  .call .chip{font-size:22px}
+  .call i{font-style:normal;font-size:22px;color:#8E8576}
+  .tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+  .tools span{font-family:monospace;font-size:18px;color:#BDB4A4;padding:8px 12px;border:1px solid rgba(250,249,247,.14);
+    border-radius:8px;background:rgba(22,19,13,.7)}
+  .win{margin-top:18px;border:1px solid rgba(250,249,247,.16);border-radius:12px;overflow:hidden;background:rgba(17,15,11,.94)}
+  .wbar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(250,249,247,.12);
+    font-family:monospace;font-size:21px;color:#8E8576;background:rgba(28,24,17,.9)}
+  .dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(205,168,96,.4)}
+  .term{padding:16px 22px;font-family:monospace;font-size:21px;line-height:1.75;color:#BDB4A4}
+  .term div{opacity:0}.term div:last-child{color:#E8D5A8}
+  .badge{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;border:1px solid rgba(205,168,96,.5);
+    color:#E8D5A8;font-family:monospace;font-size:20px;background:rgba(205,168,96,.08)}
+
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="800" data-duration="8">
+<div class="grid"></div>
+<section id="scene" class="clip" data-start="0" data-duration="8"><div class="stage">
+<h2 id="h">Every call ends in a signed webhook</h2><p class="sub">Twilio ConversationRelay · 6-tool agent · TCPA window</p>
+<div class="call" id="call"><span class="chip" id="s0">X-Twilio-Signature</span><i id="a0">→</i><span class="chip" id="s1">WS /ws/relay</span><i id="a1">→</i><span class="chip" id="s2">AgentSession</span><i id="a2">→</i><span class="chip" id="s3">call.completed</span></div>
+<div class="tools" id="tools"><span>lookup_caller</span><span>qualify_lead</span><span>record_form_answer</span><span>schedule_followup</span><span>alert_team</span><span>transfer_to_human</span></div>
+<div class="win" id="win">
+  <div class="wbar"><span class="dots"><i></i><i></i><i></i></span>voicepilot · call.completed</div>
+  <div class="term" id="term"><div>POST /webhooks/twilio/voice → X-Twilio-Signature ✓</div><div>agent loop · 6 tools · max 4 rounds</div><div>outbound: TCPA 08:00–21:00 local · opt-out ✓</div><div>POST call.completed → HMAC-SHA256 ✓</div></div>
+</div>
+<div><span class="badge" id="badge">209 offline tests · PostgreSQL 17 in CI</span></div>
+</div></section></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-128px -128px",duration:8,ease:"none"},0);
+
+tl.from("#h",{y:28,opacity:0,duration:.6,ease:"power3.out"},.15);
+tl.from(".sub",{opacity:0,y:10,duration:.45},.35);
+tl.from("#call .chip",{opacity:0,scale:.85,duration:.35,stagger:.28,ease:"back.out(1.6)"},.7);
+tl.from("#call i",{opacity:0,duration:.2,stagger:.28},.85);
+tl.from("#tools span",{opacity:0,y:10,duration:.32,stagger:.12},1.8);
+tl.from("#win",{opacity:0,y:18,duration:.5},2.3);
+tl.to("#term div",{opacity:1,duration:.3,stagger:.55},2.7);
+tl.from("#badge",{opacity:0,y:10,duration:.4},4.9);
+
+window.__timelines["main"] = tl;
+</script></body></html>

@@ -11,7 +11,7 @@ import type { Lang, Page } from './useI18n'
 const SITE = 'https://www.danielsilvarojas.dev'
 const PERSON = { '@id': `${SITE}/#person` }
 /* Fecha del último cambio de contenido: se mantiene alineada con el sitemap. */
-const MODIFIED = '2026-12-18'
+const MODIFIED = '2026-12-29'
 
 export type QA = [question: string, answer: string]
 
@@ -30,7 +30,7 @@ const homeFaqEn: QA[] = [
   ],
   [
     'Does Daniel Silva publish open-source software?',
-    'Yes: seven public systems with passing CI — KipuGrid (multi-tenant PostgreSQL RLS), FolioPress (JSON → Typst → PDF and DOCX), BridgeMind (whitelisted RPC plus cited RAG), SyncShell (offline-first desktop with an atomic updater), PinLens (georeferenced photo evidence on 2D plans), MeshPulse (Rust/WASM 3D mesh cleanup) and CloakReel (fail-closed leak gate). Together they carry 575 automated tests, all public at github.com/Dan178A.',
+    'Yes: eight public systems with passing CI — KipuGrid (multi-tenant PostgreSQL RLS), FolioPress (JSON → Typst → PDF and DOCX), BridgeMind (whitelisted RPC plus cited RAG), SyncShell (offline-first desktop with an atomic updater), PinLens (georeferenced photo evidence on 2D plans), MeshPulse (Rust/WASM 3D mesh cleanup), CloakReel (fail-closed leak gate) and VoicePilot (Twilio ConversationRelay voice agent with signed webhooks and a TCPA-aware callback window). Together they carry 784 automated tests, all public at github.com/Dan178A.',
   ],
   [
     'Is Daniel Silva available for remote roles or freelance work?',
@@ -53,7 +53,7 @@ const homeFaqEs: QA[] = [
   ],
   [
     '¿Publica Daniel Silva software open source?',
-    'Sí: siete sistemas públicos con CI en verde — KipuGrid (RLS multi-tenant en PostgreSQL), FolioPress (JSON → Typst → PDF y DOCX), BridgeMind (RPC con whitelist y RAG con citas), SyncShell (escritorio offline-first con actualizador atómico), PinLens (evidencia fotográfica sobre planos 2D), MeshPulse (limpieza de mallas 3D en Rust/WASM) y CloakReel (compuerta anti-fugas fail-closed). Suman 575 pruebas automatizadas en github.com/Dan178A.',
+    'Sí: ocho sistemas públicos con CI en verde — KipuGrid (RLS multi-tenant en PostgreSQL), FolioPress (JSON → Typst → PDF y DOCX), BridgeMind (RPC con whitelist y RAG con citas), SyncShell (escritorio offline-first con actualizador atómico), PinLens (evidencia fotográfica sobre planos 2D), MeshPulse (limpieza de mallas 3D en Rust/WASM), CloakReel (compuerta anti-fugas fail-closed) y VoicePilot (agente de voz sobre Twilio ConversationRelay con webhooks firmados y ventana TCPA). Suman 784 pruebas automatizadas en github.com/Dan178A.',
   ],
   [
     '¿Está Daniel Silva disponible para roles remotos o trabajo freelance?',

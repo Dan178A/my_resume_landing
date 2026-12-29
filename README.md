@@ -37,9 +37,9 @@
 
 ### ✨ Sobre el proyecto
 
-Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee), once casos de estudio —cada uno con su propia animación HyperFrames—, entre ellos mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y los siete sistemas open source con CI, y un visor de CV con 4 variantes (idioma × perfil).
+Este repositorio contiene el código fuente de mi **portafolio / landing de currículum**: una single-page application construida con **Vue 3 + Vite + TypeScript** y pre-renderizada con **vite-ssg** para SEO real, que sirve como carta de presentación técnica. No es una plantilla genérica: todo el contenido (experiencia, proyectos, stack) se gestiona como datos tipados en TypeScript, con soporte bilingüe **ES/EN** nativo, animaciones cuidadas (aurora background, tilt 3D, spotlight, marquee), doce casos de estudio —cada uno con su propia animación HyperFrames—, entre ellos mi proyecto insignia (**DropAudio CCS**, e-commerce en producción) y los ocho sistemas open source con CI, y un visor de CV con 4 variantes (idioma × perfil).
 
-> Cinco años, cuatro sistemas privados en producción y siete sistemas open source con CI: telemetría en tiempo real (1–10 ms), control de hardware IoT industrial en red, ecosistemas offline-first e IA aplicada. Disponible para proyectos freelance y roles senior remotos.
+> Cinco años, cuatro sistemas privados en producción y ocho sistemas open source con CI: telemetría en tiempo real (1–10 ms), control de hardware IoT industrial en red, ecosistemas offline-first e IA aplicada. Disponible para proyectos freelance y roles senior remotos.
 
 ### 🚀 Demo en vivo
 
@@ -52,9 +52,9 @@ Este repositorio contiene el código fuente de mi **portafolio / landing de curr
 | 🌐 **i18n propio (ES/EN)** | Sistema de traducción ligero sin dependencias, con una URL real por idioma (`/`, `/es`, `/services`, `/es/services`) y persistencia de la preferencia en `localStorage`. |
 | 📄 **CV multi-perfil** | Visor de PDF embebido con 4 combinaciones (Español/Inglés × Full Stack/Backend & IA). |
 | 🏆 **Caso de estudio destacado** | DropAudio CCS abre la sección de casos con su cifra protagonista, ficha técnica y enlaces a la tienda y al asesor en vivo. |
-| 🎬 **Once casos animados** | Cada caso de estudio tiene su propia animación HyperFrames (ES/EN), una cifra protagonista, stack, pruebas y ficha técnica; las tarjetas del catálogo reutilizan el vídeo como vista previa. |
-| 🗂️ **Proyectos filtrables** | Catálogo de 15 proyectos con filtro por categoría (Computer Vision, IA, Web, APIs, Open Source) y modal de detalle enriquecido (arquitectura, stack, cómo ejecutarlo). |
-| 🛰️ **Ecosistema open source** | Sección propia para siete sistemas públicos con enlace directo al código, al pipeline de CI y a su ficha técnica, y un tablero de compilación animado con HyperFrames. |
+| 🎬 **Doce casos animados** | Cada caso de estudio tiene su propia animación HyperFrames (ES/EN), una cifra protagonista, stack, pruebas y ficha técnica; las tarjetas del catálogo reutilizan el vídeo como vista previa. |
+| 🗂️ **Proyectos filtrables** | Catálogo de 16 proyectos con filtro por categoría (Computer Vision, IA, Web, APIs, Open Source) y modal de detalle enriquecido (arquitectura, stack, cómo ejecutarlo). |
+| 🛰️ **Ecosistema open source** | Sección propia para ocho sistemas públicos con enlace directo al código, al pipeline de CI y a su ficha técnica, y un tablero de compilación animado con HyperFrames. |
 | 🔌 **Enriquecimiento con la API de GitHub** | Los proyectos públicos consultan metadata en vivo (lenguaje, URL) desde la API de GitHub, con fallback a datos locales si la API falla o el repo es privado. |
 | ⚡ **Rendimiento y SEO** | Pre-renderizado estático (`vite-ssg`), JSON-LD estructurado (ProfilePage, FAQPage, SoftwareSourceCode, Service), sitemap, `robots.txt` y `llms.txt` para motores de búsqueda y agentes de IA. |
 | 🛒 **Demo de catálogo online** | Landing `/es/catalogo-online` (EN `/online-catalog`) con una demo funcional en el navegador: catálogo con búsqueda y filtros, carrito, pedidos, panel de administración y persistencia en `localStorage`. Oferta: plan mensual desde $30 USD o sistema a medida desde $300 USD. |
@@ -84,7 +84,7 @@ my_resume_landing/
 │   ├── composables/
 │   │   ├── useI18n.ts            # Sistema i18n ligero ES/EN (sin dependencias)
 │   │   ├── projectDetails.ts     # Contenido enriquecido por proyecto para el modal de detalle
-│   │   └── ecosystem.ts          # Ecosistema open source: 7 sistemas, enlaces y fichas técnicas
+│   │   └── ecosystem.ts          # Ecosistema open source: 8 sistemas, enlaces y fichas técnicas
 │   ├── router/index.ts
 │   ├── stores/counter.ts
 │   ├── __tests__/                # Vitest (App + contrato del ecosistema)
@@ -139,8 +139,9 @@ npm run verify
 | **[PinLens](https://github.com/Dan178A/pinlens)** — evidencia fotográfica georreferenciada en planos 2D | Go · WebSockets · Next.js 15 | Open Source |
 | **[MeshPulse](https://github.com/Dan178A/meshpulse)** — estudio 3D: limpieza de mallas en Rust/WASM y visor Three.js | Rust · WASM · Three.js · Nuxt 4 | Open Source |
 | **[CloakReel](https://github.com/Dan178A/cloakreel)** — compuerta anti-fugas fail-closed antes de publicar | Rust · EXIF · ffprobe · Nuxt 4 | Open Source |
+| **[VoicePilot](https://github.com/Dan178A/voicepilot)** — agente de voz de IA sobre Twilio ConversationRelay con webhooks firmados y ventana TCPA | FastAPI · Twilio · PostgreSQL 17 | Open Source |
 
-*Los siete sistemas open source tienen su pipeline de CI en verde y pruebas reales. El detalle completo está en las secciones "Proyectos" y "Ecosistema open source" del [portafolio en vivo](https://www.danielsilvarojas.dev/).*
+*Los ocho sistemas open source tienen su pipeline de CI en verde y pruebas reales. El detalle completo está en las secciones "Proyectos" y "Ecosistema open source" del [portafolio en vivo](https://www.danielsilvarojas.dev/).*
 
 ### 👨‍💻 Sobre mí
 
@@ -165,9 +166,9 @@ npm run verify
 
 ### ✨ About the project
 
-This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee), eleven case studies —each with its own HyperFrames animation— including my flagship project (**DropAudio CCS**, a live e-commerce platform) and the seven open-source systems with CI, plus a multi-profile resume viewer (4 combinations).
+This repository holds the source code of my **portfolio / resume landing page**: a single-page application built with **Vue 3 + Vite + TypeScript** and pre-rendered with **vite-ssg** for real SEO, serving as my technical calling card. It's not a generic template — every piece of content (experience, projects, tech stack) is managed as typed TypeScript data, with native **ES/EN** bilingual support, polished animations (aurora background, 3D tilt, cursor-aware spotlight, marquee), twelve case studies —each with its own HyperFrames animation— including my flagship project (**DropAudio CCS**, a live e-commerce platform) and the eight open-source systems with CI, plus a multi-profile resume viewer (4 combinations).
 
-> Five years, four private production systems and seven open-source systems with CI: real-time telemetry (1–10 ms), networked industrial IoT hardware control, offline-first ecosystems and applied AI. Available for freelance projects and senior remote roles.
+> Five years, four private production systems and eight open-source systems with CI: real-time telemetry (1–10 ms), networked industrial IoT hardware control, offline-first ecosystems and applied AI. Available for freelance projects and senior remote roles.
 
 ### 🚀 Live demo
 
@@ -180,9 +181,9 @@ This repository holds the source code of my **portfolio / resume landing page**:
 | 🌐 **Custom i18n (ES/EN)** | Lightweight, dependency-free translation system with a real URL per language (`/`, `/es`, `/services`, `/es/services`) and `localStorage` preference persistence. |
 | 📄 **Multi-profile resume** | Embedded PDF viewer with 4 combinations (Spanish/English × Full Stack/Backend & AI). |
 | 🏆 **Flagship case study** | DropAudio CCS opens the case-study section with its headline figure, technical sheet and links to the live store and advisor. |
-| 🎬 **Eleven animated case studies** | Every case study ships its own HyperFrames animation (ES/EN), a headline figure, stack, tests and a technical sheet; catalog cards reuse the video as a preview. |
-| 🗂️ **Filterable project catalog** | 15 projects filterable by category (Computer Vision, AI, Web, APIs, Open Source) with a rich detail modal (architecture, stack, how to run it). |
-| 🛰️ **Open-source ecosystem** | A dedicated section for seven public systems with direct links to the code, the CI pipeline and the technical sheet, plus an animated build board rendered with HyperFrames. |
+| 🎬 **Twelve animated case studies** | Every case study ships its own HyperFrames animation (ES/EN), a headline figure, stack, tests and a technical sheet; catalog cards reuse the video as a preview. |
+| 🗂️ **Filterable project catalog** | 16 projects filterable by category (Computer Vision, AI, Web, APIs, Open Source) with a rich detail modal (architecture, stack, how to run it). |
+| 🛰️ **Open-source ecosystem** | A dedicated section for eight public systems with direct links to the code, the CI pipeline and the technical sheet, plus an animated build board rendered with HyperFrames. |
 | 🔌 **GitHub API enrichment** | Public projects fetch live metadata (language, URL) from the GitHub API, falling back to local data if the API fails or the repo is private. |
 | ⚡ **Performance & SEO** | Static pre-rendering (`vite-ssg`), structured JSON-LD (ProfilePage, FAQPage, SoftwareSourceCode, Service), sitemap, `robots.txt` and `llms.txt` for search engines and AI agents. |
 | 🛒 **Online catalog demo** | Landing `/online-catalog` (ES `/es/catalogo-online`) with a working browser demo: searchable catalog, cart, orders, admin panel and `localStorage` persistence. Offer: managed plan from $30 USD/month or custom system from $300 USD. |
@@ -265,8 +266,9 @@ npm run verify
 | **[PinLens](https://github.com/Dan178A/pinlens)** — georeferenced photo evidence anchored to 2D plans | Go · WebSockets · Next.js 15 | Open Source |
 | **[MeshPulse](https://github.com/Dan178A/meshpulse)** — 3D studio: mesh cleanup in Rust/WASM with a Three.js viewport | Rust · WASM · Three.js · Nuxt 4 | Open Source |
 | **[CloakReel](https://github.com/Dan178A/cloakreel)** — fail-closed leak gate before publishing a deliverable | Rust · EXIF · ffprobe · Nuxt 4 | Open Source |
+| **[VoicePilot](https://github.com/Dan178A/voicepilot)** — AI voice intake agent on Twilio ConversationRelay with signed webhooks and a TCPA window | FastAPI · Twilio · PostgreSQL 17 | Open Source |
 
-*All seven open-source systems ship a passing CI pipeline and real tests. Full details live in the "Projects" and "Open-source ecosystem" sections of the [live portfolio](https://www.danielsilvarojas.dev/).*
+*All eight open-source systems ship a passing CI pipeline and real tests. Full details live in the "Projects" and "Open-source ecosystem" sections of the [live portfolio](https://www.danielsilvarojas.dev/).*
 
 ### 👨‍💻 About me
 
